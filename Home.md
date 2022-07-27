@@ -1,1 +1,1 @@
-Welcome to the eslz-nilesh wiki! - This is a test.
+Welcome to the wiki!
