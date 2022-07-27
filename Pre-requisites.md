@@ -11,7 +11,7 @@ Azure Active Directory (AAD) pre-requisites items including Groups, Service Prin
 | AzureAD Group<br>Name: **`azure-platform-readers`** | Reader| /providers/Microsoft.Management<br>/managementGroups/root_management_group_id | Currently LoggedIn User |
 
 
-### Before running the script perform following.
+### Before running the script, perform following.
 
 The user running the script must be elevated to **User Rights Administrator** temporarily in Azure Active Directory (Properties tab, see below). (Note - After the script runs successfully the account should be removed from this role).
 
@@ -19,7 +19,7 @@ The user running the script must be elevated to **User Rights Administrator** te
 
 ### Run the script (**deploy-aadprereqs.ps1**).
 
-Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
+### Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
 
 ![](./media/Client-Secret.jpg)
 
@@ -28,7 +28,7 @@ Generate a client Secret for the **azure-entlz-deployer** account in the App Reg
 - **`Application ID`**
 - **`Tenant ID`**
 
-### 2. Create GitHub Repository Secrets
+## 2. Create GitHub Repository Secrets
 Create new GitHub Repository Secrets for the target Azure Tenant workflow with the following variables:
 
 |  Secret Name              |  Value Format                                                 | Notes                                         |
