@@ -54,11 +54,11 @@ Create new GitHub Repository Secrets for the target Azure Tenant workflow with t
 
 ### 3. Run GitHub Workflows
 The GitHub workflows should be executed in the following order:
-1. 1-management-groups.yml
-2. 2-management-services.yml
-3. 3-platform-vnets.yml
-4. eslz-platform-policy-definitions.yml
-5. eslz-mg-policy-assignment.yml
-6. eslz-sub-policy-assignment.yml
-7. eslz-rg-policy-assignment.yml
+- 1-management-groups.yml
+- 2-management-services.yml
+- 3-platform-vnets.yml
+- eslz-platform-policy-definitions.yml
+- eslz-mg-policy-assignment.yml
+- eslz-sub-policy-assignment.yml
+- eslz-rg-policy-assignment.yml
 
