@@ -45,7 +45,7 @@ Note - You should have at least following subscriptions already created.
 - Shared Services Subscription
 - Landing Zone Subscription
 
-Create new GitHub Repository Secrets for the target Azure Tenant workflow with the following variables:
+### Create new GitHub Repository Secrets for the target Azure Tenant workflow with the following variables:
 
 |  Secret Name              |  Value Format                                                 | Notes                                         |
 |:--------------------------|:--------------------------------------------------------------| :---------------------------------------------|
