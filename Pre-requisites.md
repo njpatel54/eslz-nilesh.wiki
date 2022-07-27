@@ -44,7 +44,7 @@ Create new GitHub Repository Secrets for the target Azure Tenant workflow with t
 | `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment         |
 | `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                    |
 | `AZURE_MG_TOP`              | mg-A2g                                                        | Top Level Management Group      |
-| `AZURE_RG`                  | Resource Group Name                                       | To test notScope policy setting |                 
+| `AZURE_RG`                  | Resource Group Name                                           | To test notScope policy setting |                 
 | `AZURE_MGMTSUBSCRIPTIONID`  | xxxxx-xxxx-xxxx-xxx-xxxxxx                                    | Management Subscription ID      |
 | `AZURE_CONNSUBSCRIPTIONID`  | xxxxx-xxxx-xxxx-xxx-xxxxxx                                    | Connectivity Subscription ID    |
 | `AZURE_IDENSUBSCRIPTIONID`  | xxxxx-xxxx-xxxx-xxx-xxxxxx                                    | Identity Subscription ID        |
@@ -54,12 +54,11 @@ Create new GitHub Repository Secrets for the target Azure Tenant workflow with t
 
 ### 3. Run GitHub Workflows
 The GitHub workflows should be executed in the following order:
-1. Management Groups
-2. Management Services
-3. Policies
-4. Roles
-5. Workloads
-    - Virtual Networks
-    - Virtual Machines
-    - Key Vault
+1. 1-management-groups.yml
+2. 2-management-services.yml
+3. 3-platform-vnets.yml
+4. eslz-platform-policy-definitions.yml
+5. eslz-mg-policy-assignment.yml
+6. eslz-sub-policy-assignment.yml
+7. eslz-rg-policy-assignment.yml
 
