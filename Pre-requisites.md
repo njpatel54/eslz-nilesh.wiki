@@ -15,11 +15,13 @@ Azure Active Directory (AAD) pre-requisites items including Groups, Service Prin
 
 The user running the script must be elevated to **User Rights Administrator** temporarily in Azure Active Directory (Properties tab, see below). (Note - After the script runs successfully the account should be removed from this role).
 
-![Graphical user interface, text, application, Teams  Description automatically generated](./media/User-Rights-Administrator.jpg)
+![](./media/User-Rights-Administrator.jpg)
+
+### Run the script (**deploy-aadprereqs.ps1**).
 
 Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
 
-![Graphical user interface, text, application, Teams  Description automatically generated](./media/Client-Secret.jpg)
+![](./media/Client-Secret.jpg)
 
 ### Make a note of the following ... 
 - **`Client Secret value`**
