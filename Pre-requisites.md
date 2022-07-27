@@ -36,6 +36,15 @@ The user running the script must be elevated to **User Rights Administrator** te
 - **`Tenant ID`**
 
 ## 2. Create GitHub Repository Secrets
+
+Note - You should have at least following subscriptions already created.
+- Management Subscription
+- Connectivity Subscription
+- Identity Subscription
+- Sandbox Subscription
+- Shared Services Subscription
+- Landing Zone Subscription
+
 Create new GitHub Repository Secrets for the target Azure Tenant workflow with the following variables:
 
 |  Secret Name              |  Value Format                                                 | Notes                                         |
