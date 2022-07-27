@@ -49,7 +49,7 @@ Note - You should have at least following subscriptions already created.
 
 |  Secret Name              |  Value Format                                                 | Notes                                         |
 |:--------------------------|:--------------------------------------------------------------| :---------------------------------------------|
-| `AZURE_CREDENTIALS`         | { <br>   "clientId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>  "clientSecret": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>       "subscriptionId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>     "tenantId": "xxxxx-xxxx-xxxx-xxx-xxxxxx" <br>         } | Provide appropriate values for <br> - **clientId**<br> - **clientSecret**<br> - **tenantId**<br><br> For **subscriptionId**, provide Subscription ID <br>of Management Subscription.|
+| `AZURE_CREDENTIALS`         | { <br>   "clientId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>  "clientSecret": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>       "subscriptionId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>     "tenantId": "xxxxx-xxxx-xxxx-xxx-xxxxxx" <br>         } | Provide appropriate values for <br> - **clientId**<br> - **clientSecret**<br> - **tenantId**<br><br> For **subscriptionId**, provide SubID <br>of Management Subscription.|
 | `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment         |
 | `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                    |
 | `AZURE_MG_TOP`              | mg-A2g                                                        | Top Level Management Group      |
