@@ -3,7 +3,7 @@ Azure Active Directory (AAD) pre-requisites items including Groups, Service Prin
 
 Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
-### (a) What does this script (**deploy-aadprereqs.ps1**) do?
+### a. What does this script (**deploy-aadprereqs.ps1**) do?
 
 |  Type                                    |  Role  | Role Assignment Scope                                                     | Group Members|
 |:-----------------------------------------|:-------|:--------------------------------------------------------------------------|:-------------|
@@ -13,20 +13,20 @@ Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 | AzureAD Group<br>Name: **`azure-platform-readers`** | Reader| /providers/Microsoft.Management<br>/managementGroups/root_management_group_id | Currently LoggedIn User |
 
 
-### (b) Before running the script, elevate access to all subscriptions and management groups.
+### b. Before running the script, elevate access to all subscriptions and management groups.
 
 The user running the script must be elevated to **User Rights Administrator** temporarily in Azure Active Directory (Properties tab, see below). (Note - After the script runs successfully the account should be removed from this role).
 
 ![](./media/User-Rights-Administrator.jpg)
 
-### (c) Run the script (**deploy-aadprereqs.ps1**).
+### c. Run the script (**deploy-aadprereqs.ps1**).
 
 - Make sure to login using the user/account which was granted elevated access in step (b)
 - Launch PowerShell as an Administrator.
 - Run Script **deploy-aadprereqs.ps1**
 
 
-### (d) Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
+### d. Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
 
 ![](./media/Client-Secret.jpg)
 
