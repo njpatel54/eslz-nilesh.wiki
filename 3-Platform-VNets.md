@@ -1,39 +1,57 @@
 ### Important Files and their locations for this step.
 
-|  Type                  |  Location                                                 |
-|:-----------------------|:----------------------------------------------------------|
-| GitHub Workflow file   | .github/workflows/2-management-services.yml               |
-| Bicep deployment file  | ./eslz/managementServices/deploy.bicep                    |
-| Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json <br> ./eslz/managementServices/.parameters/parameters.json |
+|  Type                  |  Location                                            |
+|:-----------------------|:-----------------------------------------------------|
+| GitHub Workflow file   | .github/workflows/3-platform-vnets.yml               |
+| Bicep deployment file  | ./eslz/platformVNets/deploy.bicep                    |
+| Bicep parameters file  | ./eslz/platformVNets/.parameters/parameters.json     |
 
 ### This workflow carries out following tasks.
 
-1. [Create Resoruce Group](#1-create-resoruce-group)
-2. [Create Log Analytics Workspace for Azure Sentinel](#2-create-log-analytics-workspace-for-azure-sentinel)
-3. [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#3-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
-4. [Create Storage Account](#4-create-storage-account)
-5. [Create Event Hub Namespace and Event Hub](#5-create-event-hub-namespace-and-event-hub)
-6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
-7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
+1. [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
+2. [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
+3. [Create Hub Virtual Network](#3-create-hub-virtual-network)
+4. [Create Spoke Resoruce Group(s)](#4-create-spoke-resoruce-groups)
+5. [Create Spoke Virtual Network(s)](#5-create-spoke-virtual-networks)
+6. [Create Public IP Address for Azure Firewall](#6-create-public-ip-address-for-azure-firewall)
+7. [Create Fireall Policy and Firewall Policy Rule Collection Groups](#7-create-fireall-policy-and-firewall-policy-rule-collection-groups)
+8. [Create Firewall](#8-create-firewall)
+9. [Create Public IP Address for Azure Bastion Host](#9-create-public-ip-address-for-azure-bastion-host)
+10. [Create Azure Bastion Host](#10-create-azure-bastion-host)
 
 ### The Bicep parameters file contains following parameters.
 
-| Parameter Name                         | Description                                                                                             |
-| :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
-| `onboardmg`                            | Settings that sets the default Management Group under which new subscriptions get added in this tenant. |
-| `requireAuthorizationForGroupCreation` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)                                                    |
-| `managementGroups`                     | Array of Management Groups hierarchy                                                                    |
-| `subscriptions`                        | Array of Platform Subscription IDs and corresponding Management Group                                   |
-| `tenantid`                             | Azure AD Tenant ID                                                                                      |
-| `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
-| `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
+| Parameter Name                       | Description                                             |
+| :------------------------------------| :-------------------------------------------------------|
+| `hubNetworkSecurityGroups`           | Array of NSGs for Hub Virtual Network                   |
+| `hubVnetName`                        | Hub Virtual Network Name                                |
+| `hubVnetSubscriptionId`              | Subscription where Hub Virtual Network will be created  |
+| `hubVnetAddressPrefixes`             | Array of Hub Virtual Network Address Prefixes           |
+| `hubVnetSubnets`                     | Array of Hub Virtual Network Subnets                    |
+| `spokeVnets`                         | Array of Spoke Virtual Network(s)                       |
+| `publicIPSkuName`                    | Public IP SKU Name                                      |
+| `publicIPAllocationMethod`           | Public IP allocation method                             |
+| `publicIPzones`                      | Public IP availability zone(s)                          |
+| `firewallPolicyTier`                 | Azure Firewall Policy Tier                              |
+| `firewallPolicyRuleCollectionGroups` | Array of Azure Firewall Policy Rule Collection Groups   |
+| `firewallSkuTier`                    | Azure Firewall SKU                                      |
+| `firewallZones`                      | Azure Firewall availability zone(s)                     |
+| `firewallRoleAssignments`            | Array of Azure Firewall Role Assignments                |
+| `bastionHostSkuType`                 | Bastion Host SKU                                        |
+| `bastionHostScaleUnits`              | Bastion Host Scale Units                                |
+| `bastionHostRoleAssignments`         | Array of Bastion Host Role Assignments                  |
+| `projowner`                          | Project Owner                                           |
+| `opscope  `                          | Operations Scope                                        |
+| `region`                             | Region (e.g. usva)                                      |
 
 
-
-##  1. Create Resoruce Group
-##  2. Create Log Analytics Workspace for Azure Sentinel
-##  3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
-##  4. Create Storage Account
-##  5. Create Event Hub Namespace and Event Hub
-##  6. Create Automation Account and link it to Log Analytics Workspace
-##  7. Configure Diagnostics Settings for Subscriptions
+## 1. Create Hub Resoruce Group
+## 2. Create Hub Network Security Group(s)
+## 3. Create Hub Virtual Network
+## 4. Create Spoke Resoruce Group(s)
+## 5. Create Spoke Virtual Network(s)
+## 6. Create Public IP Address for Azure Firewall
+## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
+## 8. Create Firewall
+## 9. Create Public IP Address for Azure Bastion Host
+## 10. Create Azure Bastion Host
