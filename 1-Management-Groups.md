@@ -8,12 +8,12 @@
 
 ### This workflow carries out following tasks.
 
-1. [Create Management Groups](#create-management-groups)
-2. [Create Role Assignments for Management Groups](#create-role-assignments-for-management-groups)
-3. [Move Subscriptions to Management Groups](#move-subscriptions-to-management-groups)
-4. [Create Role Assignments for Subscriptions](#create-role-assignments-for-subscriptions)
-5. [Retrieve Tenant Root Management Group](#retrieve-tenant-root-management-group)
-6. [Configure Default Management Group Settings](#configure-default-management-group-settings)
+1. [Create Management Groups](#1-create-management-groups)
+2. [Create Role Assignments for Management Groups](#2-create-role-assignments-for-management-groups)
+3. [Move Subscriptions to Management Groups](#3-move-subscriptions-to-management-groups)
+4. [Create Role Assignments for Subscriptions](#4-create-role-assignments-for-subscriptions)
+5. [Retrieve Tenant Root Management Group](#5-retrieve-tenant-root-management-group)
+6. [Configure Default Management Group Settings](#6-configure-default-management-group-settings)
 
 ### The Bicep parameters file contains following parameters.
 
@@ -27,7 +27,7 @@
 | `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
 | `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
 
-## Create Management Groups
+## 1. Create Management Groups
 
 This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
 
@@ -104,7 +104,7 @@ Here's an example of specifying a `managementGroups`:
 
 </details>
 
-## Create Role Assignments for Management Groups
+## 2. Create Role Assignments for Management Groups
 
 This part of the Bicep code iterates over `mgRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Management Group scope.
 
@@ -150,7 +150,7 @@ Here's an example of specifying a `mgRoleAssignments`:
 
 </details>
 
-## Move Subscriptions to Management Groups
+## 3. Move Subscriptions to Management Groups
 
 This part of the Bicep code iterates over `subscriptions` parameter defined in `parameters.json` to move Subscription(s) under defined Management Group.
 
@@ -204,7 +204,7 @@ Here's an example of specifying a `subscriptions`:
 
 </details>
 
-## Create Role Assignments for Subscriptions
+## 4. Create Role Assignments for Subscriptions
 
 This part of the Bicep code iterates over `subRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Subscription scope.
 
@@ -279,11 +279,11 @@ Here's an example of specifying a `subRoleAssignments`:
 
 </details>
 
-## Retrieve Tenant Root Management Group
+## 5. Retrieve Tenant Root Management Group
 
 This part of the code retrieves default **Tenant Root Group** management group resource. This will be used in next step to define Default Management Group Settings.
 
-## Configure Default Management Group Settings
+## 6. Configure Default Management Group Settings
 
 This part of the code configures Default Management Group Settings. 
 
