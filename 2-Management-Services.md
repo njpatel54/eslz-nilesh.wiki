@@ -32,22 +32,41 @@
 | `opscope  `                   | Operations Scope                                                                           |
 | `region`                      | Region (e.g. usva)                                                                         |
 
-The second Bicep parameter file that we will utilize (./eslz/managementGroups/.parameters/parameters.json) is to provide input through Subscriptions array.
+**Note** - The second Bicep parameter file that we will utilize (./eslz/managementGroups/.parameters/parameters.json) is to provide input through Subscriptions array.
 
 ## Tags
+
+`tags.json` is located at **./eslz/tags.json** contains all the tags that will utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
+
+**Important** - `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
+
+Here's an example of `tags.json` file:
+
 <details>
 
+<summary>Parameter JSON format</summary>
+
+```json
     "ccsTags": {
         "value": {
           "Customer": "CCS Azure",
           "ProjectID": "A2g-0",
           "ProjectName": "A2g Platform",
-          "SecurityContactEmail": "ccsao-1669@azgperatonpartners.onmicrosoft.us",
-          "TechContactEmail": "ccsao-1669@azgperatonpartners.onmicrosoft.us"
+          "SecurityContactEmail": "your@email.com",
+          "TechContactEmail": "your@email.com"
         }
     }
-
+```
 </details>
+
+## Variable (tags)
+
+`tags` variable is created using contnet from `tag.json` file.
+
+**var tags = json(loadTextContent('../tags.json'))**
+
+
+## Variable (ccsCombinedTags)
 
 ## 1. Create Resoruce Group
 
