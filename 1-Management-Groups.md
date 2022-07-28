@@ -16,23 +16,68 @@ This workflow carries out following tasks.
 6. Configure Default Management Group Settings
 
 
-### Parameter Usage: `addressPrefixes`
+### Parameter Usage: `managementGroups`
 
-The `addressPrefixes` parameter accepts a JSON Array of string values containing the IP Address Prefixes for the Virtual Network (vNet).
+The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
 
-Here's an example of specifying a single Address Prefix:
+Here's an example of specifying a managementGroups:
 
+`parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have renamed.)
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
-"addressPrefixes": {
-    "value": [
-        "10.1.0.0/16"
-    ]
-}
+    "managementGroups": {
+      "value": [
+        {
+          "name": "mg-A2g",
+          "displayName": "mg-A2g",
+          "parentId": "<xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx>"
+        },
+        {
+          "name": "mg-A2g-Platform",
+          "displayName": "mg-A2g-Platform",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Connectivity",
+          "displayName": "mg-A2g-Connectivity",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Identity",
+          "displayName": "mg-A2g-Identity",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Management",
+          "displayName": "mg-A2g-Management",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Shared-Services",
+          "displayName": "mg-A2g-Shared-Services",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Landing-Zones",
+          "displayName": "mg-A2g-Landing-Zones",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Decommissioned",
+          "displayName": "mg-A2g-Decommissioned",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Sandbox",
+          "displayName": "mg-A2g-Sandbox",
+          "parentId": "mg-A2g"
+        }
+      ]
+    },
 ```
 
 </details>
