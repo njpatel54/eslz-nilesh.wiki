@@ -182,6 +182,7 @@ Here's an example of specifying a `subscriptions`:
       ]
     }
 ```
+
 <details>
 
 ### Create Role Assignments for Subscriptions
