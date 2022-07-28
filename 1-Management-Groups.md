@@ -116,7 +116,7 @@ The `mgRoleAssignments` parameter accepts a JSON Array containing one or more Ro
 | :-------------------------| :------------------------------------------------|
 | `managementGroupName`     | Name of the Management Group                     |
 | `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
-| `principalIds`            | `objectId` of user, group or service principle   |
+| `principalIds`            | `objectId`'s of user, group or service principle |
 
 
 **Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
@@ -216,7 +216,7 @@ The `subRoleAssignments` parameter accepts a JSON Array containing one or more R
 | :-------------------------| :----------------------------------------------- |
 | `subscriptionId`          | `subscriptionId` value of specific Subscription  |
 | `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
-| `principalIds`            | `objectId` of user, group or service principle   |
+| `principalIds`            | `objectId`'s of user, group or service principle |
 
 
 **Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription. <br>

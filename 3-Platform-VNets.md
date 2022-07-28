@@ -101,22 +101,24 @@ Here's an example of `tags.json` file:
 
 The `hubNetworkSecurityGroups` parameter accepts a JSON Array containing the Network Security Groups (name, securityRules, roleAssignments).
 
-| Name                                                            | Description                                    |
-| :---------------------------------------------------------------| :----------------------------------------------|
-| `name`                                                          | Name of Network Security Group                 |
-| `securityRules` --> `name`                                      | Name of Network Security Rule                  |
-| `securityRules` --> `properties` --> `access`                   | Access type                                    |
-| `securityRules` --> `properties` --> `direction`                | Direction                                      |
-| `securityRules` --> `properties` --> `priority`                 | Priority                                       |
-| `securityRules` --> `properties` --> `sourceAddressPrefix`      | Source Address Prefix                          |
-| `securityRules` --> `properties` --> `destinationAddressPrefix` | Destination Address Prefix                     |
-| `securityRules` --> `properties` --> `protocol`                 | Protocol                                       |
-| `securityRules` --> `properties` --> `sourcePortRange`          | Source Port Range                              |
-| `securityRules` --> `properties` --> `destinationPortRange`     | Destination Port Range                         |
-| `securityRules` --> `properties` --> `destinationPortRanges`    | Destination Port Ranges                        |
-| `roleAssignments`                                               | Array of Role Assignments                      |
-| `roleAssignments` --> `roleDefinitionIdOrName`                  | Azure Role Definition Name                     |
+| Name                                                            | Description                                      |
+| :---------------------------------------------------------------| :------------------------------------------------|
+| `name`                                                          | Name of Network Security Group                   |
+| `securityRules` --> `name`                                      | Name of Network Security Rule                    |
+| `securityRules` --> `properties` --> `access`                   | Access type                                      |
+| `securityRules` --> `properties` --> `direction`                | Direction                                        |
+| `securityRules` --> `properties` --> `priority`                 | Priority                                         |
+| `securityRules` --> `properties` --> `sourceAddressPrefix`      | Source Address Prefix                            |
+| `securityRules` --> `properties` --> `destinationAddressPrefix` | Destination Address Prefix                       |
+| `securityRules` --> `properties` --> `protocol`                 | Protocol                                         |
+| `securityRules` --> `properties` --> `sourcePortRange`          | Source Port Range                                |
+| `securityRules` --> `properties` --> `destinationPortRange`     | Destination Port Range                           |
+| `securityRules` --> `properties` --> `destinationPortRanges`    | Destination Port Ranges                          |
+| `roleAssignments`                                               | Array of Role Assignments                        |
+| `roleAssignments` --> `roleDefinitionIdOrName`                  | Azure Role Definition Name                       |
 | `roleAssignments` --> `principalIds`                            | `objectId`'s of user, group or service principle |
+
+**Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `hubNetworkSecurityGroups`:
 
@@ -248,7 +250,7 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
                 {
                     "roleDefinitionIdOrName": "Contributor",
                     "principalIds": [
-                        "40b2dd0e-b831-4f53-b691-540cacbdd281"
+                        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
                     ]
                 }
             ]
