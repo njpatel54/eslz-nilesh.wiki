@@ -23,7 +23,7 @@
 | Parameter Name                | Description                                                                                |
 | :-----------------------------| :------------------------------------------------------------------------------------------|
 | `logaSentinelGallerySolution` | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
-| `logaGallerySolutions`        | Array of Gallery Solutions for LAW (For resource Diagnostics Settings - Log LogCollection) |
+| `logaGallerySolutions`        | Array of Gallery Solutions for LAW (For resource Diagnostics Settings Logs)                |
 | `storageaccount_sku`          | Storage Account SKU                                                                        |
 | `authorizationRules`          | Array of Authorization Rules for Event Hub Namespce                                        |
 | `eventHubs`                   | Azure of Event Hubs                                                                        |
@@ -75,7 +75,7 @@ Here's an example of `tags.json` file:
 This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
 
 - Log Analytics Workspace for Azure Sentinel
-- Log Analytics Workspace for resource Diagnostics Settings - Log LogCollection
+- Log Analytics Workspace for resource Diagnostics Settings Logs
 - Solutions
 - Storage Account for resource Diagnostics Settings - Log LogCollection
 - Event Hub Namespace and Event Hub to stream logs
@@ -117,7 +117,7 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
 
 ## 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
 
-This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings - Log LogCollection. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings Logs. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
 #### Parameter Usage: `logaGallerySolutions`
 
@@ -201,9 +201,11 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 ## 4. Create Storage Account
 
-#### Parameter Usage: `managementGroups`
+This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
 
-The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+#### Parameter Usage: `storageaccount_sku`
+
+The `storageaccount_sku` parameter accepts a string value containing the Storage Account SKU.
 
 | Name           | Description                                         |
 | :--------------| :-------------------------------------------------- |
@@ -212,16 +214,18 @@ The `managementGroups` parameter accepts a JSON Array containing the Management 
 | `parentId`     | Management Group ID of the parent Management Group  |
 
 
-**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+**Important** - Value `storageaccount_sku` must be replaced with appropriate Storage Account SKU.
 
-Here's an example of specifying a `managementGroups`:
+Here's an example of specifying a `storageaccount_sku`:
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
-
+    "storageaccount_sku": {
+      "value":"Standard_LRS"
+    }
 ```
 
 </details>
