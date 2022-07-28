@@ -72,7 +72,7 @@ Here's an example of `tags.json` file:
 
 ## 1. Create Resoruce Group
 
-This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
+**Module (siem_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
 
 - Log Analytics Workspace for Azure Sentinel
 - Log Analytics Workspace for resource Diagnostics Settings Logs
@@ -83,7 +83,7 @@ This part of the Bicep code will create **Resrouce Group** in **Management Subsc
 
 ## 2. Create Log Analytics Workspace for Azure Sentinel
 
-This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+**Module** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
 #### Parameter Usage: `logaSentinelGallerySolution`
 
@@ -117,7 +117,7 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
 
 ## 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
 
-This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings Logs. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+**Module** - This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings Logs. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
 #### Parameter Usage: `logaGallerySolutions`
 
@@ -231,7 +231,7 @@ Following input parameters are using output values from other modules.
 
 ## 5. Create Event Hub Namespace and Event Hub
 
-This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
+**Module** - This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
 
 #### Parameter Usage: `authorizationRules` & `eventHubs`
 
