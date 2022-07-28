@@ -283,7 +283,7 @@ The `hubVnetAddressPrefixes` parameter accepts an array of Hub Virtual Network A
 
 | Name                      | Description                              |
 | :-------------------------| :----------------------------------------|
-| `hubVnetAddressPrefixes`  | Hub Virtual Network Address Prefixe(s)   |
+| `hubVnetAddressPrefixes`  | Hub Virtual Network Address Prefixes     |
 
 The `hubVnetSubnets` parameter accepts an array of Subnets.
 
@@ -439,6 +439,38 @@ Here's an example of specifying a `hubVnetSubnets`:
 </details>
 
 ## 4. Create Spoke Resoruce Group(s)
+
+**Module (spokeRg)** - This part of the Bicep code will create **Resrouce Group** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
+
+- **Virtual Network** for each Spoke
+
+#### Parameter Usage: `spokeVnets`
+
+The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
+
+| Name                                                                                   | Description                                                     |
+| :------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| `spokeVnets` --> `name`                                                                | Name of the Spoke Virtual Network                               |
+| `spokeVnets` --> `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
+| `spokeVnets` --> `addressPrefix`                                                       | Spoke Virtual Network Address Prefixes                          |
+| `spokeVnets` --> `subnets`                                                             | Array of Subnets                                                |
+| `spokeVnets` --> `subnets`--> `name`                                                   | Name of the Subnet                                              |
+| `spokeVnets` --> `subnets`--> `addressPrefix`                                          | Subnet AddressPrefix                                            |
+| `spokeVnets` --> `subnets`--> `networkSecurityGroupId`                                 | `resourceId` of Network Security Group                          |
+| `spokeVnets` --> `subnets`--> `serviceEndpoints`                                       | Array of Service Endpoints                                      |
+| `spokeVnets` --> `subnets`--> `serviceEndpoints` --> `service`                         | Azure Service (e.g. `Microsoft.Sql`)                            |
+| `spokeVnets` --> `subnets`--> `privateEndpointNetworkPolicies`                         | `Enabled` or `Disabled` - Private Endpoint Network Policies     |
+| `spokeVnets` --> `subnets`--> `privateLinkServiceNetworkPolicies`                      | `Enabled` or `Disabled` - Private Link Service Network Policies |
+| `spokeVnets` --> `virtualNetworkPeerings`                                              | Array of Virtual Network Peerings                               |
+| `spokeVnets` --> `virtualNetworkPeerings` --> `remoteVirtualNetworkId`                 | `resourceId` of Hub Virtual Network                             |
+| `spokeVnets` --> `virtualNetworkPeerings` --> `allowForwardedTraffic`                  | `True` or `False`                                               |
+| `spokeVnets` --> `virtualNetworkPeerings` --> `allowGatewayTransit`                    | `True` or `False`                                               |      
+| `spokeVnets` --> `virtualNetworkPeerings` --> `allowVirtualNetworkAccess`              | `True` or `False`                                               |
+| `spokeVnets` --> `virtualNetworkPeerings` --> `useRemoteGateways`                      | `True` or `False`                                               |
+| `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringEnabled`                   | `True` or `False`                                               |
+| `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringAllowVirtualNetworkAccess` | `True` or `False`                                               |
+| `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringAllowForwardedTraffic`     | `True` or `False`                                               |
+
 ## 5. Create Spoke Virtual Network(s)
 ## 6. Create Public IP Address for Azure Firewall
 ## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
