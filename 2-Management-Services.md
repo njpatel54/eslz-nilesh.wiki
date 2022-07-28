@@ -30,7 +30,7 @@
 | `diagSettingName`             | Diagnostic Settings Name                                                                   |  
 | `projowner`                   | Project Owner                                                                              |
 | `opscope  `                   | Operations Scope                                                                           |
-| `region`                      | Region                                                                                     |
+| `region`                      | Region (e.g. usva)                                                                         |
 
 
 ##  1. Create Resoruce Group
