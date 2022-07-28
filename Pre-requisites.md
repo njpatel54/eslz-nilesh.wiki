@@ -87,13 +87,4 @@ Note - You should have at least following subscriptions already created.
 | `AZURE_SSVCSUBSCRIPTIONID`  | xxxxx-xxxx-xxxx-xxx-xxxxxx                                    | Shared Services Subscription ID |
 | `AZURE_LZ01SUBSCRIPTIONID`  | xxxxx-xxxx-xxxx-xxx-xxxxxx                                    | Landing Zone Subscription ID    |
 
-### 4. Run GitHub Workflows
-The GitHub workflows should be executed in the following order:
-- 1-management-groups.yml
-- 2-management-services.yml
-- 3-platform-vnets.yml
-- eslz-platform-policy-definitions.yml
-- eslz-mg-policy-assignment.yml
-- eslz-sub-policy-assignment.yml
-- eslz-rg-policy-assignment.yml
 
