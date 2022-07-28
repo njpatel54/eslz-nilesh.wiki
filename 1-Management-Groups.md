@@ -17,6 +17,9 @@ This workflow carries out following tasks.
 
 
 ## Create Management Groups
+
+This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
+
 ### Parameter Usage: `managementGroups`
 
 The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
