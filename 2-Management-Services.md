@@ -102,15 +102,15 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "logaSentinelGallerySolution": {
-      "value": [
-          {
-            "name": "SecurityInsights",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          }
-      ]
-    }
+"logaSentinelGallerySolution": {
+    "value": [
+        {
+        "name": "SecurityInsights",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        }
+    ]
+}
 ```
 
 </details>
@@ -136,65 +136,65 @@ Here's an example of specifying a `logaGallerySolutions`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "logaGallerySolutions": {
-      "value": [
-          {
-            "name": "AgentHealthAssessment",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "AntiMalware",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "AzureActivity",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "ChangeTracking",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "Security",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "ServiceMap",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "SQLAdvancedThreatProtection",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "SQLAssessment",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "SQLVulnerabilityAssessment",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "Updates",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          },
-          {
-            "name": "VMInsights",
-            "product": "OMSGallery",
-            "publisher": "Microsoft"
-          }
-      ]
-    }
+"logaGallerySolutions": {
+    "value": [
+        {
+        "name": "AgentHealthAssessment",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "AntiMalware",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "AzureActivity",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "ChangeTracking",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "Security",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "ServiceMap",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "SQLAdvancedThreatProtection",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "SQLAssessment",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "SQLVulnerabilityAssessment",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "Updates",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        },
+        {
+        "name": "VMInsights",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        }
+    ]
+}
 ```
 
 </details>
@@ -216,9 +216,9 @@ Here's an example of specifying a `storageaccount_sku`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "storageaccount_sku": {
-      "value":"Standard_LRS"
-    }
+"storageaccount_sku": {
+    "value":"Standard_LRS"
+}
 ```
 
 </details>
@@ -252,25 +252,25 @@ Here's an example of specifying a `authorizationRules`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "authorizationRules": {
-        "value": [
-            {
-                "name": "RootManageSharedAccessKey",
-                "rights": [
-                    "Listen",
-                    "Manage",
-                    "Send"
-                ]
-            },
-            {
-                "name": "SendListenAccess",
-                "rights": [
-                    "Listen",
-                    "Send"
-                ]
-            }
-        ]
-    }
+"authorizationRules": {
+    "value": [
+        {
+            "name": "RootManageSharedAccessKey",
+            "rights": [
+                "Listen",
+                "Manage",
+                "Send"
+            ]
+        },
+        {
+            "name": "SendListenAccess",
+            "rights": [
+                "Listen",
+                "Send"
+            ]
+        }
+    ]
+}
 ```
 
 </details>
@@ -283,31 +283,31 @@ Here's an example of specifying a `eventHubs`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "eventHubs": {
-        "value": [
-            {
-                "name": "evh-ccs-prod-usva-001",
-                "partitionCount": 1,
-                "authorizationRules": [
-                    {
-                        "name": "RootManageSharedAccessKey",
-                        "rights": [
-                            "Listen",
-                            "Manage",
-                            "Send"
-                        ]
-                    },
-                    {
-                        "name": "SendListenAccess",
-                        "rights": [
-                            "Listen",
-                            "Send"
-                        ]
-                    }
-                ]
-            }
-        ]
-    }
+"eventHubs": {
+    "value": [
+        {
+            "name": "evh-ccs-prod-usva-001",
+            "partitionCount": 1,
+            "authorizationRules": [
+                {
+                    "name": "RootManageSharedAccessKey",
+                    "rights": [
+                        "Listen",
+                        "Manage",
+                        "Send"
+                    ]
+                },
+                {
+                    "name": "SendListenAccess",
+                    "rights": [
+                        "Listen",
+                        "Send"
+                    ]
+                }
+            ]
+        }
+    ]
+}
 ```
 
 </details>
