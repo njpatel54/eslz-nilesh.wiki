@@ -201,7 +201,7 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 ## 4. Create Storage Account
 
-This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
+**Module** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
 
 #### Parameter Usage: `storageaccount_sku`
 
