@@ -93,8 +93,50 @@ Here's an example of `tags.json` file:
 - **Public IP** for Azure Bastion Host
 - **Azure Bastion Host**
 
-
 ## 2. Create Hub Network Security Group(s)
+
+**Module (hubNsgs)** - This part of the Bicep code will create Network Security Groups for Hub Virtual Network Subnets. It iterates over `hubNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
+
+#### Parameter Usage: `hubNetworkSecurityGroups`
+
+The `hubNetworkSecurityGroups` parameter accepts a JSON Array containing the Network Security Groups (name, securityRules).
+
+| Name                                                            | Description                     |
+| :---------------------------------------------------------------| :-------------------------------|
+| `name`                                                          | Name of Network Security Group  |
+| `securityRules` --> `name`                                      | Name of Network Security Rule   |
+| `securityRules` --> `properties` --> `access`                   | Access type                     |
+| `securityRules` --> `properties` --> `direction`                | Direction                       |
+| `securityRules` --> `properties` --> `priority`                 | Priority                        |
+| `securityRules` --> `properties` --> `sourceAddressPrefix`      | Source Address Prefix           |
+| `securityRules` --> `properties` --> `destinationAddressPrefix` | Destination Address Prefix      |
+| `securityRules` --> `properties` --> `protocol`                 | Protocol                        |
+| `securityRules` --> `properties` --> `sourcePortRange`          | Source Port Range               |
+| `securityRules` --> `properties` --> `destinationPortRange`     | Destination Port Range          |
+| `securityRules` --> `properties` --> `destinationPortRanges`    | Destination Port Ranges         |
+
+
+Here's an example of specifying a `hubNetworkSecurityGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"logaSentinelGallerySolution": {
+    "value": [
+        {
+        "name": "SecurityInsights",
+        "product": "OMSGallery",
+        "publisher": "Microsoft"
+        }
+    ]
+}
+```
+
+</details>
+
+
 ## 3. Create Hub Virtual Network
 ## 4. Create Spoke Resoruce Group(s)
 ## 5. Create Spoke Virtual Network(s)
