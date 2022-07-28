@@ -52,7 +52,7 @@ Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 5. On **Add a client secret** page, provide appropriate **Description** for this secret and choose appropriate expiration time under **Expires**. Click **Add**.
 
-6. **Important** - Make sure to copy the **value** of the newly created client secret as this will be needed in the steps below.
+6. **Important** - Make sure to copy the **Value** of the newly created client secret as this will be needed in the steps below.
 
     ![](./media/0-Client-Secret.jpg)
 
