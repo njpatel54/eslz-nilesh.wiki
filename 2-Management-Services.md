@@ -47,15 +47,15 @@ Here's an example of `tags.json` file:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "ccsTags": {
-        "value": {
-          "Customer": "CCS Azure",
-          "ProjectID": "A2g-0",
-          "ProjectName": "A2g Platform",
-          "SecurityContactEmail": "your@email.com",
-          "TechContactEmail": "your@email.com"
-        }
+"ccsTags": {
+    "value": {
+        "Customer": "CCS Azure",
+        "ProjectID": "A2g-0",
+        "ProjectName": "A2g Platform",
+        "SecurityContactEmail": "your@email.com",
+        "TechContactEmail": "your@email.com"
     }
+}
 ```
 </details>
 
@@ -236,7 +236,7 @@ The `authorizationRules` parameter accepts a JSON Array containing the Authoriza
 | `name`         | Name of the Authorization Rule                      |
 | `rights`       | Rights for Authorization Rule                       |
 
-The `eventHubs` parameter accepts a JSON Array containing the Authorization Rules (name, partitionCount, authorizationRules (name, rights)).
+The `eventHubs` parameter accepts a JSON Array containing the Event Hub(s) & Authorization Rules (name, partitionCount, authorizationRules (name, rights)).
 
 | Name                                  | Description                                         |
 | :-------------------------------------| :-------------------------------------------------- |
