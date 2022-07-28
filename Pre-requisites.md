@@ -11,6 +11,44 @@ To achieve this following is required:
 
 *   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
 
+### Elevate Access to manage Azure resources in the directory
+
+1.1  Login to Azure portal as a user with **Global Administrator** privilege.
+
+1.2  Open **Azure Active Directory**.
+
+1.3  Under **Manage**, select **Properties**. Then under **Access management for Azure resources** set the toggle to **Yes**.
+
+![](./media/0-User-Rights-Administrator.jpg)
+
+### Grant Access to the User at *tenant root scope “/”* to deploy Enterprise-Scale
+
+You can use either Bash (CLI) or PowerShell to create the roleAssignment for the current user – or a dedicated user – that will do the deployment.
+
+Bash:
+
+```bash
+#sign  into AZ CLI, this will redirect you to a web browser for authentication, if required
+az login
+
+#assign Owner role to Tenant root scope  ("/") as a Owner (gets object Id of the current user (az login))
+az role assignment create --scope '/'  --role 'Owner' --assignee-object-id $(az ad signed-in-user show --query id --output tsv)
+```
+
+Powershell:
+
+```powershell
+#sign in to Azure  from Powershell, this will redirect you to a web browser for authentication, if required
+Connect-AzAccount
+
+#get object Id of  the current user (that is used above)
+$user = Get-AzADUser -UserPrincipalName (Get-AzContext).Account
+
+#assign Owner  role to Tenant root scope ("/") as a User Access Administrator
+New-AzRoleAssignment -Scope '/' -RoleDefinitionName 'Owner' -ObjectId $user.Id
+```
+
+> Please note: sometimes it can take up to 15 minutes for permission to propagate at tenant root scope. It is highly recommended that you log out and log back in to refresh the token before you proceed with the deployment.*
 
 ## 1. Install Azure Active Directory (AAD) Pre-requisites
 Azure Active Directory (AAD) pre-requisites items including Groups, Service Principal and Role Assignments are required to perform subsequent deployment steps.  This step is intended to be executed **one time** on first deployment.  It is packaged as a single PowerShell script (**deploy-aadprereqs.ps1**) and intended to be executed interactively from a PowerShell instance with access to the management plane of target Azure environment.  
