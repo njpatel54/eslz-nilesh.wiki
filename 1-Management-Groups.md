@@ -1,5 +1,3 @@
-## Management Groups
-
 |  Type                  |  Location                                                 |
 |:-----------------------|:----------------------------------------------------------|
 | GitHub Workflow file   | **.github/workflows/1-management-groups.yml**             |
@@ -15,7 +13,7 @@ This workflow carries out following tasks.
 5. [Retrieve Tenant Root Management Group](#retrieve-tenant-root-management-group)
 6. [Configure Default Management Group Settings](#configure-default-management-group-settings)
 
-The Bicep parameters file
+The Bicep parameters file contains following parameters.
 
 | Parameter Name                         | Description                                                                                             |
 | :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
