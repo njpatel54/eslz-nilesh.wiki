@@ -207,13 +207,6 @@ This part of the Bicep code will create Storage Account for resource Diagnostics
 
 The `storageaccount_sku` parameter accepts a string value containing the Storage Account SKU.
 
-| Name           | Description                                         |
-| :--------------| :-------------------------------------------------- |
-| `name`         | Name of the Management Group                        |
-| `displayName`  | Display Name of the Management Group                |
-| `parentId`     | Management Group ID of the parent Management Group  |
-
-
 **Important** - Value `storageaccount_sku` must be replaced with appropriate Storage Account SKU.
 
 Here's an example of specifying a `storageaccount_sku`:
