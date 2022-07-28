@@ -20,16 +20,17 @@
 
 ### The Bicep parameters file contains following parameters.
 
-| Parameter Name                         | Description                                                                                             |
-| :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
-| `logaSentinelGallerySolution`                            | Settings that sets the default Management Group under which new subscriptions get added in this tenant. |
-| `logaGallerySolutions` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)                                                    |
-| `storageaccount_sku`                     | Array of Management Groups hierarchy                                                                    |
-| `authorizationRules`                        | Array of Platform Subscription IDs and corresponding Management Group                                   |
-| `eventHubs`                             | Azure AD Tenant ID                                                                                      |
-| `diagSettingName`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
-| `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
-
+| Parameter Name                | Description                                                                                |
+| :-----------------------------| :------------------------------------------------------------------------------------------|
+| `logaSentinelGallerySolution` | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
+| `logaGallerySolutions`        | Array of Gallery Solutions for LAW (For resource Diagnostics Settings - Log LogCollection) |
+| `storageaccount_sku`          | Storage Account SKU                                                                        |
+| `authorizationRules`          | Array of Authorization Rules for Event Hub Namespce                                        |
+| `eventHubs`                   | Azure of Event Hubs                                                                        |
+| `diagSettingName`             | Diagnostic Settings Name                                                                   |  
+| `projowner`                   | Project Owner                                                                              |
+| `opscope  `                   | Operations Scope                                                                           |
+| `region`                      | Region                                                                                     |
 
 
 ##  1. Create Resoruce Group
