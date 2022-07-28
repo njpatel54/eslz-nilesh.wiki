@@ -225,27 +225,89 @@ Here's an example of specifying a `storageaccount_sku`:
 
 ## 5. Create Event Hub Namespace and Event Hub
 
-#### Parameter Usage: `managementGroups`
+This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
 
-The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+#### Parameter Usage: `authorizationRules` & `eventHubs`
+
+The `authorizationRules` parameter accepts a JSON Array containing the Authorization Rules (name, rights).
 
 | Name           | Description                                         |
 | :--------------| :-------------------------------------------------- |
-| `name`         | Name of the Management Group                        |
-| `displayName`  | Display Name of the Management Group                |
-| `parentId`     | Management Group ID of the parent Management Group  |
+| `name`         | Name of the Authorization Rule                      |
+| `rights`       | Rights for Authorization Rule                       |
 
+The `eventHubs` parameter accepts a JSON Array containing the Authorization Rules (name, partitionCount, authorizationRules (name, rights)).
 
-**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+| Name                                  | Description                                         |
+| :-------------------------------------| :-------------------------------------------------- |
+| `name`                                | Name of the Event Hub                               |
+| `rights`                              | Partition Count for Event Hub                       |
+| `authorizationRules`-->`name`         | Name of the Authorization Rule                      |
+| `authorizationRules`-->`rights`       | Rights for Authorization Rule                       |
 
-Here's an example of specifying a `managementGroups`:
+Here's an example of specifying a `authorizationRules`:
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
+    "authorizationRules": {
+        "value": [
+            {
+                "name": "RootManageSharedAccessKey",
+                "rights": [
+                    "Listen",
+                    "Manage",
+                    "Send"
+                ]
+            },
+            {
+                "name": "SendListenAccess",
+                "rights": [
+                    "Listen",
+                    "Send"
+                ]
+            }
+        ]
+    }
+```
 
+</details>
+
+
+Here's an example of specifying a `eventHubs`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+    "eventHubs": {
+        "value": [
+            {
+                "name": "evh-ccs-prod-usva-001",
+                "partitionCount": 1,
+                "authorizationRules": [
+                    {
+                        "name": "RootManageSharedAccessKey",
+                        "rights": [
+                            "Listen",
+                            "Manage",
+                            "Send"
+                        ]
+                    },
+                    {
+                        "name": "SendListenAccess",
+                        "rights": [
+                            "Listen",
+                            "Send"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
 ```
 
 </details>
