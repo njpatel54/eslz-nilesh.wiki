@@ -26,7 +26,7 @@
 | :------------------------------------| :-------------------------------------------------------|
 | `hubNetworkSecurityGroups`           | Array of NSGs for Hub Virtual Network                   |
 | `hubVnetName`                        | Hub Virtual Network Name                                |
-| `hubVnetSubscriptionId`              | Subscription where Hub Virtual Network will be created  |
+| `hubVnetSubscriptionId`              | `subscriptionId` of **Connectivity Subscription** where Hub Virtual Network will be created  |
 | `hubVnetAddressPrefixes`             | Array of Hub Virtual Network Address Prefixes           |
 | `hubVnetSubnets`                     | Array of Hub Virtual Network Subnets                    |
 | `spokeVnets`                         | Array of Spoke Virtual Network(s)                       |
