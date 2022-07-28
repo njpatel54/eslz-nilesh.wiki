@@ -17,15 +17,15 @@ This workflow carries out following tasks.
 
 The Bicep parameters file
 
-| Parameter Name                         | Description |
-| :--------------------------------------| :-- |
+| Parameter Name                         | Description                                                                                             |
+| :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
 | `onboardmg`                            | Settings that sets the default Management Group under which new subscriptions get added in this tenant. |
-| `requireAuthorizationForGroupCreation` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)|
-| `managementGroups`                     | Array of Management Groups hierarchy |
-| `subscriptions`                        | Array of Platform Subscription IDs and corresponding Management Group |
-| `tenantid`                             | Azure AD Tenant ID |
-| `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope |
-| `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope |
+| `requireAuthorizationForGroupCreation` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)                                                    |
+| `managementGroups`                     | Array of Management Groups hierarchy                                                                    |
+| `subscriptions`                        | Array of Platform Subscription IDs and corresponding Management Group                                   |
+| `tenantid`                             | Azure AD Tenant ID                                                                                      |
+| `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
+| `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
 
 ### Create Management Groups
 
@@ -35,67 +35,74 @@ This part of the Bicep code iterates over `managementGroups` parameter defined i
 
 The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
 
+| Name                                   | Description                 |
+| :--------------------------------------| :-------------------------- |
+| `name`         | Name of the Management Group                        |
+| `displayName`  | Display Name of the Management Group                |
+| `parentId`     | Management Group ID of the parent Management Group  |
+
+
 **Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
 
 Here's an example of specifying a `managementGroups`:
 
-  <details>
+<details>
 
-  <summary>Parameter JSON format</summary>
+<summary>Parameter JSON format</summary>
 
-  ```json
-      "managementGroups": {
-        "value": [
-          {
-            "name": "mg-A2g",
-            "displayName": "mg-A2g",
-            "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          },
-          {
-            "name": "mg-A2g-Platform",
-            "displayName": "mg-A2g-Platform",
-            "parentId": "mg-A2g"
-          },
-          {
-            "name": "mg-A2g-Connectivity",
-            "displayName": "mg-A2g-Connectivity",
-            "parentId": "mg-A2g-Platform"
-          },
-          {
-            "name": "mg-A2g-Identity",
-            "displayName": "mg-A2g-Identity",
-            "parentId": "mg-A2g-Platform"
-          },
-          {
-            "name": "mg-A2g-Management",
-            "displayName": "mg-A2g-Management",
-            "parentId": "mg-A2g-Platform"
-          },
-          {
-            "name": "mg-A2g-Shared-Services",
-            "displayName": "mg-A2g-Shared-Services",
-            "parentId": "mg-A2g-Platform"
-          },
-          {
-            "name": "mg-A2g-Landing-Zones",
-            "displayName": "mg-A2g-Landing-Zones",
-            "parentId": "mg-A2g"
-          },
-          {
-            "name": "mg-A2g-Decommissioned",
-            "displayName": "mg-A2g-Decommissioned",
-            "parentId": "mg-A2g"
-          },
-          {
-            "name": "mg-A2g-Sandbox",
-            "displayName": "mg-A2g-Sandbox",
-            "parentId": "mg-A2g"
-          }
-        ]
-      }
-  ```
+```json
+    "managementGroups": {
+      "value": [
+        {
+          "name": "mg-A2g",
+          "displayName": "mg-A2g",
+          "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        },
+        {
+          "name": "mg-A2g-Platform",
+          "displayName": "mg-A2g-Platform",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Connectivity",
+          "displayName": "mg-A2g-Connectivity",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Identity",
+          "displayName": "mg-A2g-Identity",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Management",
+          "displayName": "mg-A2g-Management",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Shared-Services",
+          "displayName": "mg-A2g-Shared-Services",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Landing-Zones",
+          "displayName": "mg-A2g-Landing-Zones",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Decommissioned",
+          "displayName": "mg-A2g-Decommissioned",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Sandbox",
+          "displayName": "mg-A2g-Sandbox",
+          "parentId": "mg-A2g"
+        }
+      ]
+    }
+```
 
-  </details>
+</details>
 
 ### Create Role Assignments for Management Groups
 
