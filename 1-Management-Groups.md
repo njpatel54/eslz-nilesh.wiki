@@ -1,10 +1,12 @@
+### Important Files and their locations for this step.
+
 |  Type                  |  Location                                                 |
 |:-----------------------|:----------------------------------------------------------|
 | GitHub Workflow file   | **.github/workflows/1-management-groups.yml**             |
 | Bicep deployment file  | **./eslz/managementGroups/deploy.bicep**                  |
 | Bicep parameters file  | **./eslz/managementGroups/.parameters/parameters.json**   |
 
-This workflow carries out following tasks.
+### This workflow carries out following tasks.
 
 1. [Create Management Groups](#create-management-groups)
 2. [Create Role Assignments for Management Groups](#create-role-assignments-for-management-groups)
@@ -13,7 +15,7 @@ This workflow carries out following tasks.
 5. [Retrieve Tenant Root Management Group](#retrieve-tenant-root-management-group)
 6. [Configure Default Management Group Settings](#configure-default-management-group-settings)
 
-The Bicep parameters file contains following parameters.
+### The Bicep parameters file contains following parameters.
 
 | Parameter Name                         | Description                                                                                             |
 | :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
