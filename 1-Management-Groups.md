@@ -9,11 +9,11 @@
 This workflow carries out following tasks.
 
 1. [Create Management Groups](#create-management-groups)
-2. Create Role Assignments for Management Groups
-3. Move Subscriptions to Management Groups
-4. Create Role Assignments for Subscriptions
-5. Retrieve Tenant Root Management Group
-6. Configure Default Management Group Settings
+2. [Create Role Assignments for Management Groups](#create-role-assignments-for-management-groups)
+3. [Move Subscriptions to Management Groups](#move-subscriptions-to-management-groups)
+4. [Create Role Assignments for Subscriptions](#create-role-assignments-for-subscriptions)
+5. [Retrieve Tenant Root Management Group](#retrieve-tenant-root-management-group)
+6. [Configure Default Management Group Settings](#configure-default-management-group-settings)
 
 
 ## Create Management Groups
@@ -85,3 +85,24 @@ Here's an example of specifying a `managementGroups`:
 ```
 
 </details>
+
+## Create Role Assignments for Management Groups
+
+This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
+
+#### Parameter Usage: `managementGroups`
+
+The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+
+**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have renamed.)
+
+Here's an example of specifying a `managementGroups`:
+
+
+## Move Subscriptions to Management Groups
+
+## Create Role Assignments for Subscriptions
+
+## Retrieve Tenant Root Management Group
+
+## Configure Default Management Group Settings
