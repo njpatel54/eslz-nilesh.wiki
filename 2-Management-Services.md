@@ -323,35 +323,23 @@ Following input parameters are using output values from other module(s).
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`    | `sa.outputs.resourceId  `        | `resourceId` output of `sa` module    |
+| `diagnosticStorageAccountId`    | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
 ## 6. Create Automation Account and link it to Log Analytics Workspace
 
-#### Parameter Usage: `managementGroups`
+**Module (aa)** - This part of the Bicep code will create Automation Account and link it to link it to Log Analytics Workspace. 
 
-The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+Following input parameters are using output values from other module(s) or through `resourceId` function.
 
-| Name           | Description                                         |
-| :--------------| :-------------------------------------------------- |
-| `name`         | Name of the Management Group                        |
-| `displayName`  | Display Name of the Management Group                |
-| `parentId`     | Management Group ID of the parent Management Group  |
+| Parameter(s)                            | Value                            | Description                           |
+| :-------------------------------------- | :------------------------------- |:------------------------------------- |
+| `linkedWorkspaceResourceId`             | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
+| `diagnosticStorageAccountId`            | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticWorkspaceId`                 | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
+| `diagnosticEventHubName`                | `eventHubs[0].name`              | First Event Hub name from `eventHubs` object in parameter file  |
+| `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
 
-
-**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
-
-Here's an example of specifying a `managementGroups`:
-
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-
-```
-
-</details>
 
 ## 7. Configure Diagnostics Settings for Subscriptions
 
