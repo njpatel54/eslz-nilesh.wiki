@@ -39,63 +39,63 @@ The `managementGroups` parameter accepts a JSON Array containing the Management 
 
 Here's an example of specifying a `managementGroups`:
 
-<details>
+  <details>
 
-<summary>Parameter JSON format</summary>
+  <summary>Parameter JSON format</summary>
 
-```json
-    "managementGroups": {
-      "value": [
-        {
-          "name": "mg-A2g",
-          "displayName": "mg-A2g",
-          "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-        },
-        {
-          "name": "mg-A2g-Platform",
-          "displayName": "mg-A2g-Platform",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Connectivity",
-          "displayName": "mg-A2g-Connectivity",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Identity",
-          "displayName": "mg-A2g-Identity",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Management",
-          "displayName": "mg-A2g-Management",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Shared-Services",
-          "displayName": "mg-A2g-Shared-Services",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Landing-Zones",
-          "displayName": "mg-A2g-Landing-Zones",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Decommissioned",
-          "displayName": "mg-A2g-Decommissioned",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Sandbox",
-          "displayName": "mg-A2g-Sandbox",
-          "parentId": "mg-A2g"
-        }
-      ]
-    }
-```
+  ```json
+      "managementGroups": {
+        "value": [
+          {
+            "name": "mg-A2g",
+            "displayName": "mg-A2g",
+            "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+          },
+          {
+            "name": "mg-A2g-Platform",
+            "displayName": "mg-A2g-Platform",
+            "parentId": "mg-A2g"
+          },
+          {
+            "name": "mg-A2g-Connectivity",
+            "displayName": "mg-A2g-Connectivity",
+            "parentId": "mg-A2g-Platform"
+          },
+          {
+            "name": "mg-A2g-Identity",
+            "displayName": "mg-A2g-Identity",
+            "parentId": "mg-A2g-Platform"
+          },
+          {
+            "name": "mg-A2g-Management",
+            "displayName": "mg-A2g-Management",
+            "parentId": "mg-A2g-Platform"
+          },
+          {
+            "name": "mg-A2g-Shared-Services",
+            "displayName": "mg-A2g-Shared-Services",
+            "parentId": "mg-A2g-Platform"
+          },
+          {
+            "name": "mg-A2g-Landing-Zones",
+            "displayName": "mg-A2g-Landing-Zones",
+            "parentId": "mg-A2g"
+          },
+          {
+            "name": "mg-A2g-Decommissioned",
+            "displayName": "mg-A2g-Decommissioned",
+            "parentId": "mg-A2g"
+          },
+          {
+            "name": "mg-A2g-Sandbox",
+            "displayName": "mg-A2g-Sandbox",
+            "parentId": "mg-A2g"
+          }
+        ]
+      }
+  ```
 
-</details>
+  </details>
 
 ### Create Role Assignments for Management Groups
 
