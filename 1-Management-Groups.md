@@ -212,11 +212,11 @@ Here's an example of specifying a `subscriptions`:
 
 The `subRoleAssignments` parameter accepts a JSON Array containing one or more Role Assignments (subscriptionId, roleDefinitionIdOrName, principalIds).
 
-| Name                      | Description                                                                                |
-| :-------------------------| :----------------------------------------------------------------------------------------- |
-| `subscriptionId`          | `subscriptionId` value of specific Subscription                                            |
-| `roleDefinitionIdOrName`  | Azure Role Definition Name                                                                 |
-| `principalIds`            | One or more `objectId` of the appropriate user, group or service principle to assign role  |
+| Name                      | Description                                      |
+| :-------------------------| :----------------------------------------------- |
+| `subscriptionId`          | `subscriptionId` value of specific Subscription  |
+| `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
+| `principalIds`            | `objectId` of user, group or service principle   |
 
 
 **Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription. <br>
