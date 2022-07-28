@@ -219,7 +219,7 @@ The `subRoleAssignments` parameter accepts a JSON Array containing one or more R
 | `principalIds`            | One or more `objectId` of the appropriate user, group or service principle to assign role  |
 
 
-**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
+**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription. <br>
 **Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `subRoleAssignments`:
