@@ -18,7 +18,7 @@
 6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
 7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
 
-### The Bicep parameters file contains following parameters.
+### The Bicep parameters file contains following parameters (./eslz/managementServices/.parameters/parameters.json)
 
 | Parameter Name                | Description                                                                                |
 | :-----------------------------| :------------------------------------------------------------------------------------------|
@@ -32,8 +32,108 @@
 | `opscope  `                   | Operations Scope                                                                           |
 | `region`                      | Region (e.g. usva)                                                                         |
 
+The second Bicep parameter file that we will utilize (./eslz/managementGroups/.parameters/parameters.json) is to provide input through Subscriptions array.
 
-##  1. Create Resoruce Group
+## Tags
+<details>
+
+    "ccsTags": {
+        "value": {
+          "Customer": "CCS Azure",
+          "ProjectID": "A2g-0",
+          "ProjectName": "A2g Platform",
+          "SecurityContactEmail": "ccsao-1669@azgperatonpartners.onmicrosoft.us",
+          "TechContactEmail": "ccsao-1669@azgperatonpartners.onmicrosoft.us"
+        }
+    }
+
+</details>
+
+## 1. Create Resoruce Group
+
+This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
+
+- Log Analytics Workspace for Azure Sentinel
+- Log Analytics Workspace for resource Diagnostics Settings - Log LogCollection
+- Solutions
+- Storage Account for resource Diagnostics Settings - Log LogCollection
+- Event Hub Namespace and Event Hub to stream logs
+- Automation Account
+
+#### Parameter Usage: `managementGroups`
+
+The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+
+| Name           | Description                                         |
+| :--------------| :-------------------------------------------------- |
+| `name`         | Name of the Management Group                        |
+| `displayName`  | Display Name of the Management Group                |
+| `parentId`     | Management Group ID of the parent Management Group  |
+
+
+**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+
+Here's an example of specifying a `managementGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+    "managementGroups": {
+      "value": [
+        {
+          "name": "mg-A2g",
+          "displayName": "mg-A2g",
+          "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        },
+        {
+          "name": "mg-A2g-Platform",
+          "displayName": "mg-A2g-Platform",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Connectivity",
+          "displayName": "mg-A2g-Connectivity",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Identity",
+          "displayName": "mg-A2g-Identity",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Management",
+          "displayName": "mg-A2g-Management",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Shared-Services",
+          "displayName": "mg-A2g-Shared-Services",
+          "parentId": "mg-A2g-Platform"
+        },
+        {
+          "name": "mg-A2g-Landing-Zones",
+          "displayName": "mg-A2g-Landing-Zones",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Decommissioned",
+          "displayName": "mg-A2g-Decommissioned",
+          "parentId": "mg-A2g"
+        },
+        {
+          "name": "mg-A2g-Sandbox",
+          "displayName": "mg-A2g-Sandbox",
+          "parentId": "mg-A2g"
+        }
+      ]
+    }
+```
+
+</details>
+
+
 ##  2. Create Log Analytics Workspace for Azure Sentinel
 ##  3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
 ##  4. Create Storage Account
