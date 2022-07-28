@@ -45,6 +45,41 @@
 | `opscope  `                          | Operations Scope                                        |
 | `region`                             | Region (e.g. usva)                                      |
 
+### Tags
+
+`tags.json` is located at **./eslz/tags.json** contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
+
+**Important** - `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
+
+Here's an example of `tags.json` file:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"ccsTags": {
+    "value": {
+        "Customer": "CCS Azure",
+        "ProjectID": "A2g-0",
+        "ProjectName": "A2g Platform",
+        "SecurityContactEmail": "your@email.com",
+        "TechContactEmail": "your@email.com"
+    }
+}
+```
+</details>
+
+### Variables
+
+1. `tags` variable is created using contnet from `tag.json` file.
+
+    **var tags = json(loadTextContent('../tags.json'))**
+
+2. `ccsCombinedTags` variable is created by combining two values (`dynamictags` & `tags.ccsTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
+
+    **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
+    
 ## 1. Create Hub Resoruce Group
 ## 2. Create Hub Network Security Group(s)
 ## 3. Create Hub Virtual Network
