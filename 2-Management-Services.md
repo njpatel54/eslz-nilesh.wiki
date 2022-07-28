@@ -81,6 +81,42 @@ This part of the Bicep code will create **Resrouce Group** in **Management Subsc
 - Event Hub Namespace and Event Hub to stream logs
 - Automation Account
 
+## 2. Create Log Analytics Workspace for Azure Sentinel
+
+This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+
+#### Parameter Usage: `logaSentinelGallerySolution`
+
+The `logaSentinelGallerySolution` parameter accepts a JSON Array containing the Gallery Solution(s) (name, product, publisher).
+
+| Name           | Description                                         |
+| :--------------| :-------------------------------------------------- |
+| `name`         | Name of Gallery Solution                            |
+| `product`      | Name of the Product                                 |
+| `publisher`    | Name of the Publisher                               |
+
+Here's an example of specifying a `logaSentinelGallerySolution`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+    "logaSentinelGallerySolution": {
+      "value": [
+          {
+            "name": "SecurityInsights",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          }
+      ]
+    }
+```
+
+</details>
+
+## 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
+
 #### Parameter Usage: `managementGroups`
 
 The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
@@ -101,63 +137,116 @@ Here's an example of specifying a `managementGroups`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "managementGroups": {
-      "value": [
-        {
-          "name": "mg-A2g",
-          "displayName": "mg-A2g",
-          "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-        },
-        {
-          "name": "mg-A2g-Platform",
-          "displayName": "mg-A2g-Platform",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Connectivity",
-          "displayName": "mg-A2g-Connectivity",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Identity",
-          "displayName": "mg-A2g-Identity",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Management",
-          "displayName": "mg-A2g-Management",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Shared-Services",
-          "displayName": "mg-A2g-Shared-Services",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Landing-Zones",
-          "displayName": "mg-A2g-Landing-Zones",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Decommissioned",
-          "displayName": "mg-A2g-Decommissioned",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Sandbox",
-          "displayName": "mg-A2g-Sandbox",
-          "parentId": "mg-A2g"
-        }
-      ]
-    }
+
 ```
 
 </details>
 
+## 4. Create Storage Account
 
-##  2. Create Log Analytics Workspace for Azure Sentinel
-##  3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
-##  4. Create Storage Account
-##  5. Create Event Hub Namespace and Event Hub
-##  6. Create Automation Account and link it to Log Analytics Workspace
-##  7. Configure Diagnostics Settings for Subscriptions
+#### Parameter Usage: `managementGroups`
+
+The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+
+| Name           | Description                                         |
+| :--------------| :-------------------------------------------------- |
+| `name`         | Name of the Management Group                        |
+| `displayName`  | Display Name of the Management Group                |
+| `parentId`     | Management Group ID of the parent Management Group  |
+
+
+**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+
+Here's an example of specifying a `managementGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+
+```
+
+</details>
+
+## 5. Create Event Hub Namespace and Event Hub
+
+#### Parameter Usage: `managementGroups`
+
+The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+
+| Name           | Description                                         |
+| :--------------| :-------------------------------------------------- |
+| `name`         | Name of the Management Group                        |
+| `displayName`  | Display Name of the Management Group                |
+| `parentId`     | Management Group ID of the parent Management Group  |
+
+
+**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+
+Here's an example of specifying a `managementGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+
+```
+
+</details>
+
+## 6. Create Automation Account and link it to Log Analytics Workspace
+
+#### Parameter Usage: `managementGroups`
+
+The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+
+| Name           | Description                                         |
+| :--------------| :-------------------------------------------------- |
+| `name`         | Name of the Management Group                        |
+| `displayName`  | Display Name of the Management Group                |
+| `parentId`     | Management Group ID of the parent Management Group  |
+
+
+**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+
+Here's an example of specifying a `managementGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+
+```
+
+</details>
+
+## 7. Configure Diagnostics Settings for Subscriptions
+
+#### Parameter Usage: `managementGroups`
+
+The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+
+| Name           | Description                                         |
+| :--------------| :-------------------------------------------------- |
+| `name`         | Name of the Management Group                        |
+| `displayName`  | Display Name of the Management Group                |
+| `parentId`     | Management Group ID of the parent Management Group  |
+
+
+**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+
+Here's an example of specifying a `managementGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+
+```
+
+</details>
+
