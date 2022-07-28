@@ -116,7 +116,7 @@ The `hubNetworkSecurityGroups` parameter accepts a JSON Array containing the Net
 | `securityRules` --> `properties` --> `destinationPortRanges`    | Destination Port Ranges         |
 | `roleAssignments`                                               | Array of Role Assignments       |
 | `roleAssignments` --> `roleDefinitionIdOrName`                  | Azure Role Definition Name      |
-| `roleAssignments` --> `principalIds`                            | One or more `objectId` of the appropriate user, group or service principle to assign role |
+| `roleAssignments` --> `principalIds`                            | `objectId` of user, group or service principle |
 
 Here's an example of specifying a `hubNetworkSecurityGroups`:
 
