@@ -83,7 +83,7 @@ Here's an example of `tags.json` file:
 
 ## 2. Create Log Analytics Workspace for Azure Sentinel
 
-**Module** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+**Module (logaSentinel )** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
 #### Parameter Usage: `logaSentinelGallerySolution`
 
@@ -117,7 +117,7 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
 
 ## 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
 
-**Module** - This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings Logs. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+**Module (loga)** - This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings Logs. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
 #### Parameter Usage: `logaGallerySolutions`
 
@@ -201,7 +201,7 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 ## 4. Create Storage Account
 
-**Module** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
+**Module (sa)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
 
 #### Parameter Usage: `storageaccount_sku`
 
@@ -223,7 +223,7 @@ Here's an example of specifying a `storageaccount_sku`:
 
 </details>
 
-Following input parameters are using output values from other modules.
+Following input parameters are using output values from other module(s).
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
@@ -231,7 +231,7 @@ Following input parameters are using output values from other modules.
 
 ## 5. Create Event Hub Namespace and Event Hub
 
-**Module** - This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
+**Module (eh)** - This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
 
 #### Parameter Usage: `authorizationRules` & `eventHubs`
 
@@ -317,6 +317,14 @@ Here's an example of specifying a `eventHubs`:
 ```
 
 </details>
+
+
+Following input parameters are using output values from other module(s).
+
+| Parameter(s)                    | Value                            | Description                           |
+| :-------------------------------| :------------------------------- |:------------------------------------- |
+| `diagnosticStorageAccountId`    | `sa.outputs.resourceId  `        | `resourceId` output of `sa` module    |
+| `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
 ## 6. Create Automation Account and link it to Log Analytics Workspace
 
