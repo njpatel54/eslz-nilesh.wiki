@@ -1,15 +1,15 @@
 
-Deployment can bootstrap an entire Azure tenant without any infrastructure dependencies. For that the user must first have **Owner** permission on the tenant **root** before deploying.
+Deployment can bootstrap an entire Azure tenant without any infrastructure dependencies. For that, the user must have **Owner** permission at the tenant **root** before deploying.
 
 *Note: Once you have completed the deployment, you can remove the Owner permission from the tenant root, as it will no longer be needed for any subsequent operations.*
 
 To achieve this following is required:
 
-*   A user that is Global Administrator in the Azure Active Directory
+*   A user that is **Global Administrator** in the Azure Active Directory
 
 *   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope
 
-*   Assign **owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
+*   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
 
 
 ## 1. Install Azure Active Directory (AAD) Pre-requisites
