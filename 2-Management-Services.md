@@ -347,56 +347,6 @@ Following input parameters are using values from module properties, module outpu
 
 **Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
 
-#### Parameter Usage: `subscriptions`
-
-The `subscriptions` parameter accepts a JSON Array containing one or more Subscriptions (subscriptionId, managementGroupName).
-
-| Name                      | Description                                                         |
-| :-------------------------| :------------------------------------------------------------------ |
-| `subscriptionId`          | `subscriptionId` value of specific Subscription                     |
-| `managementGroupName`     | Name of the Management Group under which subscription will be moved |
-
-**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
-
-Here's an example of specifying a `subscriptions`:
-
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-    "subscriptions": {
-      "value": [
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Management"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Connectivity"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Identity"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Landing-Zones"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Sandbox"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Shared-Services"
-        }
-      ]
-    }
-```
-
-</details>
-
 Following input parameters are using values from module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
