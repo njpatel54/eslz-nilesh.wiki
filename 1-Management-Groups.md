@@ -281,4 +281,38 @@ Here's an example of specifying a `subRoleAssignments`:
 
 ### Retrieve Tenant Root Management Group
 
+This part of the code retrieves default **Tenant Root Group** management group resource. This will be used in next step to define Default Management Group Settings.
+
 ### Configure Default Management Group Settings
+
+This part of the code configures Default Management Group Settings. 
+
+#### Parameter Usage: `onboardmg` and `requireAuthorizationForGroupCreation`
+
+The `onboardmg` parameter accepts string value of Management Group ID that will be configured as `defaultManagementGroup`.
+The `requireAuthorizationForGroupCreation` parameter accepts bool value. 
+
+
+| Parameter Name                         | Description                                                                                             |
+| :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
+| `onboardmg`                            | Settings that sets the default Management Group under which new subscriptions get added in this tenant. |
+| `requireAuthorizationForGroupCreation` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)                                                    |
+
+**Important** - Make sure to provide appropriate value for `onboardmg` to meet your organization's need.
+
+Here's an example of specifying `onboardmg` and `requireAuthorizationForGroupCreation`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+    "onboardmg": {
+      "value": "mg-A2g-Landing-Zones"
+    },
+    "requireAuthorizationForGroupCreation": {
+      "value": true
+    }
+```
+
+</details>
