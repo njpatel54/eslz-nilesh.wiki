@@ -21,7 +21,7 @@ To achieve this following is required:
 
 ![](./media/0-User-Rights-Administrator.jpg)
 
-## 2. Install Azure Active Directory (AAD) Pre-requisites
+## 2. Configure Azure Active Directory (AAD) Pre-requisites
 Azure Active Directory (AAD) pre-requisites items including Groups, Service Principal and Role Assignments are required to perform subsequent deployment steps.  This step is intended to be executed **one time** on first deployment.  It is packaged as a single PowerShell script (**deploy-aadprereqs.ps1**) and intended to be executed interactively from a PowerShell instance with access to the management plane of target Azure environment.  
 
 Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
