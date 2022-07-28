@@ -2,9 +2,9 @@
 
 |  Type                  |  Location                                                 |
 |:-----------------------|:----------------------------------------------------------|
-| GitHub Workflow file   | **.github/workflows/2-management-services.yml**           |
-| Bicep deployment file  | **./eslz/managementServices/deploy.bicep**                |
-| Bicep parameters file  | **./eslz/managementGroups/.parameters/parameters.json** <br> **./eslz/managementServices/.parameters/parameters.json** |
+| GitHub Workflow file   | .github/workflows/2-management-services.yml               |
+| Bicep deployment file  | ./eslz/managementServices/deploy.bicep                    |
+| Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json <br> ./eslz/managementServices/.parameters/parameters.json |
 
 ### This workflow carries out following tasks.
 
