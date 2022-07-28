@@ -20,6 +20,7 @@
 10. [Create Azure Bastion Host](#10-create-azure-bastion-host)
 
 ### The Bicep parameters file contains following parameters.
+<details>
 
 | Parameter Name                       | Description                                             |
 | :------------------------------------| :-------------------------------------------------------|
@@ -43,7 +44,7 @@
 | `projowner`                          | Project Owner                                           |
 | `opscope  `                          | Operations Scope                                        |
 | `region`                             | Region (e.g. usva)                                      |
-
+</details>
 
 ## 1. Create Hub Resoruce Group
 ## 2. Create Hub Network Security Group(s)
