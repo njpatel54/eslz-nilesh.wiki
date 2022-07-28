@@ -223,6 +223,12 @@ Here's an example of specifying a `storageaccount_sku`:
 
 </details>
 
+Following input parameters are using output values from other modules.
+
+| Parameter(s)                    | Value                            | Description                           |
+| :-------------------------------| :------------------------------- |:------------------------------------- |
+| `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
+
 ## 5. Create Event Hub Namespace and Event Hub
 
 This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
