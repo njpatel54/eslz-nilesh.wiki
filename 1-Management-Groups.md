@@ -8,7 +8,7 @@
 
 This workflow carries out following tasks.
 
-1. Create Management Groups
+1. [Create Management Groups](#create-management-groups)
 2. Create Role Assignments for Management Groups
 3. Move Subscriptions to Management Groups
 4. Create Role Assignments for Subscriptions
@@ -16,6 +16,7 @@ This workflow carries out following tasks.
 6. Configure Default Management Group Settings
 
 
+## Create Management Groups
 ### Parameter Usage: `managementGroups`
 
 The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
