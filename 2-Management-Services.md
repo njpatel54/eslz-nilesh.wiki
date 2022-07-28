@@ -61,15 +61,14 @@ Here's an example of `tags.json` file:
 
 ## Variables
 
-`**tags**` variable is created using contnet from `tag.json` file.
+1. `tags` variable is created using contnet from `tag.json` file.
 
-**var tags = json(loadTextContent('../tags.json'))**
+    **var tags = json(loadTextContent('../tags.json'))**
 
-`**ccsCombinedTags**` variable is created by combining two `dynamictags` & `tags.ccsTags.value`.
+2. `ccsCombinedTags` variable is created by combining two `dynamictags` & `tags.ccsTags.value`.
 
-**var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
+    **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
-## Variable (ccsCombinedTags)
 
 ## 1. Create Resoruce Group
 
