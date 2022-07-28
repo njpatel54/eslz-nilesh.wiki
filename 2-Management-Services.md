@@ -74,12 +74,12 @@ Here's an example of `tags.json` file:
 
 **Module (siem_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
 
-- Log Analytics Workspace for Azure Sentinel
-- Log Analytics Workspace for resource Diagnostics Settings Logs
-- Solutions
-- Storage Account for resource Diagnostics Settings - Log LogCollection
-- Event Hub Namespace and Event Hub to stream logs
-- Automation Account
+- **Log Analytics Workspace** for Azure Sentinel
+- **Log Analytics Workspace** for resource Diagnostics Settings Logs
+- **Solutions**
+- **Storage Account** for resource Diagnostics Settings - Log LogCollection
+- **Event Hub Namespace** and **Event Hub** to stream logs
+- **Automation Account**
 
 ## 2. Create Log Analytics Workspace for Azure Sentinel
 
