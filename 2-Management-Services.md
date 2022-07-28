@@ -65,7 +65,7 @@ Here's an example of `tags.json` file:
 
     **var tags = json(loadTextContent('../tags.json'))**
 
-2. `ccsCombinedTags` variable is created by combining two `dynamictags` & `tags.ccsTags.value`. This varibale will be used to assign tags to all Azure Resoruces created in this step.
+2. `ccsCombinedTags` variable is created by combining two values (`dynamictags` & `tags.ccsTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
