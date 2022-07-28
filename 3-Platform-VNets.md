@@ -5,6 +5,7 @@
 | GitHub Workflow file   | .github/workflows/3-platform-vnets.yml               |
 | Bicep template file    | ./eslz/platformVNets/deploy.bicep                    |
 | Bicep parameters file  | ./eslz/platformVNets/.parameters/parameters.json     |
+| json file for Tags     | ./eslz/tags.json                                     |
 
 ### This workflow carries out following tasks.
 
