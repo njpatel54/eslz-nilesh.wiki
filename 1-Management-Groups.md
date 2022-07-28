@@ -35,8 +35,8 @@ This part of the Bicep code iterates over `managementGroups` parameter defined i
 
 The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
 
-| Name                                   | Description                 |
-| :--------------------------------------| :-------------------------- |
+| Name           | Description                                         |
+| :--------------| :-------------------------------------------------- |
 | `name`         | Name of the Management Group                        |
 | `displayName`  | Display Name of the Management Group                |
 | `parentId`     | Management Group ID of the parent Management Group  |
@@ -112,6 +112,13 @@ This part of the Bicep code iterates over `mgRoleAssignments` parameter defined 
 
 The `mgRoleAssignments` parameter accepts a JSON Array containing one or more Role Assignments (managementGroupName, roleDefinitionIdOrName, principalIds).
 
+| Name                      | Description                                                                                |
+| :-------------------------| :----------------------------------------------------------------------------------------- |
+| `managementGroupName`     | Name of the Management Group                                                               |
+| `roleDefinitionIdOrName`  | Azure Role Definition Name                                                                 |
+| `principalIds`            | One or more `objectId` of the appropriate user, group or service principle to assign role  |
+
+
 **Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `mgRoleAssignments`:
@@ -150,6 +157,11 @@ This part of the Bicep code iterates over `subscriptions` parameter defined in `
 #### Parameter Usage: `subscriptions`
 
 The `subscriptions` parameter accepts a JSON Array containing one or more Subscriptions (subscriptionId, managementGroupName).
+
+| Name                      | Description                                                         |
+| :-------------------------| :------------------------------------------------------------------ |
+| `subscriptionId`          | `subscriptionId` value of specific Subscription                     |
+| `managementGroupName`     | Name of the Management Group under which subscription will be moved |
 
 **Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
 
@@ -199,6 +211,13 @@ This part of the Bicep code iterates over `subRoleAssignments` parameter defined
 #### Parameter Usage: `subRoleAssignments`
 
 The `subRoleAssignments` parameter accepts a JSON Array containing one or more Role Assignments (subscriptionId, roleDefinitionIdOrName, principalIds).
+
+| Name                      | Description                                                                                |
+| :-------------------------| :----------------------------------------------------------------------------------------- |
+| `subscriptionId`          | `subscriptionId` value of specific Subscription                                            |
+| `roleDefinitionIdOrName`  | Azure Role Definition Name                                                                 |
+| `principalIds`            | One or more `objectId` of the appropriate user, group or service principle to assign role  |
+
 
 **Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
 **Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
