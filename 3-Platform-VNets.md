@@ -79,8 +79,21 @@ Here's an example of `tags.json` file:
 2. `ccsCombinedTags` variable is created by combining two values (`dynamictags` & `tags.ccsTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
-    
+
 ## 1. Create Hub Resoruce Group
+
+**Module (hubRg)** - This part of the Bicep code will create **Resrouce Group** in **Connectivity Subscription** to host following resoruces.
+
+- **Virtual Network** for Hub
+- **Network Security Groups** for Hub Virtual Network Subnets
+- **Public IP** for Azure Fireawall
+- **Fireall Policy**
+- **Firewall Policy Rule Collection Groups**
+- **Azure Firewall**
+- **Public IP** for Azure Bastion Host
+- **Azure Bastion Host**
+
+
 ## 2. Create Hub Network Security Group(s)
 ## 3. Create Hub Virtual Network
 ## 4. Create Spoke Resoruce Group(s)
