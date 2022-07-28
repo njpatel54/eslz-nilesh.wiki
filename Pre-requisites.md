@@ -6,18 +6,16 @@ Deployment can bootstrap an entire Azure tenant without any infrastructure depen
 To achieve this following is required:
 
 *   A user that is **Global Administrator** in the Azure Active Directory
-
 *   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope
-
 *   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
 
 ## 1. Elevate Access to manage Azure resources in the directory
 
-1  Login to Azure portal as a user with **Global Administrator** privilege.
+1. Login to Azure portal as a user with **Global Administrator** privilege.
 
-2  Open **Azure Active Directory**.
+2. Open **Azure Active Directory**.
 
-3  Under **Manage**, select **Properties**. Then under **Access management for Azure resources** set the toggle to **Yes**.
+3. Under **Manage**, select **Properties**. Then under **Access management for Azure resources** set the toggle to **Yes**.
 
 ![](./media/0-User-Rights-Administrator.jpg)
 
@@ -43,6 +41,18 @@ Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 
 ### c. Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
+
+1. Login to Azure portal as a user with **Global Administrator** privilege.
+
+2. Open **Azure Active Directory**.
+
+3. Under **Manage**, select **App registrations**. Select Azure AD Application named **azure-entlz-deployer**.
+
+4. Select **Certificates & secrets** and then click **+ New client secret** to create client secret.
+
+5. On **Add a client secret** page, provide appropriate **Description** for this secret and choose appropriate expiration time under **Expires**. Click **Add**.
+
+6. **Important** - Make sure to copy the **value** of the newly created client secret as this will be needed in the steps below.
 
 ![](./media/0-Client-Secret.jpg)
 
