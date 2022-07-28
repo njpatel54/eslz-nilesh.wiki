@@ -1,12 +1,6 @@
 ### Management Groups
 
-GitHub Workflow file  - **.github/workflows/1-management-groups.yml**
-
-Bicep deployment file - **./eslz/managementGroups/deploy.bicep**
-
-Bicep parameters file - **./eslz/managementGroups/.parameters/parameters.json**
-
-|  Name                  |  Location                                                 |
+|  Type                  |  Location                                                 |
 |:-----------------------|:----------------------------------------------------------|
 | GitHub Workflow file   | **.github/workflows/1-management-groups.yml**             |
 | Bicep deployment file  | **./eslz/managementGroups/deploy.bicep**                  |
