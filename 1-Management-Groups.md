@@ -3,7 +3,7 @@
 |  Type                  |  Location                                             |
 |:-----------------------|:------------------------------------------------------|
 | GitHub Workflow file   | .github/workflows/1-management-groups.yml             |
-| Bicep deployment file  | ./eslz/managementGroups/deploy.bicep                  |
+| Bicep template file    | ./eslz/managementGroups/deploy.bicep                  |
 | Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json   |
 
 ### This workflow carries out following tasks.
@@ -29,7 +29,7 @@
 
 ## 1. Create Management Groups
 
-This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
+**Module (mg)** - This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
 
 #### Parameter Usage: `managementGroups`
 
@@ -106,7 +106,7 @@ Here's an example of specifying a `managementGroups`:
 
 ## 2. Create Role Assignments for Management Groups
 
-This part of the Bicep code iterates over `mgRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Management Group scope.
+**Module (mgRbac)** - This part of the Bicep code iterates over `mgRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Management Group scope.
 
 #### Parameter Usage: `mgRoleAssignments`
 
@@ -152,7 +152,7 @@ Here's an example of specifying a `mgRoleAssignments`:
 
 ## 3. Move Subscriptions to Management Groups
 
-This part of the Bicep code iterates over `subscriptions` parameter defined in `parameters.json` to move Subscription(s) under defined Management Group.
+**Module (moveSubs)** - This part of the Bicep code iterates over `subscriptions` parameter defined in `parameters.json` to move Subscription(s) under defined Management Group.
 
 #### Parameter Usage: `subscriptions`
 
@@ -206,7 +206,7 @@ Here's an example of specifying a `subscriptions`:
 
 ## 4. Create Role Assignments for Subscriptions
 
-This part of the Bicep code iterates over `subRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Subscription scope.
+**Module (subRbac)** - This part of the Bicep code iterates over `subRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Subscription scope.
 
 #### Parameter Usage: `subRoleAssignments`
 
@@ -281,11 +281,11 @@ Here's an example of specifying a `subRoleAssignments`:
 
 ## 5. Retrieve Tenant Root Management Group
 
-This part of the code retrieves default **Tenant Root Group** management group resource. This will be used in next step to define Default Management Group Settings.
+**Resource (rootmg)** - This part of the code retrieves default **Tenant Root Group** management group resource. This will be used in next step to define Default Management Group Settings.
 
 ## 6. Configure Default Management Group Settings
 
-This part of the code configures Default Management Group Settings. 
+**Resource (mgSettings)** - This part of the code configures Default Management Group Settings. 
 
 #### Parameter Usage: `onboardmg` and `requireAuthorizationForGroupCreation`
 

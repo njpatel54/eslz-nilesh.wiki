@@ -3,7 +3,7 @@
 |  Type                  |  Location                                            |
 |:-----------------------|:-----------------------------------------------------|
 | GitHub Workflow file   | .github/workflows/3-platform-vnets.yml               |
-| Bicep deployment file  | ./eslz/platformVNets/deploy.bicep                    |
+| Bicep template file    | ./eslz/platformVNets/deploy.bicep                    |
 | Bicep parameters file  | ./eslz/platformVNets/.parameters/parameters.json     |
 
 ### This workflow carries out following tasks.
@@ -20,7 +20,6 @@
 10. [Create Azure Bastion Host](#10-create-azure-bastion-host)
 
 ### The Bicep parameters file contains following parameters.
-<details>
 
 | Parameter Name                       | Description                                             |
 | :------------------------------------| :-------------------------------------------------------|
@@ -44,7 +43,6 @@
 | `projowner`                          | Project Owner                                           |
 | `opscope  `                          | Operations Scope                                        |
 | `region`                             | Region (e.g. usva)                                      |
-</details>
 
 ## 1. Create Hub Resoruce Group
 ## 2. Create Hub Network Security Group(s)

@@ -3,7 +3,7 @@
 |  Type                  |  Location                                                                                                      |
 |:-----------------------|:---------------------------------------------------------------------------------------------------------------|
 | GitHub Workflow file   | .github/workflows/2-management-services.yml                                                                    |
-| Bicep deployment file  | ./eslz/managementServices/deploy.bicep                                                                         |
+| Bicep template file    | ./eslz/managementServices/deploy.bicep                                                                         |
 | Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json <br> ./eslz/managementServices/.parameters/parameters.json |
 | json file for Tags     | ./eslz/tags.json                                                                                               |
 
