@@ -1,3 +1,17 @@
+
+Deployment can bootstrap an entire Azure tenant without any infrastructure dependencies. For that the user must first have **Owner** permission on the tenant **root** before deploying.
+
+*Note: Once you have completed the deployment, you can remove the Owner permission from the tenant root, as it will no longer be needed for any subsequent operations.*
+
+To achieve this following is required:
+
+*   A user that is Global Administrator in the Azure Active Directory
+
+*   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope
+
+*   Assign **owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
+
+
 ## 1. Install Azure Active Directory (AAD) Pre-requisites
 Azure Active Directory (AAD) pre-requisites items including Groups, Service Principal and Role Assignments are required to perform subsequent deployment steps.  This step is intended to be executed **one time** on first deployment.  It is packaged as a single PowerShell script (**deploy-aadprereqs.ps1**) and intended to be executed interactively from a PowerShell instance with access to the management plane of target Azure environment.  
 
