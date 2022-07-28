@@ -35,7 +35,7 @@ This part of the Bicep code iterates over `managementGroups` parameter defined i
 
 The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
 
-**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have renamed.)
+**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
 
 Here's an example of specifying a `managementGroups`:
 
