@@ -105,7 +105,7 @@ This part of the Bicep code iterates over `mgRoleAssignments` parameter defined 
 
 The `mgRoleAssignments` parameter accepts a JSON Array containing one or more Role Assignments (managementGroupName, roleDefinitionIdOrName, principalIds).
 
-**Important** - `principalIds` must be replaced with `objectId` of the appropriate user, group or service principle to be assigned the defiend role.
+**Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `mgRoleAssignments`:
 
@@ -137,6 +137,52 @@ Here's an example of specifying a `mgRoleAssignments`:
 </details>
 
 ### Move Subscriptions to Management Groups
+
+This part of the Bicep code iterates over `subscriptions` parameter defined in `parameters.json` to move Subscription(s) under defined Management Group.
+
+#### Parameter Usage: `subscriptions`
+
+The `subscriptions` parameter accepts a JSON Array containing one or more Subscriptions (subscriptionId, managementGroupName).
+
+**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
+
+Here's an example of specifying a `subscriptions`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+    "subscriptions": {
+      "value": [
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Management"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Connectivity"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Identity"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Landing-Zones"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Sandbox"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Shared-Services"
+        }
+      ]
+    }
+```
+<details>
 
 ### Create Role Assignments for Subscriptions
 
