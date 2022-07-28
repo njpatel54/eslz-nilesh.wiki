@@ -17,7 +17,7 @@ Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 The user running the script must be elevated to **User Rights Administrator** temporarily in Azure Active Directory (Properties tab, see below). (Note - After the script runs successfully the account should be removed from this role).
 
-![](./media/User-Rights-Administrator.jpg)
+![](./media/0-User-Rights-Administrator.jpg)
 
 ### c. Run the script (**deploy-aadprereqs.ps1**).
 
@@ -28,7 +28,7 @@ The user running the script must be elevated to **User Rights Administrator** te
 
 ### d. Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
 
-![](./media/Client-Secret.jpg)
+![](./media/0-Client-Secret.jpg)
 
 ### Make a note of the following ... 
 - **`Client Secret value`**
