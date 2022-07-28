@@ -351,6 +351,7 @@ Here's an example of specifying a `hubVnetSubnets`:
 
 **Important** - `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
 **Important** - `hubVnetAddressPrefixes` must be configured with appropriate Address Prefix for the Subnet.
+**Important** - `networkSecurityGroupId` must be configured with appropriate `resourceId` of Network Security Group.
 
 <details>
 
@@ -450,6 +451,18 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 | Name                                                                                   | Description                                                     |
 | :------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| `spokeVnets` --> `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
+
+## 5. Create Spoke Virtual Network(s)
+
+**Module (spokeRg)** - This part of the Bicep code will create Spoke Virtual Networks in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
+
+#### Parameter Usage: `spokeVnets`
+
+The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
+
+| Name                                                                                   | Description                                                     |
+| :------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
 | `spokeVnets` --> `name`                                                                | Name of the Spoke Virtual Network                               |
 | `spokeVnets` --> `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
 | `spokeVnets` --> `addressPrefix`                                                       | Spoke Virtual Network Address Prefixes                          |
@@ -471,7 +484,210 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 | `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringAllowVirtualNetworkAccess` | `True` or `False`                                               |
 | `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringAllowForwardedTraffic`     | `True` or `False`                                               |
 
-## 5. Create Spoke Virtual Network(s)
+
+Here's an example of specifying a `spokeVnets`:
+
+**Important** - `subscriptionId` must be configured with `subscriptionId` value of respective Spoke Subscription.
+**Important** - `addressPrefixes` must be configured with appropriate Address Prefix for the Spoke Virtual Network.
+**Important** - `remoteVirtualNetworkId` under `virtualNetworkPeerings` must be configured with `resourceId` of Hub Virtual Network.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"spokeVnets": {
+    "value": [
+        {
+        "name": "vnet-ccs-prod-usva-mgmt",
+        "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "addressPrefixes": [
+            "xx.xx.xx.xx/xx"
+        ],
+        "subnets": [
+            {
+                "name": "snet-ccs-prod-usva-app",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            },
+            {
+                "name": "snet-ccs-prod-usva-data",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            },
+            {
+                "name": "snet-ccs-prod-usva-mgmt",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            },
+            {
+                "name": "snet-ccs-prod-usva-web",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            }
+        ],
+        "virtualNetworkPeerings": [
+            {
+                "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
+                "allowForwardedTraffic": true,
+                "allowGatewayTransit": false,
+                "allowVirtualNetworkAccess": true,
+                "useRemoteGateways": false,
+                "remotePeeringEnabled": true,
+                "remotePeeringAllowVirtualNetworkAccess": true,
+                "remotePeeringAllowForwardedTraffic": true
+            }
+        ]         
+        },
+        {
+        "name": "vnet-ccs-prod-usva-iden",
+        "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "addressPrefixes": [
+            "xx.xx.xx.xx/xx"
+        ],
+        "subnets": [
+            {
+                "name": "snet-ccs-prod-usva-iden",
+                "addressPrefix": "xx.xx.xx.xx/xx"
+            },
+            {
+                "name": "snet-ccs-prod-usva-mgmt",
+                "addressPrefix": "xx.xx.xx.xx/xx"
+            }
+        ],
+        "virtualNetworkPeerings": [
+            {
+                "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
+                "allowForwardedTraffic": true,
+                "allowGatewayTransit": false,
+                "allowVirtualNetworkAccess": true,
+                "useRemoteGateways": false,
+                "remotePeeringEnabled": true,
+                "remotePeeringAllowVirtualNetworkAccess": true,
+                "remotePeeringAllowForwardedTraffic": true
+            }
+        ]
+        },
+        {
+        "name": "vnet-ccs-prod-usva-ssvc",
+        "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "addressPrefixes": [
+            "xx.xx.xx.xx/xx"
+        ],
+        "subnets": [
+            {
+                "name": "snet-ccs-prod-usva-app",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            },
+            {
+                "name": "snet-ccs-prod-usva-data",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            },
+            {
+                "name": "snet-ccs-prod-usva-mgmt",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            },
+            {
+                "name": "snet-ccs-prod-usva-web",
+                "addressPrefix": "xx.xx.xx.xx/xx",
+                "serviceEndpoints": [
+                    {
+                        "service": "Microsoft.Storage"
+                    },
+                    {
+                        "service": "Microsoft.Sql"
+                    }
+                ],
+                "privateEndpointNetworkPolicies": "Disabled",
+                "privateLinkServiceNetworkPolicies": "Enabled"
+            }
+        ],
+        "virtualNetworkPeerings": [
+            {
+                "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
+                "allowForwardedTraffic": true,
+                "allowGatewayTransit": false,
+                "allowVirtualNetworkAccess": true,
+                "useRemoteGateways": false,
+                "remotePeeringEnabled": true,
+                "remotePeeringAllowVirtualNetworkAccess": true,
+                "remotePeeringAllowForwardedTraffic": true
+            }
+        ]
+        }
+    ]  
+}
+```
+
+</details>
+
+
 ## 6. Create Public IP Address for Azure Firewall
 ## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
 ## 8. Create Firewall
