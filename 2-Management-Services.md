@@ -34,7 +34,7 @@
 
 **Note** - The second Bicep parameter file that we will utilize (./eslz/managementGroups/.parameters/parameters.json) is to provide input through Subscriptions array.
 
-## Tags
+### Tags
 
 `tags.json` is located at **./eslz/tags.json** contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
 
@@ -59,13 +59,13 @@ Here's an example of `tags.json` file:
 ```
 </details>
 
-## Variables
+### Variables
 
 1. `tags` variable is created using contnet from `tag.json` file.
 
     **var tags = json(loadTextContent('../tags.json'))**
 
-2. `ccsCombinedTags` variable is created by combining two `dynamictags` & `tags.ccsTags.value`.
+2. `ccsCombinedTags` variable is created by combining two `dynamictags` & `tags.ccsTags.value`. This varibale will be used to assign tags to all Azure Resoruces created in this step.
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
