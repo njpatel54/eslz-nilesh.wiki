@@ -185,6 +185,72 @@ Here's an example of specifying a `subscriptions`:
 
 ### Create Role Assignments for Subscriptions
 
+This part of the Bicep code iterates over `subRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Subscription scope.
+
+#### Parameter Usage: `subRoleAssignments`
+
+The `subRoleAssignments` parameter accepts a JSON Array containing one or more Role Assignments (subscriptionId, roleDefinitionIdOrName, principalIds).
+
+**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
+**Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+
+Here's an example of specifying a `subRoleAssignments`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+    "subRoleAssignments": {
+      "value": [
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "roleDefinitionIdOrName": "Contributor",
+          "principalIds": [
+            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+          ]
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "roleDefinitionIdOrName": "Contributor",
+          "principalIds": [
+            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+          ]
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "roleDefinitionIdOrName": "Contributor",
+          "principalIds": [
+            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+          ]
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "roleDefinitionIdOrName": "Contributor",
+          "principalIds": [
+            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+          ]
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "roleDefinitionIdOrName": "Contributor",
+          "principalIds": [
+            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+          ]
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "roleDefinitionIdOrName": "Contributor",
+          "principalIds": [
+            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+          ]
+        }
+      ]
+    }
+```
+
+</details>
+
 ### Retrieve Tenant Root Management Group
 
 ### Configure Default Management Group Settings
