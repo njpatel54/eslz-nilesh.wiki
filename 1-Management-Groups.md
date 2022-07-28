@@ -183,6 +183,8 @@ Here's an example of specifying a `subscriptions`:
     }
 ```
 
+<details>
+
 ### Create Role Assignments for Subscriptions
 
 This part of the Bicep code iterates over `subRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Subscription scope.
