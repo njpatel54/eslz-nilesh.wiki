@@ -223,7 +223,7 @@ Here's an example of specifying a `storageaccount_sku`:
 
 </details>
 
-Following input parameters are using output values from other module(s).
+Following input parameters are using values from module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
@@ -319,7 +319,7 @@ Here's an example of specifying a `eventHubs`:
 </details>
 
 
-Following input parameters are using output values from other module(s).
+Following input parameters are using values from module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
@@ -330,7 +330,7 @@ Following input parameters are using output values from other module(s).
 
 **Module (aa)** - This part of the Bicep code will create Automation Account and link it to link it to Log Analytics Workspace. 
 
-Following input parameters are using output values from other module(s) or through `resourceId` function.
+Following input parameters are using values from module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
 | :-------------------------------------- | :------------------------------- |:------------------------------------- |
@@ -397,7 +397,7 @@ Here's an example of specifying a `subscriptions`:
 
 </details>
 
-Following input parameters are using output values from other module(s) or through `resourceId` function.
+Following input parameters are using values from module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
 | :-------------------------------------- | :------------------------------- |:------------------------------------- |
