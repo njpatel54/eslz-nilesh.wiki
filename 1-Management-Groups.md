@@ -112,11 +112,11 @@ Here's an example of specifying a `managementGroups`:
 
 The `mgRoleAssignments` parameter accepts a JSON Array containing one or more Role Assignments (managementGroupName, roleDefinitionIdOrName, principalIds).
 
-| Name                      | Description                                                                                |
-| :-------------------------| :----------------------------------------------------------------------------------------- |
-| `managementGroupName`     | Name of the Management Group                                                               |
-| `roleDefinitionIdOrName`  | Azure Role Definition Name                                                                 |
-| `principalIds`            | One or more `objectId` of the appropriate user, group or service principle to assign role  |
+| Name                      | Description                                      |
+| :-------------------------| :------------------------------------------------|
+| `managementGroupName`     | Name of the Management Group                     |
+| `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
+| `principalIds`            | `objectId` of user, group or service principle   |
 
 
 **Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
