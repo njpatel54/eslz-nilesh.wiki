@@ -487,9 +487,9 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 Here's an example of specifying a `spokeVnets`:
 
-**Important** - `subscriptionId` must be configured with `subscriptionId` value of respective Spoke Subscription.
-**Important** - `addressPrefixes` must be configured with appropriate Address Prefix for the Spoke Virtual Network.
-**Important** - `remoteVirtualNetworkId` under `virtualNetworkPeerings` must be configured with `resourceId` of Hub Virtual Network.
+**Important** - `subscriptionId` must be configured with `subscriptionId` value of respective Spoke Subscription. <br>
+**Important** - `addressPrefixes` must be configured with appropriate Address Prefix for the Spoke Virtual Network. <br>
+**Important** - `remoteVirtualNetworkId` under `virtualNetworkPeerings` must be configured with `resourceId` of Hub Virtual Network. <br>
 
 <details>
 
