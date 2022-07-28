@@ -4,7 +4,7 @@
 |:-----------------------|:----------------------------------------------------------|
 | GitHub Workflow file   | .github/workflows/2-management-services.yml               |
 | Bicep deployment file  | ./eslz/managementServices/deploy.bicep                    |
-| Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json <br> ./eslz/managementServices/.parameters/parameters.json |
+| Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json <br> ./eslz/managementServices/.parameters/parameters.json <br> ./eslz/tags.json |
 
 ### This workflow carries out following tasks.
 
@@ -20,12 +20,12 @@
 
 | Parameter Name                         | Description                                                                                             |
 | :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
-| `onboardmg`                            | Settings that sets the default Management Group under which new subscriptions get added in this tenant. |
-| `requireAuthorizationForGroupCreation` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)                                                    |
-| `managementGroups`                     | Array of Management Groups hierarchy                                                                    |
-| `subscriptions`                        | Array of Platform Subscription IDs and corresponding Management Group                                   |
-| `tenantid`                             | Azure AD Tenant ID                                                                                      |
-| `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
+| `logaSentinelGallerySolution`                            | Settings that sets the default Management Group under which new subscriptions get added in this tenant. |
+| `logaGallerySolutions` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)                                                    |
+| `storageaccount_sku`                     | Array of Management Groups hierarchy                                                                    |
+| `authorizationRules`                        | Array of Platform Subscription IDs and corresponding Management Group                                   |
+| `eventHubs`                             | Azure AD Tenant ID                                                                                      |
+| `diagSettingName`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
 | `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
 
 
