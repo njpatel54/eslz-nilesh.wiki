@@ -117,27 +117,84 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
 
 ## 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
 
-#### Parameter Usage: `managementGroups`
+This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings - Log LogCollection. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
-The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+#### Parameter Usage: `logaGallerySolutions`
+
+The `logaGallerySolutions` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
 
 | Name           | Description                                         |
 | :--------------| :-------------------------------------------------- |
-| `name`         | Name of the Management Group                        |
-| `displayName`  | Display Name of the Management Group                |
-| `parentId`     | Management Group ID of the parent Management Group  |
+| `name`         | Name of Gallery Solution                            |
+| `product`      | Name of the Product                                 |
+| `publisher`    | Name of the Publisher                               |
 
-
-**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
-
-Here's an example of specifying a `managementGroups`:
+Here's an example of specifying a `logaGallerySolutions`:
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
-
+    "logaGallerySolutions": {
+      "value": [
+          {
+            "name": "AgentHealthAssessment",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "AntiMalware",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "AzureActivity",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "ChangeTracking",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Security",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "ServiceMap",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "SQLAdvancedThreatProtection",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "SQLAssessment",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "SQLVulnerabilityAssessment",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "Updates",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          },
+          {
+            "name": "VMInsights",
+            "product": "OMSGallery",
+            "publisher": "Microsoft"
+          }
+      ]
+    }
 ```
 
 </details>
