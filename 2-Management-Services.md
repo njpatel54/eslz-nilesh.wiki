@@ -347,6 +347,8 @@ Following input parameters are using values from module properties, module outpu
 
 **Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
 
+Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
+
 Following input parameters are using values from module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
