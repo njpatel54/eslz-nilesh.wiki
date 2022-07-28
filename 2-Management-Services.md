@@ -343,28 +343,65 @@ Following input parameters are using output values from other module(s) or throu
 
 ## 7. Configure Diagnostics Settings for Subscriptions
 
-#### Parameter Usage: `managementGroups`
+**Module (subDiagSettings)** - This part of the Bicep code will create Diagnostics Settings for Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to create Diagnostics Settings.
 
-The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
+**Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
 
-| Name           | Description                                         |
-| :--------------| :-------------------------------------------------- |
-| `name`         | Name of the Management Group                        |
-| `displayName`  | Display Name of the Management Group                |
-| `parentId`     | Management Group ID of the parent Management Group  |
+#### Parameter Usage: `subscriptions`
 
+The `subscriptions` parameter accepts a JSON Array containing one or more Subscriptions (subscriptionId, managementGroupName).
 
-**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+| Name                      | Description                                                         |
+| :-------------------------| :------------------------------------------------------------------ |
+| `subscriptionId`          | `subscriptionId` value of specific Subscription                     |
+| `managementGroupName`     | Name of the Management Group under which subscription will be moved |
 
-Here's an example of specifying a `managementGroups`:
+**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
+
+Here's an example of specifying a `subscriptions`:
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
-
+    "subscriptions": {
+      "value": [
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Management"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Connectivity"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Identity"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Landing-Zones"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Sandbox"
+        },
+        {
+          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "managementGroupName": "mg-A2g-Shared-Services"
+        }
+      ]
+    }
 ```
 
 </details>
 
+Following input parameters are using output values from other module(s) or through `resourceId` function.
+
+| Parameter(s)                            | Value                            | Description                           |
+| :-------------------------------------- | :------------------------------- |:------------------------------------- |
+| `diagnosticStorageAccountId`            | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticWorkspaceId`                 | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
+| `diagnosticEventHubName`                | `eventHubs[0].name`              | First Event Hub name from `eventHubs` object in parameter file  |
+| `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
