@@ -42,7 +42,7 @@ The `managementGroups` parameter accepts a JSON Array containing the Management 
 | `parentId`     | Management Group ID of the parent Management Group  |
 
 
-**Important** - `parentId` must be replaced with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+**Important** - `parentId` must be configured with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
 
 Here's an example of specifying a `managementGroups`:
 
@@ -119,7 +119,7 @@ The `mgRoleAssignments` parameter accepts a JSON Array containing one or more Ro
 | `principalIds`            | `objectId`'s of user, group or service principle |
 
 
-**Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+**Important** - `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `mgRoleAssignments`:
 
@@ -163,7 +163,7 @@ The `subscriptions` parameter accepts a JSON Array containing one or more Subscr
 | `subscriptionId`          | `subscriptionId` value of specific Subscription                     |
 | `managementGroupName`     | Name of the Management Group under which subscription will be moved |
 
-**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription.
+**Important** - `subscriptionId` must be configured with appropriate `subscriptionId` value of specific Subscription.
 
 Here's an example of specifying a `subscriptions`:
 
@@ -219,8 +219,8 @@ The `subRoleAssignments` parameter accepts a JSON Array containing one or more R
 | `principalIds`            | `objectId`'s of user, group or service principle |
 
 
-**Important** - `subscriptionId` must be replaced with appropriate `subscriptionId` value of specific Subscription. <br>
-**Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+**Important** - `subscriptionId` must be configured with appropriate `subscriptionId` value of specific Subscription. <br>
+**Important** - `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `subRoleAssignments`:
 

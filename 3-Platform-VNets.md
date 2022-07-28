@@ -118,7 +118,7 @@ The `hubNetworkSecurityGroups` parameter accepts a JSON Array containing the Net
 | `roleAssignments` --> `roleDefinitionIdOrName`                  | Azure Role Definition Name                       |
 | `roleAssignments` --> `principalIds`                            | `objectId`'s of user, group or service principle |
 
-**Important** - `principalIds` must be replaced with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+**Important** - `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `hubNetworkSecurityGroups`:
 
@@ -261,8 +261,183 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
 
 </details>
 
-
 ## 3. Create Hub Virtual Network
+
+**Module (hubVnet)** - This part of the Bicep code will create Hub Virtual Network. It iterates over `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, and `hubVnetSubnets` parameters defined in `parameters.json` to create Hub Virtual Network.
+
+#### Parameter Usage: `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, & `hubVnetSubnets`
+
+The `hubVnetName` parameter accepts a string value containing Hub Virtual Network Name.
+
+| Name           | Description                     |
+| :--------------| :-------------------------------|
+| `hubVnetName`  | Name of the Hub Virtual Network |
+
+The `hubVnetSubscriptionId` parameter accepts a string value containing  `subscriptionId` of **Connectivity Subscription**.
+
+| Name                      | Description                                         |
+| :-------------------------| :-------------------------------------------------- |
+| `hubVnetSubscriptionId`   | `subscriptionId` of **Connectivity Subscription**   |
+
+The `hubVnetAddressPrefixes` parameter accepts an array of Hub Virtual Network Address Prefixes.
+
+| Name                      | Description                              |
+| :-------------------------| :----------------------------------------|
+| `hubVnetAddressPrefixes`  | Hub Virtual Network Address Prefixe(s)   |
+
+The `hubVnetSubnets` parameter accepts an array of Subnets.
+
+| Name                                                     | Description                                                     |
+| :------------------------------------------------------- | :-------------------------------------------------------------- |
+| `hubVnetSubnets` --> `name`                              | Name of the Subnet                                              |
+| `hubVnetSubnets` --> `addressPrefix`                     | Subnet AddressPrefix                                            |
+| `hubVnetSubnets` --> `networkSecurityGroupId`            | `resourceId` of Network Security Group                          |
+| `hubVnetSubnets` --> `serviceEndpoints`                  | Array of Service Endpoints                                      |
+| `hubVnetSubnets` --> `serviceEndpoints` --> `service`    | Azure Service (e.g. `Microsoft.Sql`)                            |
+| `hubVnetSubnets` --> `privateEndpointNetworkPolicies`    | `Enabled` or `Disabled` - Private Endpoint Network Policies     |
+| `hubVnetSubnets` --> `privateLinkServiceNetworkPolicies` | `Enabled` or `Disabled` - Private Link Service Network Policies |
+
+Here's an example of specifying a `hubVnetName`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"hubVnetName": {
+    "value": "vnet-ccs-prod-usva-conn"
+}
+```
+
+</details>
+
+
+Here's an example of specifying a `hubVnetSubscriptionId`:
+
+**Important** - `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"hubVnetSubscriptionId": {
+    "value": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+}
+```
+
+</details>
+
+Here's an example of specifying a `hubVnetAddressPrefixes`:
+
+**Important** - `hubVnetAddressPrefixes` must be configured with appropriate Address Prefix for the Subnet.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"hubVnetAddressPrefixes": {
+    "value": [
+    "xx.xx.xx.xx/xx"
+    ]
+}
+```
+
+</details>
+
+
+Here's an example of specifying a `hubVnetSubnets`:
+
+**Important** - `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
+**Important** - `hubVnetAddressPrefixes` must be configured with appropriate Address Prefix for the Subnet.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"hubVnetSubnets": {
+    "value": [
+        {
+            "name": "GatewaySubnet",
+            "addressPrefix": "xx.xx.xx.xx/xx"
+        },
+        {
+            "name": "AzureFirewallSubnet",
+            "addressPrefix": "xx.xx.xx.xx/xx"
+        },
+        {
+            "name": "AzureFirewallManagementSubnet",
+            "addressPrefix": "xx.xx.xx.xx/xx"
+        },
+        {
+            "name": "AzureBastionSubnet",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-css-prod-usva-abh"
+        },
+        {
+            "name": "snet-ccs-prod-usva-app",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+                {
+                    "service": "Microsoft.Storage"
+                },
+                {
+                    "service": "Microsoft.Sql"
+                }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        },
+        {
+            "name": "snet-ccs-prod-usva-data",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+                {
+                    "service": "Microsoft.Storage"
+                },
+                {
+                    "service": "Microsoft.Sql"
+                }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        },
+        {
+            "name": "snet-ccs-prod-usva-mgmt",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+                {
+                    "service": "Microsoft.Storage"
+                },
+                {
+                    "service": "Microsoft.Sql"
+                }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        },
+        {
+            "name": "snet-ccs-prod-usva-web",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+                {
+                    "service": "Microsoft.Storage"
+                },
+                {
+                    "service": "Microsoft.Sql"
+                }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        }
+    ]
+}
+```
+
+</details>
+
 ## 4. Create Spoke Resoruce Group(s)
 ## 5. Create Spoke Virtual Network(s)
 ## 6. Create Public IP Address for Azure Firewall
