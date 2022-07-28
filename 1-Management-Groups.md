@@ -300,7 +300,7 @@ The `requireAuthorizationForGroupCreation` parameter accepts bool value.
 
 **Important** - Make sure to provide appropriate value for `onboardmg` to meet your organization's need.
 
-Here's an example of specifying `onboardmg` and `requireAuthorizationForGroupCreation`:
+Here's an example of specifying `onboardmg`:
 
 <details>
 
@@ -309,7 +309,18 @@ Here's an example of specifying `onboardmg` and `requireAuthorizationForGroupCre
 ```json
     "onboardmg": {
       "value": "mg-A2g-Landing-Zones"
-    },
+    }
+```
+
+</details>
+
+Here's an example of specifying `requireAuthorizationForGroupCreation`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
     "requireAuthorizationForGroupCreation": {
       "value": true
     }
