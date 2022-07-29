@@ -764,6 +764,33 @@ Here's an example of specifying a `publicIPzones`:
 </details>
 
 ## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
+
+**Module (afwp)** - This part of the Bicep code will create **Azure Firewall Policy**, **Rule Collection Group**,  **Rule Collections** and  **Rules** using `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups` parameters defined in `parameters.json` file.
+
+#### Parameter Usage: `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups`
+
+The `firewallPolicyTier` parameter accepts a string value for Azure Firewal Policy Tier.
+
+| Name                  | Description                                |
+| :---------------------| :------------------------------------------|
+| `firewallPolicyTier`  | Azure Firewal Policy Tier (e.g. `Premium`) |
+
+
+
+Here's an example of specifying a `firewallPolicyTier`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"firewallPolicyTier": {
+    "value": "Premium"
+}
+```
+
+</details>
+
 ## 8. Create Firewall
 ## 9. Create Public IP Address for Azure Bastion Host
 
