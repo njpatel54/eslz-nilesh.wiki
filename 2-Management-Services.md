@@ -379,7 +379,7 @@ To achieve this, we need to carry out two tasks.
 
 1. First we need to store `subscriptionId` of **Management Subscription** into variable. Run following command to achieve that.
 
-**Important** - `$mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**.
+    **Important** - `$mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**.
 
 ```json
 $mgmtsubid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
