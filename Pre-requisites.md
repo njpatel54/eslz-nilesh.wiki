@@ -9,6 +9,13 @@ To achieve this following is required:
 *   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope
 *   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
 
+Following steps needs to be carried out.
+
+1. [Elevate Access to manage Azure resources in the directory](#1-elevate-access-to-manage-azure-resources-in-the-directory)
+2. [Configure Azure Active Directory (AAD) Pre-requisites](#2-configure-azure-active-directory-aad-pre-requisites)
+3. [Create GitHub Repository Secrets](#3-create-github-repository-secrets)
+
+
 ## 1. Elevate Access to manage Azure resources in the directory
 
 1. Login to Azure portal as a user with **Global Administrator** privilege.
@@ -89,7 +96,7 @@ Note - You should have at least following subscriptions already created.
 
 ### Steps to create GitHub Repository Secrets. 
 
-**Important** Repeat following steps to create all the GitHub Repository Secrets listed in above table. 
+**Important** Repeat following steps to create **all** the GitHub Repository Secrets listed in above table. 
 
 1. Login to GitHub.
 
