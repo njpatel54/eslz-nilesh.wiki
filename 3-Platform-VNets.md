@@ -792,7 +792,7 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80`, `123`, `12000`)           |
 | `ruleCollections` --> `rules` --> `sourceAddresses`              | Source Addresses                                                |
 | `ruleCollections` --> `rules` --> `sourceIpGroups`               | Source IP Groups                                                |
-| `ruleCollections` --> `rules` --> `ruleType`                     | [Rule type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrule) (e.g. `ApplicationRule`, `NatRule`, `NetworkRule` )             |
+| `ruleCollections` --> `rules` --> `ruleType`                     | [Rule type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrule) (e.g. `[ApplicationRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#applicationrule)`, `NatRule`, `NetworkRule` )             |
 | `ruleCollections` --> `rules` --> `destinationIpGroups`          | Destination IP Groups                                           |
 | `ruleCollections` --> `rules` --> `destinationAddresses`         | Destination Addresses                                           |
 | `ruleCollections` --> `rules` --> `destinationFqdns`             | Destination FQDNs                                               |
