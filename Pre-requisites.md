@@ -29,7 +29,7 @@ Following steps needs to be carried out.
 ## 2. Configure Azure Active Directory (AAD) Pre-requisites
 Azure Active Directory (AAD) pre-requisites items including Groups, Service Principal and Role Assignments are required to perform subsequent deployment steps.  This step is intended to be executed **one time** on first deployment.  It is packaged as a single PowerShell script (**deploy-aadprereqs.ps1**) and intended to be executed interactively from a PowerShell instance with access to the management plane of target Azure environment.  
 
-Script Location - **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
+Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 ### What does this script (**deploy-aadprereqs.ps1**) do?
 
@@ -42,9 +42,11 @@ Script Location - **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 ### Run the script (**deploy-aadprereqs.ps1**).
 
-- Make sure to login using the user/account which was granted elevated access in step (b)
-- Launch PowerShell as an Administrator.
-- Run Script **deploy-aadprereqs.ps1**
+1. Make sure to login using the user/account which was granted elevated access in [1. Elevate Access to manage Azure resources in the directory](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites#1-elevate-access-to-manage-azure-resources-in-the-directory).
+
+2. Launch PowerShell as an Administrator.
+
+3. Run Script **deploy-aadprereqs.ps1**
 
 
 ### Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
