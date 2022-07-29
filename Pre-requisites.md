@@ -44,7 +44,7 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 1. Make sure to login using the user/account which was granted elevated access in [1. Elevate Access to manage Azure resources in the directory](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites#1-elevate-access-to-manage-azure-resources-in-the-directory).
 
-2. Launch PowerShell as an Administrator.
+2. Launch **PowerShell** as an **Administrator**.
 
 3. Run Script **deploy-aadprereqs.ps1**
 
