@@ -41,9 +41,9 @@
 | `bastionHostSkuType`                 | Bastion Host SKU                                        |
 | `bastionHostScaleUnits`              | Bastion Host Scale Units                                |
 | `bastionHostRoleAssignments`         | Array of Bastion Host Role Assignments                  |
-| `projowner`                          | Project Owner                                           |
-| `opscope  `                          | Operations Scope                                        |
-| `region`                             | Region (e.g. usva)                                      |
+| `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                      |
+| `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`) |
+| `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                    |
 
 ### Tags
 
