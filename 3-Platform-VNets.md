@@ -49,7 +49,8 @@
 
 `tags.json` is located at **./eslz/tags.json** and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
 
-**Important** - `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
+**Important** 
+- `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
 
 Here's an example of `tags.json` file:
 
@@ -118,7 +119,8 @@ The `hubNetworkSecurityGroups` parameter accepts a JSON Array containing the Net
 | `roleAssignments` --> `roleDefinitionIdOrName`                  | Azure Role Definition Name                       |
 | `roleAssignments` --> `principalIds`                            | `objectId`'s of user, group or service principle |
 
-**Important** - `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+**Important** 
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
 
 Here's an example of specifying a `hubNetworkSecurityGroups`:
 
@@ -314,7 +316,8 @@ Here's an example of specifying a `hubVnetName`:
 
 Here's an example of specifying a `hubVnetSubscriptionId`:
 
-**Important** - `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
+**Important** 
+- `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
 
 <details>
 
@@ -349,9 +352,10 @@ Here's an example of specifying a `hubVnetAddressPrefixes`:
 
 Here's an example of specifying a `hubVnetSubnets`:
 
-**Important** - `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
-**Important** - `hubVnetAddressPrefixes` must be configured with appropriate Address Prefix for the Subnet.
-**Important** - `networkSecurityGroupId` must be configured with appropriate `resourceId` of Network Security Group.
+**Important** 
+- `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
+- `hubVnetAddressPrefixes` must be configured with appropriate Address Prefix for the Subnet.
+- `networkSecurityGroupId` must be configured with appropriate `resourceId` of Network Security Group.
 
 <details>
 
