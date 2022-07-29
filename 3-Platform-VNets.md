@@ -291,13 +291,13 @@ The `hubVnetSubnets` parameter accepts an array of Subnets.
 
 | Name                                                     | Description                                                     |
 | :------------------------------------------------------- | :-------------------------------------------------------------- |
-| `hubVnetSubnets` --> `name`                              | Name of the Subnet                                              |
-| `hubVnetSubnets` --> `addressPrefix`                     | Subnet AddressPrefix                                            |
-| `hubVnetSubnets` --> `networkSecurityGroupId`            | `resourceId` of Network Security Group                          |
-| `hubVnetSubnets` --> `serviceEndpoints`                  | Array of Service Endpoints                                      |
-| `hubVnetSubnets` --> `serviceEndpoints` --> `service`    | Azure Service (e.g. `Microsoft.Sql`)                            |
-| `hubVnetSubnets` --> `privateEndpointNetworkPolicies`    | `Enabled` or `Disabled` - Private Endpoint Network Policies     |
-| `hubVnetSubnets` --> `privateLinkServiceNetworkPolicies` | `Enabled` or `Disabled` - Private Link Service Network Policies |
+| `name`                              | Name of the Subnet                                              |
+| `addressPrefix`                     | Subnet AddressPrefix                                            |
+| `networkSecurityGroupId`            | `resourceId` of Network Security Group                          |
+| `serviceEndpoints`                  | Array of Service Endpoints                                      |
+| `serviceEndpoints` --> `service`    | Azure Service (e.g. `Microsoft.Sql`)                            |
+| `privateEndpointNetworkPolicies`    | `Enabled` or `Disabled` - Private Endpoint Network Policies     |
+| `privateLinkServiceNetworkPolicies` | `Enabled` or `Disabled` - Private Link Service Network Policies |
 
 Here's an example of specifying a `hubVnetName`:
 
@@ -455,7 +455,7 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 | Name                                                                                   | Description                                                     |
 | :------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| `spokeVnets` --> `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
+| `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
 
 ## 5. Create Spoke Virtual Network(s)
 
@@ -465,28 +465,28 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
-| Name                                                                                   | Description                                                     |
-| :------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| `spokeVnets` --> `name`                                                                | Name of the Spoke Virtual Network                               |
-| `spokeVnets` --> `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
-| `spokeVnets` --> `addressPrefix`                                                       | Spoke Virtual Network Address Prefixes                          |
-| `spokeVnets` --> `subnets`                                                             | Array of Subnets                                                |
-| `spokeVnets` --> `subnets`--> `name`                                                   | Name of the Subnet                                              |
-| `spokeVnets` --> `subnets`--> `addressPrefix`                                          | Subnet AddressPrefix                                            |
-| `spokeVnets` --> `subnets`--> `networkSecurityGroupId`                                 | `resourceId` of Network Security Group                          |
-| `spokeVnets` --> `subnets`--> `serviceEndpoints`                                       | Array of Service Endpoints                                      |
-| `spokeVnets` --> `subnets`--> `serviceEndpoints` --> `service`                         | Azure Service (e.g. `Microsoft.Sql`)                            |
-| `spokeVnets` --> `subnets`--> `privateEndpointNetworkPolicies`                         | `Enabled` or `Disabled` - Private Endpoint Network Policies     |
-| `spokeVnets` --> `subnets`--> `privateLinkServiceNetworkPolicies`                      | `Enabled` or `Disabled` - Private Link Service Network Policies |
-| `spokeVnets` --> `virtualNetworkPeerings`                                              | Array of Virtual Network Peerings                               |
-| `spokeVnets` --> `virtualNetworkPeerings` --> `remoteVirtualNetworkId`                 | `resourceId` of Hub Virtual Network                             |
-| `spokeVnets` --> `virtualNetworkPeerings` --> `allowForwardedTraffic`                  | `True` or `False`                                               |
-| `spokeVnets` --> `virtualNetworkPeerings` --> `allowGatewayTransit`                    | `True` or `False`                                               |      
-| `spokeVnets` --> `virtualNetworkPeerings` --> `allowVirtualNetworkAccess`              | `True` or `False`                                               |
-| `spokeVnets` --> `virtualNetworkPeerings` --> `useRemoteGateways`                      | `True` or `False`                                               |
-| `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringEnabled`                   | `True` or `False`                                               |
-| `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringAllowVirtualNetworkAccess` | `True` or `False`                                               |
-| `spokeVnets` --> `virtualNetworkPeerings` --> `remotePeeringAllowForwardedTraffic`     | `True` or `False`                                               |
+| Name                                                                  | Description                                                     |
+| :-------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| `name`                                                                | Name of the Spoke Virtual Network                               |
+| `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
+| `addressPrefix`                                                       | Spoke Virtual Network Address Prefixes                          |
+| `subnets`                                                             | Array of Subnets                                                |
+| `subnets`--> `name`                                                   | Name of the Subnet                                              |
+| `subnets`--> `addressPrefix`                                          | Subnet AddressPrefix                                            |
+| `subnets`--> `networkSecurityGroupId`                                 | `resourceId` of Network Security Group                          |
+| `subnets`--> `serviceEndpoints`                                       | Array of Service Endpoints                                      |
+| `subnets`--> `serviceEndpoints` --> `service`                         | Azure Service (e.g. `Microsoft.Sql`)                            |
+| `subnets`--> `privateEndpointNetworkPolicies`                         | `Enabled` or `Disabled` - Private Endpoint Network Policies     |
+| `subnets`--> `privateLinkServiceNetworkPolicies`                      | `Enabled` or `Disabled` - Private Link Service Network Policies |
+| `virtualNetworkPeerings`                                              | Array of Virtual Network Peerings                               |
+| `virtualNetworkPeerings` --> `remoteVirtualNetworkId`                 | `resourceId` of Hub Virtual Network                             |
+| `virtualNetworkPeerings` --> `allowForwardedTraffic`                  | `True` or `False`                                               |
+| `virtualNetworkPeerings` --> `allowGatewayTransit`                    | `True` or `False`                                               |      
+| `virtualNetworkPeerings` --> `allowVirtualNetworkAccess`              | `True` or `False`                                               |
+| `virtualNetworkPeerings` --> `useRemoteGateways`                      | `True` or `False`                                               |
+| `virtualNetworkPeerings` --> `remotePeeringEnabled`                   | `True` or `False`                                               |
+| `virtualNetworkPeerings` --> `remotePeeringAllowVirtualNetworkAccess` | `True` or `False`                                               |
+| `virtualNetworkPeerings` --> `remotePeeringAllowForwardedTraffic`     | `True` or `False`                                               |
 
 
 Here's an example of specifying a `spokeVnets`:
@@ -775,6 +775,36 @@ The `firewallPolicyTier` parameter accepts a string value for Azure Firewal Poli
 | :---------------------| :------------------------------------------|
 | `firewallPolicyTier`  | Azure Firewal Policy Tier (e.g. `Premium`) |
 
+
+The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Firewall Policy Rule Collection Groups.
+
+| Name                                                             | Description                                                     |
+| :----------------------------------------------------------------| :-------------------------------------------------------------- |
+| `name`                                                           | Name of the Rule Collection Group                               |
+| `priority`                                                       | Priority for Rule Collection Group                              |
+| `ruleCollections`                                                | Array of Rule Collections                                       |
+| `ruleCollections` --> `name`                                     | Name of the Rule Collection                                     |
+| `ruleCollections` --> `priority`                                 | Priority for Rule Collection                                    |
+| `ruleCollections` --> `action` --> `type`                        | Action type (e.g. `Allow` or `Deny`)                            |
+| `ruleCollections` --> `rules`                                    | Array of Rules                                                  |
+| `ruleCollections` --> `rules` --> `name`                         | Name of the Rule                                                |
+| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `TCP` or `UDP` or `Any`)                     |
+| `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80` or `123` or `12000` etc)           |
+| `ruleCollections` --> `rules` --> `sourceAddresses`              | Source Addresses                                                |
+| `ruleCollections` --> `rules` --> `sourceIpGroups`               | Source IP Groups                                                |
+| `ruleCollections` --> `rules` --> `ruleType`                     | Rule type (e.g. `NetworkRule` or `ApplicationRule`)             |
+| `ruleCollections` --> `rules` --> `destinationIpGroups`          | Destination IP Groups                                           |
+| `ruleCollections` --> `rules` --> `destinationAddresses`         | Destination Addresses                                           |
+| `ruleCollections` --> `rules` --> `destinationFqdns`             | Destination FQDNs                                               |
+| `ruleCollections` --> `ruleCollectionType`                       | Rule Collection Type                                            |
+| `ruleCollections` --> `rules` --> `protocols`                    | Array of protocols                                              |
+| `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP` or `HTTPS` or `Mssql`)               |
+| `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80` or `443`, or `1433`)                            |
+| `ruleCollections` --> `rules` --> `targetFqdns`                  | Target FQDN object (e.g. `management.usgovcloudapi.net` or `*`) |
+| `ruleCollections` --> `rules` --> `fqdnTags`                     | FQDN Tags (e.g. `AppServiceEnvironment` or `WindowsUpdate`)     |
+| `ruleCollections` --> `rules` --> `webCategories`                | Web Categories                                                  |
+| `ruleCollections` --> `rules` --> `targetUrls`                   | Target URLs                                                     |
+| `ruleCollections` --> `rules` --> `terminateTLS`                 | `true` or `false`                                               |
 
 
 Here's an example of specifying a `firewallPolicyTier`:
