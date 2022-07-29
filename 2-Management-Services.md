@@ -388,7 +388,7 @@ $mgmtsubid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 2. To retrieve `resourceId` of Log Analytics Workspace, run following command.
 
 ```json
-az monitor log-analytics workspace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{ID:id}" -o tsv
+az monitor log-analytics workspace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?contains(name,'log-ccs-prod-usva-logs')].{ID:id}" -o tsv
 ```
 
 3. To retrieve `resourceId` of Storage Account, run following command.
@@ -403,7 +403,7 @@ az storage account list --subscription $mgmtsubid --resource-group "rg-ccs-prod-
 az eventhubs eventhub list --resource-group "rg-ccs-prod-usva-siem" --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --query "[].{Name:name}" -o tsv 
 ```
 
-4. To retrieve `resourceId` of Event Hub Namespace Authorization Rule, run following command.
+5. To retrieve `resourceId` of Event Hub Namespace Authorization Rule, run following command.
 
 ```json
 az eventhubs namespace authorization-rule list --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?name=='RootManageSharedAccessKey'].{Id:id}" -o tsv
@@ -411,4 +411,9 @@ az eventhubs namespace authorization-rule list --namespace-name (az eventhubs na
 
 ### 2. Create GitHub Repository Secrets
 
-
+|  Secret Name              |  Value                              | Notes                                                  |
+|:--------------------------|:------------------------------------| :------------------------------------------------------|
+| `AZURE_LAWORKSPACEID`     | Value retrieved from step 2 above   | `resourceId` of Log Analytics Workspace                |
+| `AZURE_DIAGSTORAGEACCTID` | Value retrieved from step 3 above   | `resourceId` of Storage Account                        |
+| `AZURE_DIAGEHNAME`        | Value retrieved from step 4 above   | `name` of Event Hub                                    |
+| `AZURE_DIAGEHAUTHRULEID`  | Value retrieved from step 5 above   | `resourceId` of Event Hub Namespace Authorization Rule |
