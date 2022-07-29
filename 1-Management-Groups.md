@@ -52,55 +52,55 @@ Here's an example of specifying a `managementGroups`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "managementGroups": {
-      "value": [
-        {
-          "name": "mg-A2g",
-          "displayName": "mg-A2g",
-          "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-        },
-        {
-          "name": "mg-A2g-Platform",
-          "displayName": "mg-A2g-Platform",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Connectivity",
-          "displayName": "mg-A2g-Connectivity",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Identity",
-          "displayName": "mg-A2g-Identity",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Management",
-          "displayName": "mg-A2g-Management",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Shared-Services",
-          "displayName": "mg-A2g-Shared-Services",
-          "parentId": "mg-A2g-Platform"
-        },
-        {
-          "name": "mg-A2g-Landing-Zones",
-          "displayName": "mg-A2g-Landing-Zones",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Decommissioned",
-          "displayName": "mg-A2g-Decommissioned",
-          "parentId": "mg-A2g"
-        },
-        {
-          "name": "mg-A2g-Sandbox",
-          "displayName": "mg-A2g-Sandbox",
-          "parentId": "mg-A2g"
-        }
-      ]
+"managementGroups": {
+  "value": [
+    {
+      "name": "mg-A2g",
+      "displayName": "mg-A2g",
+      "parentId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    },
+    {
+      "name": "mg-A2g-Platform",
+      "displayName": "mg-A2g-Platform",
+      "parentId": "mg-A2g"
+    },
+    {
+      "name": "mg-A2g-Connectivity",
+      "displayName": "mg-A2g-Connectivity",
+      "parentId": "mg-A2g-Platform"
+    },
+    {
+      "name": "mg-A2g-Identity",
+      "displayName": "mg-A2g-Identity",
+      "parentId": "mg-A2g-Platform"
+    },
+    {
+      "name": "mg-A2g-Management",
+      "displayName": "mg-A2g-Management",
+      "parentId": "mg-A2g-Platform"
+    },
+    {
+      "name": "mg-A2g-Shared-Services",
+      "displayName": "mg-A2g-Shared-Services",
+      "parentId": "mg-A2g-Platform"
+    },
+    {
+      "name": "mg-A2g-Landing-Zones",
+      "displayName": "mg-A2g-Landing-Zones",
+      "parentId": "mg-A2g"
+    },
+    {
+      "name": "mg-A2g-Decommissioned",
+      "displayName": "mg-A2g-Decommissioned",
+      "parentId": "mg-A2g"
+    },
+    {
+      "name": "mg-A2g-Sandbox",
+      "displayName": "mg-A2g-Sandbox",
+      "parentId": "mg-A2g"
     }
+  ]
+}
 ```
 
 </details>
@@ -130,24 +130,24 @@ Here's an example of specifying a `mgRoleAssignments`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "mgRoleAssignments": {
-      "value": [
-        {
-          "managementGroupName": "mg-A2g",
-          "roleDefinitionIdOrName": "Management Group Reader",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        },
-        {
-          "managementGroupName": "mg-A2g",
-          "roleDefinitionIdOrName": "Management Group Contributor",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        }
+"mgRoleAssignments": {
+  "value": [
+    {
+      "managementGroupName": "mg-A2g",
+      "roleDefinitionIdOrName": "Management Group Reader",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      ]
+    },
+    {
+      "managementGroupName": "mg-A2g",
+      "roleDefinitionIdOrName": "Management Group Contributor",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
       ]
     }
+  ]
+}
 ```
 
 </details>
@@ -175,34 +175,34 @@ Here's an example of specifying a `subscriptions`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "subscriptions": {
-      "value": [
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Management"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Connectivity"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Identity"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Landing-Zones"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Sandbox"
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "managementGroupName": "mg-A2g-Shared-Services"
-        }
-      ]
+"subscriptions": {
+  "value": [
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "managementGroupName": "mg-A2g-Management"
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "managementGroupName": "mg-A2g-Connectivity"
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "managementGroupName": "mg-A2g-Identity"
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "managementGroupName": "mg-A2g-Landing-Zones"
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "managementGroupName": "mg-A2g-Sandbox"
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "managementGroupName": "mg-A2g-Shared-Services"
     }
+  ]
+}
 ```
 
 </details>
@@ -233,52 +233,52 @@ Here's an example of specifying a `subRoleAssignments`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "subRoleAssignments": {
-      "value": [
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "roleDefinitionIdOrName": "Contributor",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "roleDefinitionIdOrName": "Contributor",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "roleDefinitionIdOrName": "Contributor",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "roleDefinitionIdOrName": "Contributor",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "roleDefinitionIdOrName": "Contributor",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        },
-        {
-          "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "roleDefinitionIdOrName": "Contributor",
-          "principalIds": [
-            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-          ]
-        }
+"subRoleAssignments": {
+  "value": [
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "roleDefinitionIdOrName": "Contributor",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      ]
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "roleDefinitionIdOrName": "Contributor",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      ]
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "roleDefinitionIdOrName": "Contributor",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      ]
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "roleDefinitionIdOrName": "Contributor",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      ]
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "roleDefinitionIdOrName": "Contributor",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      ]
+    },
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "roleDefinitionIdOrName": "Contributor",
+      "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
       ]
     }
+  ]
+}
 ```
 
 </details>
@@ -312,9 +312,9 @@ Here's an example of specifying `onboardmg`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "onboardmg": {
-      "value": "mg-A2g-Landing-Zones"
-    }
+"onboardmg": {
+  "value": "mg-A2g-Landing-Zones"
+}
 ```
 
 </details>
@@ -326,9 +326,9 @@ Here's an example of specifying `requireAuthorizationForGroupCreation`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "requireAuthorizationForGroupCreation": {
-      "value": true
-    }
+"requireAuthorizationForGroupCreation": {
+  "value": true
+}
 ```
 
 </details>
