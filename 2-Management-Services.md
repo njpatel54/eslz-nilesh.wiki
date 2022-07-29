@@ -370,7 +370,12 @@ We have created several Azure Resources to create foundation for centralized log
 - Event Hub
 - Event Hub Namespace Authorization Rule
 
-To achieve this first we need to retrieve relavant information for these resources.
+To achieve this, we need to carry out two tasks.
+
+1. [Retrieve relevant information](#1-retrieve-relevant-information)
+2. [Create GitHub Repository Secrets](#2-create-github-repository-secrets)
+
+### 1. Retrieve relevant information
 
 1. First we need to store `subscriptionId` of **Management Subscription** into variable. Run following command to achieve that.
 
@@ -404,6 +409,6 @@ az eventhubs eventhub list --resource-group "rg-ccs-prod-usva-siem" --namespace-
 az eventhubs namespace authorization-rule list --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?name=='RootManageSharedAccessKey'].{Id:id}" -o tsv
 ```
 
-
+### 2. Create GitHub Repository Secrets
 
 
