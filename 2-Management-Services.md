@@ -7,21 +7,6 @@
 | Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json <br> ./eslz/managementServices/.parameters/parameters.json |
 | json file for Tags     | ./eslz/tags.json                                                                                               |
 
- 
-### This workflow carries out following tasks.
-
-1. [Create Resoruce Group](#1-create-resoruce-group)
-2. [Create Log Analytics Workspace for Azure Sentinel](#2-create-log-analytics-workspace-for-azure-sentinel)
-3. [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#3-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
-4. [Create Storage Account](#4-create-storage-account)
-5. [Create Event Hub Namespace and Event Hub](#5-create-event-hub-namespace-and-event-hub)
-6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
-7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
-
-### Critical Post deployment tasks - Create GitHub Repository Secrests
-
-1. [Post deployment tasks - Create GitHub Repository Secrests](#post-deployment-tasks---create-github-repository-secrests)
-
 ### The Bicep parameters file contains following parameters (./eslz/managementServices/.parameters/parameters.json)
 
 | Parameter Name                | Description                                                                                |
@@ -73,6 +58,21 @@ Here's an example of `tags.json` file:
 2. `ccsCombinedTags` variable is created by combining two values (`dynamictags` & `tags.ccsTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
+
+ 
+### This workflow carries out following tasks.
+
+1. [Create Resoruce Group](#1-create-resoruce-group)
+2. [Create Log Analytics Workspace for Azure Sentinel](#2-create-log-analytics-workspace-for-azure-sentinel)
+3. [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#3-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
+4. [Create Storage Account](#4-create-storage-account)
+5. [Create Event Hub Namespace and Event Hub](#5-create-event-hub-namespace-and-event-hub)
+6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
+7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
+
+### Critical Post deployment tasks.
+
+1. [Post deployment tasks - Create GitHub Repository Secrests](#post-deployment-tasks---create-github-repository-secrests)
 
 
 ## 1. Create Resoruce Group
