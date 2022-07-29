@@ -22,28 +22,28 @@
 
 ### The Bicep parameters file contains following parameters.
 
-| Parameter Name                       | Description                                             |
-| :------------------------------------| :-------------------------------------------------------|
-| `hubNetworkSecurityGroups`           | Array of NSGs for Hub Virtual Network                   |
-| `hubVnetName`                        | Hub Virtual Network Name                                |
+| Parameter Name                       | Description                                                                                  |
+| :------------------------------------| :--------------------------------------------------------------------------------------------|
+| `hubNetworkSecurityGroups`           | Array of NSGs for Hub Virtual Network                                                        |
+| `hubVnetName`                        | Hub Virtual Network Name                                                                     |
 | `hubVnetSubscriptionId`              | `subscriptionId` of **Connectivity Subscription** where Hub Virtual Network will be created  |
-| `hubVnetAddressPrefixes`             | Array of Hub Virtual Network Address Prefixes           |
-| `hubVnetSubnets`                     | Array of Hub Virtual Network Subnets                    |
-| `spokeVnets`                         | Array of Spoke Virtual Network(s)                       |
-| `publicIPSkuName`                    | Public IP SKU Name                                      |
-| `publicIPAllocationMethod`           | Public IP allocation method                             |
-| `publicIPzones`                      | Public IP availability zone(s)                          |
-| `firewallPolicyTier`                 | Azure Firewall Policy Tier                              |
-| `firewallPolicyRuleCollectionGroups` | Array of Azure Firewall Policy Rule Collection Groups   |
-| `firewallSkuTier`                    | Azure Firewall SKU                                      |
-| `firewallZones`                      | Azure Firewall availability zone(s)                     |
-| `firewallRoleAssignments`            | Array of Azure Firewall Role Assignments                |
-| `bastionHostSkuType`                 | Bastion Host SKU                                        |
-| `bastionHostScaleUnits`              | Bastion Host Scale Units                                |
-| `bastionHostRoleAssignments`         | Array of Bastion Host Role Assignments                  |
-| `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                      |
-| `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`) |
-| `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                    |
+| `hubVnetAddressPrefixes`             | Array of Hub Virtual Network Address Prefixes                                                |
+| `hubVnetSubnets`                     | Array of Hub Virtual Network Subnets                                                         |
+| `spokeVnets`                         | Array of Spoke Virtual Network(s)                                                            |
+| `publicIPSkuName`                    | Public IP SKU Name                                                                           |
+| `publicIPAllocationMethod`           | Public IP allocation method                                                                  |
+| `publicIPzones`                      | Public IP availability zone(s)                                                               |
+| `firewallPolicyTier`                 | Azure Firewall Policy Tier                                                                   |
+| `firewallPolicyRuleCollectionGroups` | Array of Azure Firewall Policy Rule Collection Groups                                        |
+| `firewallSkuTier`                    | Azure Firewall SKU                                                                           |
+| `firewallZones`                      | Azure Firewall availability zone(s)                                                          |
+| `firewallRoleAssignments`            | Array of Azure Firewall Role Assignments                                                     |
+| `bastionHostSkuType`                 | Bastion Host SKU                                                                             |
+| `bastionHostScaleUnits`              | Bastion Host Scale Units                                                                     |
+| `bastionHostRoleAssignments`         | Array of Bastion Host Role Assignments                                                       |
+| `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                                           |
+| `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                       |
+| `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                                         |
 
 ### Tags
 
@@ -289,8 +289,8 @@ The `hubVnetAddressPrefixes` parameter accepts an array of Hub Virtual Network A
 
 The `hubVnetSubnets` parameter accepts an array of Subnets.
 
-| Name                                                     | Description                                                     |
-| :------------------------------------------------------- | :-------------------------------------------------------------- |
+| Name                                | Description                                                     |
+| :-----------------------------------| :-------------------------------------------------------------- |
 | `name`                              | Name of the Subnet                                              |
 | `addressPrefix`                     | Subnet AddressPrefix                                            |
 | `networkSecurityGroupId`            | `resourceId` of Network Security Group                          |
@@ -771,8 +771,8 @@ Here's an example of specifying a `publicIPzones`:
 
 The `firewallPolicyTier` parameter accepts a string value for Azure Firewall Policy Tier.
 
-| Name                  | Description                                |
-| :---------------------| :------------------------------------------|
+| Name                  | Description                                 |
+| :---------------------| :-------------------------------------------|
 | `firewallPolicyTier`  | Azure Firewall Policy Tier (e.g. `Premium`) |
 
 
@@ -785,26 +785,26 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections`                                                | Array of Rule Collections                                       |
 | `ruleCollections` --> `name`                                     | Name of the Rule Collection                                     |
 | `ruleCollections` --> `priority`                                 | Priority for Rule Collection                                    |
-| `ruleCollections` --> `action` --> `type`                        | [Action type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyfilterrulecollectionaction) (e.g. `Allow` or `Deny`)                            |
+| `ruleCollections` --> `action` --> `type`                        | [Action type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyfilterrulecollectionaction) (e.g. `Allow` or `Deny`)                                                        |
 | `ruleCollections` --> `rules`                                    | Array of Rules                                                  |
 | `ruleCollections` --> `rules` --> `name`                         | Name of the Rule                                                |
-| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `Any`, `ICMP`, `TCP`, `UDP`, )                     |
-| `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80`, `123`, `12000`)           |
+| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `Any`, `ICMP`, `TCP`, `UDP`, )               |
+| `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80`, `123`, `12000`)                   |
 | `ruleCollections` --> `rules` --> `sourceAddresses`              | Source Addresses                                                |
 | `ruleCollections` --> `rules` --> `sourceIpGroups`               | Source IP Groups                                                |
-| `ruleCollections` --> `rules` --> `ruleType`                     | [Rule type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrule) (e.g. [ApplicationRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#applicationrule), [NatRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#natrule), [NetworkRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#networkrule))             |
+| `ruleCollections` --> `rules` --> `ruleType`                     | [Rule type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrule) (e.g. [ApplicationRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#applicationrule), [NatRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#natrule), [NetworkRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#networkrule))                                           |
 | `ruleCollections` --> `rules` --> `destinationIpGroups`          | Destination IP Groups                                           |
 | `ruleCollections` --> `rules` --> `destinationAddresses`         | Destination Addresses                                           |
 | `ruleCollections` --> `rules` --> `destinationFqdns`             | Destination FQDNs                                               |
-| `ruleCollections` --> `ruleCollectionType`                       | [Rule Collection Type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrulecollection) (e.g. `FirewallPolicyFilterRuleCollection`, `FirewallPolicyNatRuleCollection`)                                            |
+| `ruleCollections` --> `ruleCollectionType`                       | [Rule Collection Type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrulecollection) (e.g. `FirewallPolicyFilterRuleCollection`, `FirewallPolicyNatRuleCollection`) |
 | `ruleCollections` --> `rules` --> `protocols`                    | Array of protocols                                              |
-| `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP`, `HTTPS`, `Mssql`)               |
-| `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80`, `443`, `1433`)                            |
-| `ruleCollections` --> `rules` --> `targetFqdns`                  | Target FQDN object (e.g. `management.usgovcloudapi.net`, `*`) |
-| `ruleCollections` --> `rules` --> `fqdnTags`                     | FQDN Tags (e.g. `AppServiceEnvironment`, `WindowsUpdate`)     |
+| `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP`, `HTTPS`, `Mssql`)                   |
+| `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80`, `443`, `1433`)                                 |
+| `ruleCollections` --> `rules` --> `targetFqdns`                  | Target FQDN object (e.g. `management.usgovcloudapi.net`, `*`)   |
+| `ruleCollections` --> `rules` --> `fqdnTags`                     | FQDN Tags (e.g. `AppServiceEnvironment`, `WindowsUpdate`)       |
 | `ruleCollections` --> `rules` --> `webCategories`                | Web Categories                                                  |
 | `ruleCollections` --> `rules` --> `targetUrls`                   | Target URLs                                                     |
-| `ruleCollections` --> `rules` --> `terminateTLS`                 | `true`, `false`                                               |
+| `ruleCollections` --> `rules` --> `terminateTLS`                 | `true`, `false`                                                 |
 
 
 Here's an example of specifying a `firewallPolicyTier`:
@@ -1066,7 +1066,7 @@ Following input parameters are using values from module properties, module outpu
 
 | Parameter(s)                | Value                            | Description                           |
 | :---------------------------| :------------------------------- |:------------------------------------- |
-| `publicIPAddressResourceId` | `afwPip.outputs.resourceId`      | `resourceId` output of `afwPip` module  |
+| `publicIPAddressResourceId` | `afwPip.outputs.resourceId`      | `resourceId` output of `afwPip` module|
 | `subnetResourceId`          | `resourceId(hubVnetSubscriptionId, resourceGroupName, 'Microsoft.Network/virtualNetworks/subnets', hubVnetName, 'AzureFirewallSubnet')` | Retrieving **AzureFirewallSubnet** resourceId using `resourceId` function   |
 | `firewallPolicyId`          | `afwp.outputs.resourceId`        | `resourceId` output of `afwp` module  |
 

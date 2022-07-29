@@ -243,19 +243,19 @@ Following input parameters are using values from module properties, module outpu
 
 The `authorizationRules` parameter accepts a JSON Array containing the Authorization Rules (name, rights).
 
-| Name           | Description                                         |
-| :--------------| :-------------------------------------------------- |
-| `name`         | Name of the Authorization Rule                      |
-| `rights`       | Rights for Authorization Rule                       |
+| Name           | Description                    |
+| :--------------| :------------------------------|
+| `name`         | Name of the Authorization Rule |
+| `rights`       | Rights for Authorization Rule  |
 
 The `eventHubs` parameter accepts a JSON Array containing the Event Hub(s) & Authorization Rules (name, partitionCount, authorizationRules (name, rights)).
 
-| Name                                  | Description                                         |
-| :-------------------------------------| :-------------------------------------------------- |
-| `name`                                | Name of the Event Hub                               |
-| `rights`                              | Partition Count for Event Hub                       |
-| `authorizationRules`-->`name`         | Name of the Authorization Rule                      |
-| `authorizationRules`-->`rights`       | Rights for Authorization Rule                       |
+| Name                             | Description                     |
+| :--------------------------------| :-------------------------------|
+| `name`                           | Name of the Event Hub           |
+| `rights`                         | Partition Count for Event Hub   |
+| `authorizationRules`-->`name`    | Name of the Authorization Rule  |
+| `authorizationRules`-->`rights`  | Rights for Authorization Rule   |
 
 Here's an example of specifying a `authorizationRules`:
 
