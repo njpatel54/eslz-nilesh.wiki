@@ -453,9 +453,9 @@ Here's an example of specifying a `hubVnetSubnets`:
 
 The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
-| Name                                                                                   | Description                                                     |
-| :------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| `subscriptionId`                                                      | `subscriptionId` of the spoke subscription                      |
+| Name             | Description                                |
+| :----------------| :------------------------------------------|
+| `subscriptionId` | `subscriptionId` of the spoke subscription |
 
 ## 5. Create Spoke Virtual Network(s)
 
@@ -769,11 +769,11 @@ Here's an example of specifying a `publicIPzones`:
 
 #### Parameter Usage: `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups`
 
-The `firewallPolicyTier` parameter accepts a string value for Azure Firewal Policy Tier.
+The `firewallPolicyTier` parameter accepts a string value for Azure Firewall Policy Tier.
 
 | Name                  | Description                                |
 | :---------------------| :------------------------------------------|
-| `firewallPolicyTier`  | Azure Firewal Policy Tier (e.g. `Premium`) |
+| `firewallPolicyTier`  | Azure Firewall Policy Tier (e.g. `Premium`) |
 
 
 The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Firewall Policy Rule Collection Groups.
@@ -979,6 +979,98 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 
 
 ## 8. Create Firewall
+
+**Module (afw)** - This part of the Bicep code will create **Azure Firewall** using `firewallSkuTier`, `firewallZones` and `firewallRoleAssignments` parameters defined in `parameters.json` file.
+
+#### Parameter Usage: `firewallSkuTier`, `firewallZones` and `firewallRoleAssignments`
+
+The `firewallSkuTier` parameter accepts a string value for Azure Firewall Tier.
+
+| Name               | Description                              |
+| :------------------| :----------------------------------------|
+| `firewallSkuTier`  | Azure Firewall SKU Tier (e.g. `Premium`) |
+
+The `firewallZones` parameter accepts a string value for Azure Firewall Tier.
+
+| Name             | Description                         |
+| :----------------| :-----------------------------------|
+| `firewallZones`  | Azure Firewall availability zone(s) |
+
+The `firewallRoleAssignments` parameter accepts a string value for Azure Firewall Tier.
+
+| Name                      | Description                                      |
+| :-------------------------| :------------------------------------------------|
+| `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
+| `principalIds`            | `objectId`'s of user, group or service principle |
+
+
+Here's an example of specifying a `firewallSkuTier`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"firewallSkuTier": {
+    "value": "Premium"
+}
+```
+
+</details>
+
+
+Here's an example of specifying a `firewallZones`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"firewallZones": {
+    "value": [
+        "1",
+        "2",
+        "3"
+    ]
+}
+```
+
+</details>
+
+
+Here's an example of specifying a `firewallRoleAssignments`:
+
+**Important** 
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"firewallRoleAssignments": {
+    "value": [
+        {
+            "roleDefinitionIdOrName": "Contributor",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        }
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                           |
+| :---------------------------| :------------------------------- |:------------------------------------- |
+| `publicIPAddressResourceId` | `afwPip.outputs.resourceId`      | `resourceId` output of `afwPip` module  |
+| `subnetResourceId`          | `resourceId(hubVnetSubscriptionId, resourceGroupName, 'Microsoft.Network/virtualNetworks/subnets', hubVnetName, 'AzureFirewallSubnet')` | Retrieving **AzureFirewallSubnet** resourceId using `resourceId` function   |
+| `firewallPolicyId`          | `afwp.outputs.resourceId`        | `resourceId` output of `afwp` module  |
+
+
 ## 9. Create Public IP Address for Azure Bastion Host
 
 **Module (bhPip)** - This part of the Bicep code will create **Public IP** for **Azure Bastion Host** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
