@@ -766,4 +766,9 @@ Here's an example of specifying a `publicIPzones`:
 ## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
 ## 8. Create Firewall
 ## 9. Create Public IP Address for Azure Bastion Host
+
+**Module (bhPip)** - This part of the Bicep code will create **Public IP** for **Azure Firewall** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
+
+For **Parameter Usage** and **Parameter JSON format**, refer to **[6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
+
 ## 10. Create Azure Bastion Host
