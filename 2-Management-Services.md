@@ -18,6 +18,10 @@
 6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
 7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
 
+### Critical Post deployment tasks - Create GitHub Repository Secrests
+
+1. [Post deployment tasks - Create GitHub Repository Secrests](#post-deployment-tasks---create-github-repository-secrests)
+
 ### The Bicep parameters file contains following parameters (./eslz/managementServices/.parameters/parameters.json)
 
 | Parameter Name                | Description                                                                                |
