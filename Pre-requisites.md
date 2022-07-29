@@ -88,7 +88,7 @@ Note - You should have at least following subscriptions already created.
 | `AZURE_LZ01SUBSCRIPTIONID`  | xxxxx-xxxx-xxxx-xxx-xxxxxx                                    | Landing Zone Subscription ID    |
 
 
-Steps to create GitHub Repository Secrets
+### Steps to create GitHub Repository Secrets. 
 
 1. Login to GitHub.
 
