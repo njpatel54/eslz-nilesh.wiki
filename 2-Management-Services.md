@@ -411,6 +411,8 @@ az eventhubs namespace authorization-rule list --namespace-name (az eventhubs na
 
 ### 2. Create GitHub Repository Secrets
 
+Create following GitHub repository secrets using values retrieved in previouse step.
+
 |  Secret Name              |  Value                              | Notes                                                  |
 |:--------------------------|:------------------------------------| :------------------------------------------------------|
 | `AZURE_LAWORKSPACEID`     | Value retrieved from step 2 above   | `resourceId` of Log Analytics Workspace                |

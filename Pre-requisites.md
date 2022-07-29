@@ -88,3 +88,16 @@ Note - You should have at least following subscriptions already created.
 | `AZURE_LZ01SUBSCRIPTIONID`  | xxxxx-xxxx-xxxx-xxx-xxxxxx                                    | Landing Zone Subscription ID    |
 
 
+Steps to create GitHub Repository Secrets
+
+1. Login to GitHub.
+
+2. Select your repository and click on **Settings** tab.
+
+3. Select **Security** --> **Secrets** --> **Actions**.
+
+4. Click on **New repository secret**.
+
+    ![](./media/0-GitHub-Repo-Secret.jpg)
+
+5. 
