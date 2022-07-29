@@ -788,23 +788,23 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections` --> `action` --> `type`                        | [Action type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyfilterrulecollectionaction) (e.g. `Allow` or `Deny`)                            |
 | `ruleCollections` --> `rules`                                    | Array of Rules                                                  |
 | `ruleCollections` --> `rules` --> `name`                         | Name of the Rule                                                |
-| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `TCP` or `UDP` or `Any`)                     |
-| `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80` or `123` or `12000` etc)           |
+| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `TCP`, `UDP`, `Any`)                     |
+| `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80`, `123`, `12000`)           |
 | `ruleCollections` --> `rules` --> `sourceAddresses`              | Source Addresses                                                |
 | `ruleCollections` --> `rules` --> `sourceIpGroups`               | Source IP Groups                                                |
-| `ruleCollections` --> `rules` --> `ruleType`                     | [Rule type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrule) (e.g. `NatRule` or `NetworkRule` or `ApplicationRule`)             |
+| `ruleCollections` --> `rules` --> `ruleType`                     | [Rule type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrule) (e.g. `ApplicationRule`, `NatRule`, `NetworkRule` )             |
 | `ruleCollections` --> `rules` --> `destinationIpGroups`          | Destination IP Groups                                           |
 | `ruleCollections` --> `rules` --> `destinationAddresses`         | Destination Addresses                                           |
 | `ruleCollections` --> `rules` --> `destinationFqdns`             | Destination FQDNs                                               |
 | `ruleCollections` --> `ruleCollectionType`                       | Rule Collection Type                                            |
 | `ruleCollections` --> `rules` --> `protocols`                    | Array of protocols                                              |
-| `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP` or `HTTPS` or `Mssql`)               |
-| `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80` or `443`, or `1433`)                            |
-| `ruleCollections` --> `rules` --> `targetFqdns`                  | Target FQDN object (e.g. `management.usgovcloudapi.net` or `*`) |
-| `ruleCollections` --> `rules` --> `fqdnTags`                     | FQDN Tags (e.g. `AppServiceEnvironment` or `WindowsUpdate`)     |
+| `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP`, `HTTPS`, `Mssql`)               |
+| `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80`, `443`, `1433`)                            |
+| `ruleCollections` --> `rules` --> `targetFqdns`                  | Target FQDN object (e.g. `management.usgovcloudapi.net`, `*`) |
+| `ruleCollections` --> `rules` --> `fqdnTags`                     | FQDN Tags (e.g. `AppServiceEnvironment`, `WindowsUpdate`)     |
 | `ruleCollections` --> `rules` --> `webCategories`                | Web Categories                                                  |
 | `ruleCollections` --> `rules` --> `targetUrls`                   | Target URLs                                                     |
-| `ruleCollections` --> `rules` --> `terminateTLS`                 | `true` or `false`                                               |
+| `ruleCollections` --> `rules` --> `terminateTLS`                 | `true`, `false`                                               |
 
 
 Here's an example of specifying a `firewallPolicyTier`:
