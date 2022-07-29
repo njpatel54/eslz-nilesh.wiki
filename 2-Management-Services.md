@@ -38,7 +38,8 @@
 
 `tags.json` is located at **./eslz/tags.json** and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
 
-**Important** - `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
+**Important** 
+- `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
 
 Here's an example of `tags.json` file:
 
@@ -207,7 +208,8 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 The `storageaccount_sku` parameter accepts a string value containing the Storage Account SKU.
 
-**Important** - Value `storageaccount_sku` must be replaced with appropriate Storage Account SKU.
+**Important** 
+- Value `storageaccount_sku` must be replaced with appropriate Storage Account SKU.
 
 Here's an example of specifying a `storageaccount_sku`:
 
