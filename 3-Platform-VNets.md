@@ -984,19 +984,19 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 
 #### Parameter Usage: `firewallSkuTier`, `firewallZones` and `firewallRoleAssignments`
 
-The `firewallSkuTier` parameter accepts a string value for Azure Firewall Tier.
+The `firewallSkuTier` parameter accepts a string value for Azure Firewall SKU Tier.
 
 | Name               | Description                              |
 | :------------------| :----------------------------------------|
 | `firewallSkuTier`  | Azure Firewall SKU Tier (e.g. `Premium`) |
 
-The `firewallZones` parameter accepts a string value for Azure Firewall Tier.
+The `firewallZones` parameter accepts a string value for Azure Firewall Availability Zones.
 
 | Name             | Description                         |
 | :----------------| :-----------------------------------|
 | `firewallZones`  | Azure Firewall availability zone(s) |
 
-The `firewallRoleAssignments` parameter accepts a string value for Azure Firewall Tier.
+The `firewallRoleAssignments` parameter accepts an array value for Azure Firewall Role Assignments.
 
 | Name                      | Description                                      |
 | :-------------------------| :------------------------------------------------|
@@ -1078,3 +1078,87 @@ Following input parameters are using values from module properties, module outpu
 For **Parameter Usage** and **Parameter JSON format**, refer to step [6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
 
 ## 10. Create Azure Bastion Host
+
+**Module (afw)** - This part of the Bicep code will create **Azure Firewall** using `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments` parameters defined in `parameters.json` file.
+
+#### Parameter Usage: `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments`
+
+The `bastionHostSkuType` parameter accepts a string value for Azure Bastion Host SKU Type.
+
+| Name                  | Description                                  |
+| :---------------------| :--------------------------------------------|
+| `bastionHostSkuType`  | Azure Bastion Host SKU Tier (e.g. `Premium`) |
+
+The `bastionHostScaleUnits` parameter accepts a string value for Azure Bastion Host Scale Units.
+
+| Name                     | Description                    |
+| :------------------------| :------------------------------|
+| `bastionHostScaleUnits`  | Azure Bastion Host Scale Units |
+
+The `bastionHostRoleAssignments` parameter accepts an array value for Azure Bastion Host Role Assignments.
+
+| Name                      | Description                                      |
+| :-------------------------| :------------------------------------------------|
+| `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
+| `principalIds`            | `objectId`'s of user, group or service principle |
+
+Here's an example of specifying a `bastionHostSkuType`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"bastionHostSkuType": {
+    "value": "Standard"
+}
+```
+
+</details>
+
+
+Here's an example of specifying a `bastionHostScaleUnits`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"bastionHostScaleUnits": {
+    "value": 4
+}
+```
+
+</details>
+
+
+Here's an example of specifying a `bastionHostRoleAssignments`:
+
+**Important** 
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"bastionHostRoleAssignments": {
+    "value": [
+        {
+            "roleDefinitionIdOrName": "Contributor",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        }
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                   | Value                        | Description                             |
+| :------------------------------| :----------------------------|:--------------------------------------- |
+| `vNetId`                       | `hubVnet.outputs.resourceId` | `resourceId` output of `hubVnet` module |
+| `azureBastionSubnetPublicIpId` | `bhPip.outputs.resourceId`   | `resourceId` output of `bhPip` module   |
