@@ -385,13 +385,13 @@ To achieve this, we need to carry out two tasks.
 
     **Important** - `$mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**.
 
-```json
+```powershell
 $mgmtsubid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 
 2. To retrieve `resourceId` of **Log Analytics Workspace**, run following command.
 
-```json
+```powershell
 az monitor log-analytics workspace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?contains(name,'log-ccs-prod-usva-logs')].{ID:id}" -o tsv
 ```
 
@@ -403,13 +403,13 @@ az storage account list --subscription $mgmtsubid --resource-group "rg-ccs-prod-
 
 4. To retrieve `name` of **Event Hub**, run following command.
 
-```json
+```powershell
 az eventhubs eventhub list --resource-group "rg-ccs-prod-usva-siem" --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --query "[].{Name:name}" -o tsv 
 ```
 
 5. To retrieve `resourceId` of **Event Hub Namespace Authorization Rule**, run following command.
 
-```json
+```powershell
 az eventhubs namespace authorization-rule list --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?name=='RootManageSharedAccessKey'].{Id:id}" -o tsv
 ```
 
