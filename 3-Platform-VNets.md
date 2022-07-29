@@ -455,7 +455,7 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 ## 5. Create Spoke Virtual Network(s)
 
-**Module (spokeRg)** - This part of the Bicep code will create Spoke Virtual Networks in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
+**Module (spokeRg)** - This part of the Bicep code will create **Spoke Virtual Networks** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
 
 #### Parameter Usage: `spokeVnets`
 
