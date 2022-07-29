@@ -340,7 +340,7 @@ Following input parameters are using values from module properties, module outpu
 | `diagnosticStorageAccountId`            | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
 | `diagnosticWorkspaceId`                 | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 | `diagnosticEventHubName`                | `eventHubs[0].name`              | First Event Hub name from `eventHubs` object in parameter file  |
-| `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
+| `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')` | Retrieving resourceId using `resourceId` function    |
 
 
 ## 7. Configure Diagnostics Settings for Subscriptions
@@ -359,3 +359,51 @@ Following input parameters are using values from module properties, module outpu
 | `diagnosticWorkspaceId`                 | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 | `diagnosticEventHubName`                | `eventHubs[0].name`              | First Event Hub name from `eventHubs` object in parameter file  |
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
+
+
+## Post deployment tasks - Create GitHub Repository Secrests
+
+We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resoruces to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resoruceId` to create GitHub repository secrets.
+
+- Log Analytics Workspace
+- Storage Account
+- Event Hub
+- Event Hub Namespace Authorization Rule
+
+To achieve this first we need to retrieve relavant information for these resources.
+
+1. First we need to store `subscriptionId` of **Management Subscription** into variable. Run following command to achieve that.
+
+**Important** - `$mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**.
+
+```json
+$mgmtsubid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+```
+
+2. To retrieve `resourceId` of Log Analytics Workspace, run following command.
+
+```json
+az monitor log-analytics workspace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{ID:id}" -o tsv
+```
+
+3. To retrieve `resourceId` of Storage Account, run following command.
+
+```json
+az storage account list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem"--query "[].{ID:id}" -o tsv
+```
+
+4. To retrieve `name` of Event Hub, run following command.
+
+```json
+az eventhubs eventhub list --resource-group "rg-ccs-prod-usva-siem" --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --query "[].{Name:name}" -o tsv 
+```
+
+4. To retrieve `resourceId` of Event Hub Namespace Authorization Rule, run following command.
+
+```json
+az eventhubs namespace authorization-rule list --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?name=='RootManageSharedAccessKey'].{Id:id}" -o tsv
+```
+
+
+
+
