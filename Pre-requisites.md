@@ -98,6 +98,8 @@ Steps to create GitHub Repository Secrets
 
 4. Click on **New repository secret**.
 
-    ![](./media/0-GitHub-Repo-Secret.jpg)
+    ![](./media/0-GitHub-Repo-Secret-1.jpg)
 
-5. 
+5. Provide **Name** and **Value**. Then click **Add secret**.
+
+    ![](./media/0-GitHub-Repo-Secret-2.jpg)
