@@ -29,9 +29,9 @@ Following steps needs to be carried out.
 ## 2. Configure Azure Active Directory (AAD) Pre-requisites
 Azure Active Directory (AAD) pre-requisites items including Groups, Service Principal and Role Assignments are required to perform subsequent deployment steps.  This step is intended to be executed **one time** on first deployment.  It is packaged as a single PowerShell script (**deploy-aadprereqs.ps1**) and intended to be executed interactively from a PowerShell instance with access to the management plane of target Azure environment.  
 
-Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
+Script Location - **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
-### a. What does this script (**deploy-aadprereqs.ps1**) do?
+### What does this script (**deploy-aadprereqs.ps1**) do?
 
 |  Type                                    |  Role  | Role Assignment Scope                                                     | Group Members|
 |:-----------------------------------------|:-------|:--------------------------------------------------------------------------|:-------------|
@@ -40,14 +40,14 @@ Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 | AzureAD Group<br>Name:  **`azure-platform-owners`** | Owner | /providers/Microsoft.Management<br>/managementGroups/root_management_group_id | AzureAD SPN (azure-entlz-deployer)|
 | AzureAD Group<br>Name: **`azure-platform-readers`** | Reader| /providers/Microsoft.Management<br>/managementGroups/root_management_group_id | Currently LoggedIn User |
 
-### b. Run the script (**deploy-aadprereqs.ps1**).
+### Run the script (**deploy-aadprereqs.ps1**).
 
 - Make sure to login using the user/account which was granted elevated access in step (b)
 - Launch PowerShell as an Administrator.
 - Run Script **deploy-aadprereqs.ps1**
 
 
-### c. Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
+### Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
 
 1. Login to Azure portal as a user with **Global Administrator** privilege.
 
