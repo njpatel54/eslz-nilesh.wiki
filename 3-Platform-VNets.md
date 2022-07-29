@@ -694,6 +694,74 @@ Here's an example of specifying a `spokeVnets`:
 
 
 ## 6. Create Public IP Address for Azure Firewall
+
+**Module (afwPip)** - This part of the Bicep code will create **Public IP** for **Azure Firewall** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
+
+#### Parameter Usage: `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones`
+
+The `publicIPSkuName` parameter accepts an array of Spoke Virtual Networks.
+
+| Name               | Description                          |
+| :------------------| :------------------------------------|
+| `publicIPSkuName`  | Public IP SKU Name (e.g. `Standard`) |
+
+The `publicIPAllocationMethod` parameter accepts an array of Spoke Virtual Networks.
+
+| Name                        | Description                                 |
+| :---------------------------| :-------------------------------------------|
+| `publicIPAllocationMethod`  | Public IP allocation method (e.g. `Static`) |
+
+The `publicIPzones` parameter accepts an array of Spoke Virtual Networks.
+
+| Name             | Description                    |
+| :----------------| :------------------------------|
+| `publicIPzones`  | Public IP availability zone(s) |
+
+Here's an example of specifying a `publicIPSkuName`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"publicIPSkuName": {
+    "value": "Standard"
+}
+```
+
+</details>
+
+Here's an example of specifying a `publicIPAllocationMethod`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"publicIPAllocationMethod": {
+    "value": "Static"
+}
+```
+
+</details>
+
+Here's an example of specifying a `publicIPzones`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"publicIPzones": {
+    "value": [
+        "1",
+        "2",
+        "3"
+    ]
+}
+```
+
+</details>
 ## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
 ## 8. Create Firewall
 ## 9. Create Public IP Address for Azure Bastion Host
