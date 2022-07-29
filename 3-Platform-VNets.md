@@ -796,8 +796,7 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections` --> `rules` --> `destinationIpGroups`          | Destination IP Groups                                           |
 | `ruleCollections` --> `rules` --> `destinationAddresses`         | Destination Addresses                                           |
 | `ruleCollections` --> `rules` --> `destinationFqdns`             | Destination FQDNs                                               |
-| `ruleCollections` --> `ruleCollectionType`                       | [Rule Collection Type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrulecollection) (e.g. `FirewallPolicyFilterRuleCollection`, 
-`FirewallPolicyNatRuleCollection`)                                            |
+| `ruleCollections` --> `ruleCollectionType`                       | [Rule Collection Type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrulecollection) (e.g. `FirewallPolicyFilterRuleCollection`, `FirewallPolicyNatRuleCollection`)                                            |
 | `ruleCollections` --> `rules` --> `protocols`                    | Array of protocols                                              |
 | `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP`, `HTTPS`, `Mssql`)               |
 | `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80`, `443`, `1433`)                            |
