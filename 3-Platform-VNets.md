@@ -785,7 +785,7 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections`                                                | Array of Rule Collections                                       |
 | `ruleCollections` --> `name`                                     | Name of the Rule Collection                                     |
 | `ruleCollections` --> `priority`                                 | Priority for Rule Collection                                    |
-| `ruleCollections` --> `action` --> `type`                        | Action type (e.g. `Allow` or `Deny`)                            |
+| `ruleCollections` --> `action` --> `type`                        | [Action type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyfilterrulecollectionaction) (e.g. `Allow` or `Deny`)                            |
 | `ruleCollections` --> `rules`                                    | Array of Rules                                                  |
 | `ruleCollections` --> `rules` --> `name`                         | Name of the Rule                                                |
 | `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `TCP` or `UDP` or `Any`)                     |
