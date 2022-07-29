@@ -17,9 +17,9 @@
 | `authorizationRules`          | Array of Authorization Rules for Event Hub Namespce                                        |
 | `eventHubs`                   | Azure of Event Hubs                                                                        |
 | `diagSettingName`             | Diagnostic Settings Name                                                                   |  
-| `projowner`                   | Project Owner                                                                              |
-| `opscope  `                   | Operations Scope                                                                           |
-| `region`                      | Region (e.g. usva)                                                                         |
+| `projowner`                   | Project Owner (e.g. `ccs`, `proj`)                                                                              |
+| `opscope  `                   | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                                                                         |
+| `region`                      | Region (e.g. `usva`, `ustx`, `usaz`)                                                                         |
 
 **Note** - The second Bicep parameter file that we will utilize (./eslz/managementGroups/.parameters/parameters.json) is to provide input through Subscriptions array.
 
