@@ -788,7 +788,7 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections` --> `action` --> `type`                        | [Action type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyfilterrulecollectionaction) (e.g. `Allow` or `Deny`)                            |
 | `ruleCollections` --> `rules`                                    | Array of Rules                                                  |
 | `ruleCollections` --> `rules` --> `name`                         | Name of the Rule                                                |
-| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `TCP`, `UDP`, `Any`)                     |
+| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `Any`, `ICMP`, `TCP`, `UDP`, )                     |
 | `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80`, `123`, `12000`)           |
 | `ruleCollections` --> `rules` --> `sourceAddresses`              | Source Addresses                                                |
 | `ruleCollections` --> `rules` --> `sourceIpGroups`               | Source IP Groups                                                |
@@ -796,7 +796,8 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections` --> `rules` --> `destinationIpGroups`          | Destination IP Groups                                           |
 | `ruleCollections` --> `rules` --> `destinationAddresses`         | Destination Addresses                                           |
 | `ruleCollections` --> `rules` --> `destinationFqdns`             | Destination FQDNs                                               |
-| `ruleCollections` --> `ruleCollectionType`                       | Rule Collection Type                                            |
+| `ruleCollections` --> `ruleCollectionType`                       | [Rule Collection Type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrulecollection) (e.g. `FirewallPolicyFilterRuleCollection`, 
+`FirewallPolicyNatRuleCollection`)                                            |
 | `ruleCollections` --> `rules` --> `protocols`                    | Array of protocols                                              |
 | `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP`, `HTTPS`, `Mssql`)               |
 | `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80`, `443`, `1433`)                            |
