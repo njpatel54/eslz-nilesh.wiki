@@ -397,7 +397,7 @@ az monitor log-analytics workspace list --subscription $mgmtsubid --resource-gro
 
 3. To retrieve `resourceId` of **Storage Account**, run following command.
 
-```json
+```powershell
 az storage account list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem"--query "[].{ID:id}" -o tsv
 ```
 
