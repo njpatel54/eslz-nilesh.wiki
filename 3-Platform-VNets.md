@@ -1075,6 +1075,6 @@ Following input parameters are using values from module properties, module outpu
 
 **Module (bhPip)** - This part of the Bicep code will create **Public IP** for **Azure Bastion Host** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
 
-For **Parameter Usage** and **Parameter JSON format**, refer to [6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
+For **Parameter Usage** and **Parameter JSON format**, refer to step [6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
 
 ## 10. Create Azure Bastion Host
