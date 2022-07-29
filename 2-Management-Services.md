@@ -419,3 +419,6 @@ Create following GitHub repository secrets using values retrieved in previouse s
 | `AZURE_DIAGSTORAGEACCTID` | Value retrieved from step 3 above   | `resourceId` of Storage Account                        |
 | `AZURE_DIAGEHNAME`        | Value retrieved from step 4 above   | `name` of Event Hub                                    |
 | `AZURE_DIAGEHAUTHRULEID`  | Value retrieved from step 5 above   | `resourceId` of Event Hub Namespace Authorization Rule |
+
+
+To create GitHub Repository Secrets, refer to [Steps to create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites#steps-to-create-github-repository-secrets)
