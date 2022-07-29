@@ -762,6 +762,7 @@ Here's an example of specifying a `publicIPzones`:
 ```
 
 </details>
+
 ## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
 ## 8. Create Firewall
 ## 9. Create Public IP Address for Azure Bastion Host
