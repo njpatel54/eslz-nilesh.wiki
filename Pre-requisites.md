@@ -89,6 +89,8 @@ Note - You should have at least following subscriptions already created.
 
 ### Steps to create GitHub Repository Secrets. 
 
+**Important** Repeat following steps to create all the GitHub Repository Secrets listed in above table. 
+
 1. Login to GitHub.
 
 2. Select your repository and click on **Settings** tab.
