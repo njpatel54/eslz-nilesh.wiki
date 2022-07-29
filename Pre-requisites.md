@@ -48,18 +48,17 @@ Script is located at **/eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 3. Under **Manage**, select **App registrations**. Select Azure AD Application named **azure-entlz-deployer**.
 
-4. Select **Certificates & secrets** and then click **+ New client secret** to create client secret.
+4. Record **Application (client) ID** and **Directory (tenant) ID**. These values will be used to create GitHub Repository Secret later on.
 
-5. On **Add a client secret** page, provide appropriate **Description** for this secret and choose appropriate expiration time under **Expires**. Click **Add**.
+    ![](./media/0-AppId-TenantId.jpg)
 
-6. **Important** - Make sure to copy the **Value** of the newly created client secret as this will be needed in the steps below. Once you move away from this screen, you will not be able to view this **Value** filed again.
+5. Select **Certificates & secrets** and then click **+ New client secret** to create client secret.
+
+6. On **Add a client secret** page, provide appropriate **Description** for this secret and choose appropriate expiration time under **Expires**. Click **Add**.
+
+7. **Important** - Make sure to copy the **Value** of the newly created client secret as this will be needed in the steps below. Once you move away from this screen, you will not be able to view this **Value** filed again.
 
     ![](./media/0-Client-Secret.jpg)
-
-### Make a note of the following ... 
-- **`Client Secret value`**
-- **`Application ID`**
-- **`Tenant ID`**
 
 ## 3. Create GitHub Repository Secrets
 
