@@ -821,6 +821,163 @@ Here's an example of specifying a `firewallPolicyTier`:
 
 </details>
 
+Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"firewallPolicyRuleCollectionGroups": {
+    "value": [
+        {
+            "name": "afwrcg-css-prod-usva-0001",
+            "priority": 5000,
+            "ruleCollections": [
+                {
+                    "name": "afwrc-css-prod-usva-0001",
+                    "priority": 5555,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "name": "Allow-80",
+                            "ipProtocols": [
+                                "TCP",
+                                "UDP"
+                            ],
+                            "destinationPorts": [
+                                "80"
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "*"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-ntp",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "123",
+                                "12000"
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "*"
+                            ],
+                            "destinationFqdns": []                                                                        
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                },
+                {
+                    "name": "afwrc-css-prod-usva-0002",
+                    "priority": 6666,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "name": "Allow-sql",
+                            "protocols": [
+                                {
+                                    "protocolType": "Mssql",
+                                    "port": 1433
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "ApplicationRule",
+                            "destinationAddresses": [],
+                            "targetFqdns": [
+                                "*"
+                            ],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetUrls": [],
+                            "terminateTLS": false                                    
+                        },
+                        {
+                            "name": "allow-ase-tags",
+                            "protocols": [
+                                {
+                                    "protocolType": "HTTP",
+                                    "port": "80"
+                                },
+                                {
+                                    "protocolType": "HTTPS",
+                                    "port": "443"
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "ApplicationRule",
+                            "destinationAddresses": [],
+                            "targetFqdns": [],
+                            "fqdnTags": [
+                                "AppServiceEnvironment",
+                                "WindowsUpdate"
+                            ],
+                            "webCategories": [],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        },
+                        {
+                            "name": "allow-ase-management",
+                            "protocols": [
+                                {
+                                    "protocolType": "HTTP",
+                                    "port": "80"
+                                },
+                                {
+                                    "protocolType": "HTTPS",
+                                    "port": "443"
+                                }
+                            ],                                    
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "ApplicationRule",
+                            "destinationAddresses": [],
+                            "targetFqdns": [
+                                "management.usgovcloudapi.net"
+                            ],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                }
+            ]
+        }
+    ]
+}
+```
+
+</details>
+
+
 ## 8. Create Firewall
 ## 9. Create Public IP Address for Azure Bastion Host
 
