@@ -5,3 +5,4 @@
   * [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups)
   * [2 - Management Services](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services)
   * [3 - Platform VNets](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets)
+  * [4 - Platform Policies](https://github.com/njpatel54/eslz-nilesh/wiki/4-platform-Policies)
