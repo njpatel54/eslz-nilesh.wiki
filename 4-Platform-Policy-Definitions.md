@@ -2,10 +2,10 @@
 
 |  Type                  |  Location                                                |
 |:-----------------------|:---------------------------------------------------------|
-| GitHub Workflow file   | `.github/workflows/eslz-platform-policy-definitions.yml` |
-| Bicep template file    | `./eslz/managementServices/customPolicyDefinition.bicep` |
-| Policy Definitions     | `./eslz/managementServices/policy/policyDefinitions/`    |
-| PolicySet Definitions  | `./eslz/managementServices/policy/policySetDefinitions/` |
+| GitHub Workflow file   | `.github/workflows/4-platform-policy-definitions.yml`    |
+| Bicep template file    | `./eslz/policy/customPolicyDefinition.bicep`             |
+| Policy Definitions     | `./eslz/policy/policyDefinitions/`                       |
+| PolicySet Definitions  | `./eslz/policy/policySetDefinitions/`                    |
 
 **./eslz/managementServices/policy/policyDefinitions/**  
   - Contains json file(s) representing Policy Definitions
@@ -91,9 +91,9 @@ var customPolicySetDefinitions = [
 
 ## 1. Create Custom Policy Defintions
 
-**Module (policyDefinitions)** - This part of the Bicep code will create Custom Policy Definitions. It iterates over `customPolicyDefinitions` variable defined in `./eslz/managementServices/customPolicyDefinition.bicep` file to create Custom Policy Definitions.
+**Module (policyDefinitions)** - This part of the Bicep code will create Custom Policy Definitions. It iterates over `customPolicyDefinitions` variable defined in `./eslz/policy/customPolicyDefinition.bicep` file to create Custom Policy Definitions.
 
 
 ## 2. Create Custom Policy-Set Defintions
 
-**Module (policySetDefinitions)** - This part of the Bicep code will Custom Policy-Set Definitions. It iterates over `customPolicySetDefinitions` variable defined in `./eslz/managementServices/customPolicyDefinition.bicep` file to create Custom Policy-Set Definitions.
+**Module (policySetDefinitions)** - This part of the Bicep code will Custom Policy-Set Definitions. It iterates over `customPolicySetDefinitions` variable defined in `./eslz/policy/customPolicyDefinition.bicep` file to create Custom Policy-Set Definitions.
