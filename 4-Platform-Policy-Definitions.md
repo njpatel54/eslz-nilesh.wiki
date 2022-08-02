@@ -32,7 +32,7 @@ Here's an example of `customPolicyDefinitions` variable:
 
 <summary>Parameter JSON format</summary>
 
-```json
+```powershell
 var customPolicyDefinitions = [
   {
     name: 'Append-AppService-httpsonly'
