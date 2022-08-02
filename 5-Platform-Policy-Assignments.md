@@ -6,17 +6,18 @@
 | Bicep template file    | ./eslz/managementServices/mg.policy.assignment.bicep                       |
 | Bicep parameters file  | ./eslz/managementServices/.parameters/mg.policy.assignment.parameters.json |
 
+### The Bicep parameters file contains following parameters.
+
+| Parameter Name                       | Description                                                                                  |
+| :------------------------------------| :--------------------------------------------------------------------------------------------|
+| `policyAssignments`           | Array of individual Policy & Policy-Set assignment configuration and assignment scope               |
+
 ### This workflow carries out following tasks.
 
 1. [Create Policy Assignment at MG Scope](#1-create-policy-assignment-at-mg-scope)
-2. [Create Custom Policy-Set Defintions](#2-create-custom-policy-set-defintions)
+
 
 
 ## 1. Create Policy Assignment at MG Scope
 
-**Module (policyAssignment_mg)** - This part of the Bicep code will create Custom Policy Assignments at Management Group s. It iterates over `customPolicyDefinitions` variable defined in `./eslz/managementServices/customPolicyDefinition.bicep` file to create Custom Policy Definitions.
-
-
-## 2. Create Custom Policy-Set Defintions
-
-**Module (policySetDefinitions)** - This part of the Bicep code will Custom Policy-Set Definitions. It iterates over `customPolicySetDefinitions` variable defined in `./eslz/managementServices/customPolicyDefinition.bicep` file to create Custom Policy-Set Definitions.
+**Module (policyAssignment_mg)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Management Group (mg-A2g)** scope. It iterates over `policyAssignments` parameter defined in `mg.policy.assignment.parameters.json` file to Custom Policy & Policy-Set Assignments.
