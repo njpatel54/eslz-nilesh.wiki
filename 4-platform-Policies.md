@@ -51,7 +51,7 @@ Here's an example of `customPolicySetDefinitions` variable:
 
 ```json
 var customPolicySetDefinitions = [
-      {
+  {
     name: 'Deploy-Sql-Security'
     setDefinition: json(loadTextContent('policy/policySetDefinitions/policy-defset-Deploy-Sql-Security.json'))
     setChildDefinitions: [
@@ -83,4 +83,9 @@ var customPolicySetDefinitions = [
 
 ## 1. Create Custom Policy Defintions
 
+**Module (policyDefinitions)** - This part of the Bicep code will create Custom Policy Definitions. It iterates over `customPolicyDefinitions` variable defined in `./eslz/managementServices/customPolicyDefinition.bicep` file to create Custom Policy Definitions.
+
+
 ## 2. Create Custom Policy-Set Defintions
+
+**Module (policySetDefinitions)** - This part of the Bicep code will Custom Policy-Set Definitions. It iterates over `customPolicySetDefinitions` variable defined in `./eslz/managementServices/customPolicyDefinition.bicep` file to create Custom Policy-Set Definitions.
