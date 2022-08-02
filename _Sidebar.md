@@ -6,3 +6,6 @@
   * [2 - Management Services](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services)
   * [3 - Platform VNets](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets)
   * [4 - Platform Policy Definitions](https://github.com/njpatel54/eslz-nilesh/wiki/4-Platform-Policy-Definitions)
+  * [5 - Platform Policy Assignments](https://github.com/njpatel54/eslz-nilesh/wiki/5-Platform-Policy-Assignments)
+
+  
