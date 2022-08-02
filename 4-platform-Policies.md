@@ -39,7 +39,9 @@ var customPolicyDefinitions = [
 ```
 </details>
 
-2. Variable containing all **Custom Policy-Set Definitions** info. Below is an example of **one** custom policy-set definition defined through variable. One can add as many policy-set definitions as needed.
+#### 2. Variable `customPolicySetDefinitions`
+
+Variable containing all **Custom Policy-Set Definitions** info. Below is an example of **one** custom policy-set definition defined through variable. One can add as many policy-set definitions as needed.
 
 Here's an example of `customPolicySetDefinitions` variable:
 
