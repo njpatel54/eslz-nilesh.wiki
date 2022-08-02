@@ -7,22 +7,6 @@
 | Bicep parameters file  | ./eslz/platformVNets/.parameters/parameters.json     |
 | json file for Tags     | ./eslz/tags.json                                     |
 
-### This workflow carries out following tasks.
-
-**Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#post-deployment-tasks---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
-
-
-1. [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
-2. [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
-3. [Create Hub Virtual Network](#3-create-hub-virtual-network)
-4. [Create Spoke Resoruce Group(s)](#4-create-spoke-resoruce-groups)
-5. [Create Spoke Virtual Network(s)](#5-create-spoke-virtual-networks)
-6. [Create Public IP Address for Azure Firewall](#6-create-public-ip-address-for-azure-firewall)
-7. [Create Fireall Policy and Firewall Policy Rule Collection Groups](#7-create-fireall-policy-and-firewall-policy-rule-collection-groups)
-8. [Create Firewall](#8-create-firewall)
-9. [Create Public IP Address for Azure Bastion Host](#9-create-public-ip-address-for-azure-bastion-host)
-10. [Create Azure Bastion Host](#10-create-azure-bastion-host)
-
 ### The Bicep parameters file contains following parameters.
 
 | Parameter Name                       | Description                                                                                  |
@@ -83,6 +67,22 @@ Here's an example of `tags.json` file:
 2. `ccsCombinedTags` variable is created by combining two values (`dynamictags` & `tags.ccsTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
+
+### This workflow carries out following tasks.
+
+**Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#post-deployment-tasks---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
+
+
+1. [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
+2. [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
+3. [Create Hub Virtual Network](#3-create-hub-virtual-network)
+4. [Create Spoke Resoruce Group(s)](#4-create-spoke-resoruce-groups)
+5. [Create Spoke Virtual Network(s)](#5-create-spoke-virtual-networks)
+6. [Create Public IP Address for Azure Firewall](#6-create-public-ip-address-for-azure-firewall)
+7. [Create Fireall Policy and Firewall Policy Rule Collection Groups](#7-create-fireall-policy-and-firewall-policy-rule-collection-groups)
+8. [Create Firewall](#8-create-firewall)
+9. [Create Public IP Address for Azure Bastion Host](#9-create-public-ip-address-for-azure-bastion-host)
+10. [Create Azure Bastion Host](#10-create-azure-bastion-host)
 
 ## 1. Create Hub Resoruce Group
 

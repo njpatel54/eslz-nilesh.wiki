@@ -6,15 +6,6 @@
 | Bicep template file    | ./eslz/managementGroups/deploy.bicep                  |
 | Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json   |
 
-### This workflow carries out following tasks.
-
-1. [Create Management Groups](#1-create-management-groups)
-2. [Create Role Assignments for Management Groups](#2-create-role-assignments-for-management-groups)
-3. [Move Subscriptions to Management Groups](#3-move-subscriptions-to-management-groups)
-4. [Create Role Assignments for Subscriptions](#4-create-role-assignments-for-subscriptions)
-5. [Retrieve Tenant Root Management Group](#5-retrieve-tenant-root-management-group)
-6. [Configure Default Management Group Settings](#6-configure-default-management-group-settings)
-
 ### The Bicep parameters file contains following parameters.
 
 | Parameter Name                         | Description                                                                                             |
@@ -26,6 +17,15 @@
 | `tenantid`                             | Azure AD Tenant ID                                                                                      |
 | `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
 | `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
+
+### This workflow carries out following tasks.
+
+1. [Create Management Groups](#1-create-management-groups)
+2. [Create Role Assignments for Management Groups](#2-create-role-assignments-for-management-groups)
+3. [Move Subscriptions to Management Groups](#3-move-subscriptions-to-management-groups)
+4. [Create Role Assignments for Subscriptions](#4-create-role-assignments-for-subscriptions)
+5. [Retrieve Tenant Root Management Group](#5-retrieve-tenant-root-management-group)
+6. [Configure Default Management Group Settings](#6-configure-default-management-group-settings)
 
 ## 1. Create Management Groups
 

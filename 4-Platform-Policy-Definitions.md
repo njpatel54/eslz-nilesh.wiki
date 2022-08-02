@@ -10,11 +10,6 @@
 **./eslz/managementServices/policy/policyDefinitions/**    --> Contains json file(s) representing Policy Definitions
 **./eslz/managementServices/policy/policySetDefinitions/** --> Contains json file(s) representing Policy-Set Definitions as well as json file(s) with parameters for each of the policy definitions in policy-set.
 
-### This workflow carries out following tasks.
-
-1. [Create Custom Policy Defintions](#1-create-custom-policy-defintions)
-2. [Create Custom Policy-Set Defintions](#2-create-custom-policy-set-defintions)
-
 ### Custom Policy & Policy-Set Definition Location
 
 Our Custom Policy & Policy-Set Definitions are created/saved at Management Group (mg-A2g). So they can be assigned to resources within child management groups and child subscriptions. More info on [Definition Location](https://docs.microsoft.com/en-us/azure/governance/policy/concepts/scope#definition-location).
@@ -84,6 +79,11 @@ var customPolicySetDefinitions = [
 ]
 ```
 </details>
+
+### This workflow carries out following tasks.
+
+1. [Create Custom Policy Defintions](#1-create-custom-policy-defintions)
+2. [Create Custom Policy-Set Defintions](#2-create-custom-policy-set-defintions)
 
 ## 1. Create Custom Policy Defintions
 
