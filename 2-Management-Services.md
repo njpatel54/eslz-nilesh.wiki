@@ -21,7 +21,7 @@
 | `opscope  `                   | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
 | `region`                      | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
 
-**Note** - The second Bicep parameter file that we will utilize (./eslz/managementGroups/.parameters/parameters.json) is to provide input through Subscriptions array.
+**Note** - The second Bicep parameter file that we will utilize (`./eslz/managementGroups/.parameters/parameters.json`) is to provide input through `Subscriptions` array.
 
 ### Tags
 
