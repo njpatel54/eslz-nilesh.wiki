@@ -9,6 +9,9 @@
 
 ### This workflow carries out following tasks.
 
+    **Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrests](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#post-deployment-tasks---create-github-repository-secrests) step before moving forward. This is the required pre-reuisite for this workflow.
+
+
 1. [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
 2. [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
 3. [Create Hub Virtual Network](#3-create-hub-virtual-network)
