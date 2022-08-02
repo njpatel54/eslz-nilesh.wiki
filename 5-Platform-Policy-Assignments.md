@@ -10,7 +10,7 @@
 
 | Parameter Name                       | Description                                                                                  |
 | :------------------------------------| :--------------------------------------------------------------------------------------------|
-| `policyAssignments`           | Array of individual Policy & Policy-Set assignment configuration and assignment scope               |
+| `policyAssignments`           | Array of individual Policy & Policy-Set assignment configuration including assignment scope         |
 
 ### This workflow carries out following tasks.
 
