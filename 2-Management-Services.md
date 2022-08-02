@@ -1,11 +1,11 @@
 ### Important Files and their locations for this step.
 
-|  Type                  |  Location                                                                                                      |
-|:-----------------------|:---------------------------------------------------------------------------------------------------------------|
-| GitHub Workflow file   | .github/workflows/2-management-services.yml                                                                    |
-| Bicep template file    | ./eslz/managementServices/deploy.bicep                                                                         |
-| Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json <br> ./eslz/managementServices/.parameters/parameters.json |
-| json file for Tags     | ./eslz/tags.json                                                                                               |
+|  Type                  |  Location                                                                                                          |
+|:-----------------------|:-------------------------------------------------------------------------------------------------------------------|
+| GitHub Workflow file   | `.github/workflows/2-management-services.yml`                                                                      |
+| Bicep template file    | `./eslz/managementServices/deploy.bicep`                                                                           |
+| Bicep parameters file  | `./eslz/managementGroups/.parameters/parameters.json` <br> `./eslz/managementServices/.parameters/parameters.json` |
+| json file for Tags     | `./eslz/tags.json`                                                                                                 |
 
 ### The Bicep parameters file contains following parameters (./eslz/managementServices/.parameters/parameters.json)
 
