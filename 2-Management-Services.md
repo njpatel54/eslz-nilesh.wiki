@@ -72,7 +72,7 @@ Here's an example of `tags.json` file:
 
 ### Critical Post deployment tasks.
 
-1. [Post deployment tasks - Create GitHub Repository Secrests](#post-deployment-tasks---create-github-repository-secrests)
+1. [Post deployment tasks - Create GitHub Repository Secrets](#post-deployment-tasks---create-github-repository-secrets)
 
 
 ## 1. Create Resoruce Group
@@ -365,7 +365,7 @@ Following input parameters are using values from module properties, module outpu
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
 
 
-## Post deployment tasks - Create GitHub Repository Secrests
+## Post deployment tasks - Create GitHub Repository Secrets
 
 We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resoruces to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resoruceId` to create GitHub repository secrets.
 

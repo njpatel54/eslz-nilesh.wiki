@@ -9,7 +9,7 @@
 
 ### This workflow carries out following tasks.
 
-**Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrests](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#post-deployment-tasks---create-github-repository-secrests) step before moving forward. This is the required pre-reuisite for this workflow.
+**Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#post-deployment-tasks---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 
 
 1. [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
