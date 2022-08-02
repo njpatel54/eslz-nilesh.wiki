@@ -7,6 +7,9 @@
 | Policy Definitions     | ./eslz/managementServices/policy/policyDefinitions/    |
 | PolicySet Definitions  | ./eslz/managementServices/policy/policySetDefinitions/ |
 
+**./eslz/managementServices/policy/policyDefinitions/**    --> Contains json file(s) representing Policy Definitions
+**./eslz/managementServices/policy/policySetDefinitions/** --> Contains json file(s) representing Policy-Set Definitions
+
 ### This workflow carries out following tasks.
 
 1. [Create Custom Policy Defintions](#1-create-custom-policy-defintions)
@@ -18,6 +21,12 @@ We are defining two variables.
 
 1. Variable containing all **Custom Policy Definitions** info. Below is an example of **one** custom policy definition defined through variable. One can add as many policy definitions as needed.
 
+Here's an example of `customPolicyDefinitions` variable:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
 ```json
 var customPolicyDefinitions = [
   {
@@ -26,8 +35,15 @@ var customPolicyDefinitions = [
   }
 ]
 ```
+</details>
 
 2. Variable containing all **Custom Policy-Set Definitions** info. Below is an example of **one** custom policy-set definition defined through variable. One can add as many policy-set definitions as needed.
+
+Here's an example of `customPolicySetDefinitions` variable:
+
+<details>
+
+<summary>Parameter JSON format</summary>
 
 ```json
 var customPolicySetDefinitions = [
@@ -59,8 +75,7 @@ var customPolicySetDefinitions = [
   }
 ]
 ```
-
-
+</details>
 
 ## 1. Create Custom Policy Defintions
 
