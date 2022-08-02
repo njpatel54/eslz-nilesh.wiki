@@ -8,7 +8,7 @@
 | PolicySet Definitions  | ./eslz/managementServices/policy/policySetDefinitions/ |
 
 **./eslz/managementServices/policy/policyDefinitions/**    --> Contains json file(s) representing Policy Definitions
-**./eslz/managementServices/policy/policySetDefinitions/** --> Contains json file(s) representing Policy-Set Definitions
+**./eslz/managementServices/policy/policySetDefinitions/** --> Contains json file(s) representing Policy-Set Definitions as well as json file(s) with parameters for each of the policy definitions in policy-set.
 
 ### This workflow carries out following tasks.
 
