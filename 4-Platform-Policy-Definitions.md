@@ -1,11 +1,11 @@
 ### Important Files and their locations for this step.
 
-|  Type                  |  Location                                              |
-|:-----------------------|:-------------------------------------------------------|
-| GitHub Workflow file   | .github/workflows/eslz-platform-policy-definitions.yml |
-| Bicep template file    | ./eslz/managementServices/customPolicyDefinition.bicep |
-| Policy Definitions     | ./eslz/managementServices/policy/policyDefinitions/    |
-| PolicySet Definitions  | ./eslz/managementServices/policy/policySetDefinitions/ |
+|  Type                  |  Location                                                |
+|:-----------------------|:---------------------------------------------------------|
+| GitHub Workflow file   | `.github/workflows/eslz-platform-policy-definitions.yml` |
+| Bicep template file    | `./eslz/managementServices/customPolicyDefinition.bicep` |
+| Policy Definitions     | `./eslz/managementServices/policy/policyDefinitions/`    |
+| PolicySet Definitions  | `./eslz/managementServices/policy/policySetDefinitions/` |
 
 **./eslz/managementServices/policy/policyDefinitions/**  
   - Contains json file(s) representing Policy Definitions

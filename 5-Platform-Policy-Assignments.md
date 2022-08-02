@@ -1,10 +1,10 @@
 ### Important Files and their locations for this step.
 
-|  Type                  |  Location                                                                  |
-|:-----------------------|:---------------------------------------------------------------------------|
-| GitHub Workflow file   | .github/workflows/eslz-mg-policy-assignment.yml                            |
-| Bicep template file    | ./eslz/managementServices/mg.policy.assignment.bicep                       |
-| Bicep parameters file  | ./eslz/managementServices/.parameters/mg.policy.assignment.parameters.json |
+|  Type                  |  Location                                                                    |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| GitHub Workflow file   | `.github/workflows/eslz-mg-policy-assignment.yml`                            |
+| Bicep template file    | `./eslz/managementServices/mg.policy.assignment.bicep`                       |
+| Bicep parameters file  | `./eslz/managementServices/.parameters/mg.policy.assignment.parameters.json` |
 
 ### The Bicep parameters file contains following parameters.
 
