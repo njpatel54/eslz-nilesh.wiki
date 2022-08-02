@@ -15,6 +15,10 @@
 1. [Create Custom Policy Defintions](#1-create-custom-policy-defintions)
 2. [Create Custom Policy-Set Defintions](#2-create-custom-policy-set-defintions)
 
+### Custom Policy & Policy-Set Definition Location
+
+Our Custom Policy & Policy-Set Definitions are created/saved at Management Group (mg-A2g). So they can be assigned to resources within child management groups and child subscriptions. More info on [Definition Location](https://docs.microsoft.com/en-us/azure/governance/policy/concepts/scope#definition-location).
+
 ### Variables
 
 We are defining two variables.
