@@ -30,7 +30,7 @@ Here's an example of `customPolicyDefinitions` variable:
 
 <details>
 
-<summary>Parameter JSON format</summary>
+<summary>Variable format</summary>
 
 ```powershell
 var customPolicyDefinitions = [
@@ -50,9 +50,9 @@ Here's an example of `customPolicySetDefinitions` variable:
 
 <details>
 
-<summary>Parameter JSON format</summary>
+<summary>Variable format</summary>
 
-```json
+```powershell
 var customPolicySetDefinitions = [
   {
     name: 'Deploy-Sql-Security'
