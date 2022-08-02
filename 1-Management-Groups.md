@@ -2,9 +2,9 @@
 
 |  Type                  |  Location                                             |
 |:-----------------------|:------------------------------------------------------|
-| GitHub Workflow file   | .github/workflows/1-management-groups.yml             |
-| Bicep template file    | ./eslz/managementGroups/deploy.bicep                  |
-| Bicep parameters file  | ./eslz/managementGroups/.parameters/parameters.json   |
+| GitHub Workflow file   | `.github/workflows/1-management-groups.yml`           |
+| Bicep template file    | `./eslz/managementGroups/deploy.bicep`                |
+| Bicep parameters file  | `./eslz/managementGroups/.parameters/parameters.json` |
 
 ### The Bicep parameters file contains following parameters.
 
