@@ -19,7 +19,9 @@
 
 We are defining two variables.
 
-1. Variable containing all **Custom Policy Definitions** info. Below is an example of **one** custom policy definition defined through variable. One can add as many policy definitions as needed.
+## customPolicyDefinitions
+
+Variable containing all **Custom Policy Definitions** info. Below is an example of **one** custom policy definition defined through variable. One can add as many policy definitions as needed.
 
 Here's an example of `customPolicyDefinitions` variable:
 
