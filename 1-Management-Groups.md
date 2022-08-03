@@ -31,9 +31,9 @@
 
 **Module (mg)** - This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
 
-| Module Symbolic Name   |  Bicep Module Template File                                          |
+| Module Symbolic Name   |  Module Template File                                                |
 |:-----------------------|:---------------------------------------------------------------------|
-| mg                     | `./eslz//modules/management/managementGroups/deploy.bicep`           | 
+| mg                     | `./eslz/modules/management/managementGroups/deploy.bicep`            | 
 
 #### Parameter Usage: `managementGroups`
 
@@ -112,6 +112,10 @@ Here's an example of specifying a `managementGroups`:
 ## 2. Create Role Assignments for Management Groups
 
 **Module (mgRbac)** - This part of the Bicep code iterates over `mgRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Management Group scope.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| mgRbac                 | `./eslz/modules/authorization/roleAssignments/managementGroup/deploy.bicep`  | 
 
 #### Parameter Usage: `mgRoleAssignments`
 
