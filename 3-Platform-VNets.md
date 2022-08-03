@@ -97,9 +97,17 @@ Here's an example of `tags.json` file:
 - **Public IP** for Azure Bastion Host
 - **Azure Bastion Host**
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| hubRg                  | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
+
 ## 2. Create Hub Network Security Group(s)
 
 **Module (hubNsgs)** - This part of the Bicep code will create Network Security Groups for Hub Virtual Network Subnets. It iterates over `hubNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| hubNsgs                | `./eslz/modules/network/networkSecurityGroups/deploy.bicep`                  |
 
 #### Parameter Usage: `hubNetworkSecurityGroups`
 
@@ -269,6 +277,10 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
 ## 3. Create Hub Virtual Network
 
 **Module (hubVnet)** - This part of the Bicep code will create Hub Virtual Network. It iterates over `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, and `hubVnetSubnets` parameters defined in `parameters.json` to create Hub Virtual Network.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| hubVnet                | `./eslz/modules/network/virtualNetworks/deploy.bicep`                        |
 
 #### Parameter Usage: `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, & `hubVnetSubnets`
 
@@ -450,7 +462,9 @@ Here's an example of specifying a `hubVnetSubnets`:
 
 **Module (spokeRg)** - This part of the Bicep code will create **Resrouce Group** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
 
-- **Virtual Network** for each Spoke
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| spokeRg                | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
 
 #### Parameter Usage: `spokeVnets`
 
@@ -462,7 +476,11 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 ## 5. Create Spoke Virtual Network(s)
 
-**Module (spokeRg)** - This part of the Bicep code will create **Spoke Virtual Networks** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
+**Module (spokeVnet)** - This part of the Bicep code will create **Spoke Virtual Networks** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| spokeVnet              | `./eslz/modules/network/virtualNetworks/deploy.bicep`                        |
 
 #### Parameter Usage: `spokeVnets`
 
@@ -700,6 +718,10 @@ Here's an example of specifying a `spokeVnets`:
 
 **Module (afwPip)** - This part of the Bicep code will create **Public IP** for **Azure Firewall** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| afwPip                 | `./eslz/modules/network/publicIPAddresses/deploy.bicep`                      |
+
 #### Parameter Usage: `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones`
 
 The `publicIPSkuName` parameter accepts an array of Spoke Virtual Networks.
@@ -769,6 +791,10 @@ Here's an example of specifying a `publicIPzones`:
 ## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
 
 **Module (afwp)** - This part of the Bicep code will create **Azure Firewall Policy**, **Rule Collection Group**,  **Rule Collections** and  **Rules** using `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| afwp                   | `./eslz/modules/network/firewallPolicies/deploy.bicep`                       |
 
 #### Parameter Usage: `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups`
 
@@ -985,6 +1011,10 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 
 **Module (afw)** - This part of the Bicep code will create **Azure Firewall** using `firewallSkuTier`, `firewallZones` and `firewallRoleAssignments` parameters defined in `parameters.json` file.
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| afw                    | `./eslz/modules/network/azureFirewalls/deploy.bicep`                         |
+
 #### Parameter Usage: `firewallSkuTier`, `firewallZones` and `firewallRoleAssignments`
 
 The `firewallSkuTier` parameter accepts a string value for Azure Firewall SKU Tier.
@@ -1078,11 +1108,19 @@ Following input parameters are using values from module properties, module outpu
 
 **Module (bhPip)** - This part of the Bicep code will create **Public IP** for **Azure Bastion Host** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| bhPip                  | `./eslz/modules/network/publicIPAddresses/deploy.bicep`                      |
+
 For **Parameter Usage** and **Parameter JSON format**, refer to step [6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
 
 ## 10. Create Azure Bastion Host
 
-**Module (afw)** - This part of the Bicep code will create **Azure Firewall** using `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments` parameters defined in `parameters.json` file.
+**Module (bas)** - This part of the Bicep code will create **Azure Firewall** using `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| bas                    | `./eslz/modules/network/bastionHosts/deploy.bicep`                           |
 
 #### Parameter Usage: `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments`
 
