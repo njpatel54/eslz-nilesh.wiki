@@ -30,8 +30,9 @@
 2. [Create Policy Assignment at Subscription Scope](#2-create-policy-assignment-at-subscription-scope)
 3. [Create Policy Assignment at Resource Group Scope](#3-create-policy-assignment-at-resource-group-scope)
 
+<details>
 
-## 1. Create Policy Assignment at Management Group Scope
+<summary>## 1. Create Policy Assignment at Management Group Scope</summary>
 
 **Module (policyAssignment_mg)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Management Group (mg-A2g)** scope. It iterates over `mgPolicyAssignments` parameter defined in `mg.policy.assignment.parameters.json` file to create Custom Policy & Policy-Set Assignments.
 
@@ -79,6 +80,7 @@ Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy D
 ```
 </details>
 
+</details>
 
 Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy-Set Definition(s)**:
 
