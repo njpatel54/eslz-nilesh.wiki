@@ -35,6 +35,10 @@
 
 **Module (policyAssignment_mg)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Management Group (mg-A2g)** scope. It iterates over `mgPolicyAssignments` parameter defined in `mg.policy.assignment.parameters.json` file to create Custom Policy & Policy-Set Assignments.
 
+| Module Symbolic Name   |  Module Template File                                                           |
+|:-----------------------|:--------------------------------------------------------------------------------|
+| policyAssignment_mg    | `./eslz/modules/authorization/policyAssignments/managementGroup/deploy.bicep`   |
+
 Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy Definition(s)**:
 
 <details>
@@ -122,6 +126,10 @@ Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy-S
 
 **Module (policyAssignment_sub)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Subscription** scope. It iterates over `subPolicyAssignments` parameter defined in `sub.policy.assignment.parameters.json` file to create Custom Policy & Policy-Set Assignments.
 
+| Module Symbolic Name   |  Module Template File                                                           |
+|:-----------------------|:--------------------------------------------------------------------------------|
+| policyAssignment_sub   | `./eslz/modules/authorization/policyAssignments/subscription/deploy.bicep`      |
+
 Here's an example of `subPolicyAssignments` parameter to **assign Custom Policy Definition(s)**:
 
 <details>
@@ -208,6 +216,10 @@ Here's an example of `subPolicyAssignments` parameter to **assign Custom Policy-
 ## 3. Create Policy Assignment at Resource Group Scope
 
 **Module (policyAssignment_rg)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Subscription** scope. It iterates over `rgPolicyAssignments` parameter defined in `rg.policy.assignment.parameters.json` file to create Custom Policy & Policy-Set Assignments.
+
+| Module Symbolic Name   |  Module Template File                                                           |
+|:-----------------------|:--------------------------------------------------------------------------------|
+| policyAssignment_rg    | `./eslz/modules/authorization/policyAssignments/resourceGroup/deploy.bicep`     |
 
 Here's an example of `rgPolicyAssignments` parameter to **assign Custom Policy Definition(s)**:
 
