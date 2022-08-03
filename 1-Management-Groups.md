@@ -31,6 +31,10 @@
 
 **Module (mg)** - This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
 
+| Module Symbolic Name   |  Bicep Module Template File                                          |
+|:-----------------------|:---------------------------------------------------------------------|
+| mg                     | `./eslz//modules/management/managementGroups/deploy.bicep`           | 
+
 #### Parameter Usage: `managementGroups`
 
 The `managementGroups` parameter accepts a JSON Array containing the Management Groups (name, displayName, parentId).
