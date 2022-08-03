@@ -80,8 +80,6 @@ Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy D
 ```
 </details>
 
-</details>
-
 Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy-Set Definition(s)**:
 
 <details>
@@ -122,6 +120,8 @@ Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy-S
     ]      
 }
 ```
+</details>
+
 </details>
 
 ## 2. Create Policy Assignment at Subscription Scope
