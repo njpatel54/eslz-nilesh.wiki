@@ -164,6 +164,10 @@ Here's an example of specifying a `mgRoleAssignments`:
 
 **Module (moveSubs)** - This part of the Bicep code iterates over `subscriptions` parameter defined in `parameters.json` to move Subscription(s) under defined Management Group.
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| moveSubs               | `./eslz/modules/management/moveSubs/deploy.bicep`                            |
+
 #### Parameter Usage: `subscriptions`
 
 The `subscriptions` parameter accepts a JSON Array containing one or more Subscriptions (subscriptionId, managementGroupName).
@@ -218,6 +222,10 @@ Here's an example of specifying a `subscriptions`:
 ## 4. Create Role Assignments for Subscriptions
 
 **Module (subRbac)** - This part of the Bicep code iterates over `subRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Subscription scope.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| subRbac                | `./eslz/modules/authorization/roleAssignments/subscription/deploy.bicep`     |
 
 #### Parameter Usage: `subRoleAssignments`
 
