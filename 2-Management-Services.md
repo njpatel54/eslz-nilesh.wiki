@@ -86,9 +86,17 @@ Here's an example of `tags.json` file:
 - **Event Hub Namespace** and **Event Hub** to stream logs
 - **Automation Account**
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| siem_rg                | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
+
 ## 2. Create Log Analytics Workspace for Azure Sentinel
 
-**Module (logaSentinel )** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+**Module (logaSentinel)** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| logaSentinel           | `./eslz/modules/operationalInsights/workspaces/deploy.bicep`                 |
 
 #### Parameter Usage: `logaSentinelGallerySolution`
 
@@ -123,6 +131,10 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
 ## 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
 
 **Module (loga)** - This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings Logs. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| loga                   | `./eslz/modules/operationalInsights/workspaces/deploy.bicep`                 |
 
 #### Parameter Usage: `logaGallerySolutions`
 
@@ -208,6 +220,10 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 **Module (sa)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| sa                     | `./eslz/modules/storageAccounts/deploy.bicep`                                |
+
 #### Parameter Usage: `storageaccount_sku`
 
 The `storageaccount_sku` parameter accepts a string value containing the Storage Account SKU.
@@ -238,6 +254,10 @@ Following input parameters are using values from module properties, module outpu
 ## 5. Create Event Hub Namespace and Event Hub
 
 **Module (eh)** - This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| eh                     | `./eslz/modules/namespaces/deploy.bicep`                                     |
 
 #### Parameter Usage: `authorizationRules` & `eventHubs`
 
@@ -336,6 +356,10 @@ Following input parameters are using values from module properties, module outpu
 
 **Module (aa)** - This part of the Bicep code will create Automation Account and link it to link it to Log Analytics Workspace. 
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| aa                     | `./eslz/modules/automation/automationAccounts/deploy.bicep`                  |
+
 Following input parameters are using values from module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
@@ -350,6 +374,10 @@ Following input parameters are using values from module properties, module outpu
 ## 7. Configure Diagnostics Settings for Subscriptions
 
 **Module (subDiagSettings)** - This part of the Bicep code will create Diagnostics Settings for Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to create Diagnostics Settings.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| subDiagSettings        | `./eslz/modules/insights/diagnosticSettings/sub.deploy.bicep`                |
 
 **Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
 
