@@ -418,7 +418,7 @@ To achieve this, we need to carry out two tasks.
     **Important** - `mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**.
 
 ```powershell
-mgmtsubid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+mgmtsubid="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 
 2. To retrieve `resourceId` of **Log Analytics Workspace**, run following command.
