@@ -409,12 +409,16 @@ To achieve this, we need to carry out two tasks.
 
 ### 1. Retrieve relevant information
 
-1. First we need to store `subscriptionId` of **Management Subscription** into variable. Run following command to achieve that.
+1. Log in to Azure Portal at https://portal.azure.us.
 
-    **Important** - `$mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**.
+2. Launch **Cloud Shell** (Bash).
+
+3. First we need to store `subscriptionId` of **Management Subscription** into variable. Run following command to achieve that.
+
+    **Important** - `mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**.
 
 ```powershell
-$mgmtsubid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+mgmtsubid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 ```
 
 2. To retrieve `resourceId` of **Log Analytics Workspace**, run following command.
@@ -426,19 +430,19 @@ az monitor log-analytics workspace list --subscription $mgmtsubid --resource-gro
 3. To retrieve `resourceId` of **Storage Account**, run following command.
 
 ```powershell
-az storage account list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem"--query "[].{ID:id}" -o tsv
+az storage account list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{ID:id}" -o tsv
 ```
 
 4. To retrieve `name` of **Event Hub**, run following command.
 
 ```powershell
-az eventhubs eventhub list --resource-group "rg-ccs-prod-usva-siem" --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --query "[].{Name:name}" -o tsv 
+az eventhubs eventhub list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --namespace-name $(az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --query "[].{Name:name}" -o tsv 
 ```
 
 5. To retrieve `resourceId` of **Event Hub Namespace Authorization Rule**, run following command.
 
 ```powershell
-az eventhubs namespace authorization-rule list --namespace-name (az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?name=='RootManageSharedAccessKey'].{Id:id}" -o tsv
+az eventhubs namespace authorization-rule list --subscription $mgmtsubid --namespace-name $(az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?name=='RootManageSharedAccessKey'].{Id:id}" -o tsv
 ```
 
 ### 2. Create GitHub Repository Secrets
