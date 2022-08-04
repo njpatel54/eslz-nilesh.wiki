@@ -411,7 +411,7 @@ To achieve this, we need to carry out two tasks.
 
 1. Log in to Azure Portal at https://portal.azure.us.
 
-2. Launch **Cloud Shell** (Bash).
+2. Launch **Cloud Shell** (`Bash`).
 
 3. First we need to store `subscriptionId` of **Management Subscription** into variable. Run following command to achieve that.
 
