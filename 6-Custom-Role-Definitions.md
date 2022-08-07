@@ -24,3 +24,47 @@ Bicep parameters file - `./eslz/customRoleDefinitions/.parameters/mgRoleDefiniti
 | Module Symbolic Name   |  Module Template File                                    |
 |:-----------------------|:-------------------------------------------------------- |
 | mgCustomRbac           | `./eslz/customRoleDefinitions/mgRoleDefinitions.bicep`   |
+
+
+
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/customRoleDefinitions/.parameters/mgRoleDefinitions.json`
+
+
+The `mgRbacRoleDefinitions` parameter accepts a JSON Array containing the Network Security Groups (roleName, description, actions, notActions, assignableScopes, managementGroupId).
+
+| Name                                                            | Description                                      |
+| :---------------------------------------------------------------| :------------------------------------------------|
+| `mgRbacRoleDefinitions`                                                          | Name of Network Security Group                   |
+
+
+
+#### Parameter Usage: `mgRbacRoleDefinitions`
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+{
+    "roleName": "Security operations (SecOps)",
+    "description": "Security administrator role with a horizontal view across the entire Azure estate and the Azure Key Vault purge policy",
+    "actions": [
+        "*/read",
+        "*/register/action",
+        "Microsoft.KeyVault/locations/deletedVaults/purge/action",
+        "Microsoft.PolicyInsights/*",
+        "Microsoft.Authorization/policyAssignments/*",
+        "Microsoft.Authorization/policyDefinitions/*",
+        "Microsoft.Authorization/policyExemptions/*",
+        "Microsoft.Authorization/policySetDefinitions/*",
+        "Microsoft.Insights/alertRules/*",
+        "Microsoft.Resources/deployments/*",
+        "Microsoft.Security/*",
+        "Microsoft.Support/*"
+    ],
+    "notActions": [],
+    "assignableScopes": [],
+    "managementGroupId": "mg-A2g"
+}
+```
