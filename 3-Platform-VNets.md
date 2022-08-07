@@ -1383,7 +1383,10 @@ Here's an example of specifying a `privateDnsZones`:
 
 ### Private Endpoint details
 
-
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `blob`                                                                                                                                 |
+| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
 
 
 ## 15. Retrieve an existing Automation Account resource
