@@ -7,7 +7,8 @@
 | Bicep parameters file  | `./eslz/managementGroups/.parameters/parameters.json` <br> `./eslz/managementServices/.parameters/parameters.json` |
 | json file for Tags     | `./eslz/tags.json`                                                                                                 |
 
-### The Bicep parameters file contains following parameters (./eslz/managementServices/.parameters/parameters.json)
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 
 | Parameter Name                    | Description                                                                                |
 | :---------------------------------| :------------------------------------------------------------------------------------------|

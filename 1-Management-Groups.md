@@ -7,6 +7,7 @@
 | Bicep parameters file  | `./eslz/managementGroups/.parameters/parameters.json` |
 
 ### The Bicep parameters file contains following parameters.
+Bicep parameters file - `./eslz/managementGroups/.parameters/parameters.json`
 
 | Parameter Name                         | Description                                                                                             |
 | :--------------------------------------| :------------------------------------------------------------------------------------------------------ |
