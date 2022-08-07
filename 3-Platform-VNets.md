@@ -208,10 +208,10 @@ The `hubNetworkSecurityGroups` parameter accepts a JSON Array containing the Net
 | `securityRules` --> `properties` --> `destinationPortRanges`    | Destination Port Ranges                          |
 | `roleAssignments`                                               | Array of Role Assignments                        |
 | `roleAssignments` --> `roleDefinitionIdOrName`                  | Azure Role Definition Name                       |
-| `roleAssignments` --> `principalIds`                            | `objectId`'s of user, group or service principle |
+| `roleAssignments` --> `principalIds`                            | `objectId`'s of user, group or service principal |
 
 **Important** 
-- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
 
 Here's an example of specifying a `hubNetworkSecurityGroups`:
 
@@ -1114,7 +1114,7 @@ The `firewallRoleAssignments` parameter accepts an array value for Azure Firewal
 | Name                      | Description                                      |
 | :-------------------------| :------------------------------------------------|
 | `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
-| `principalIds`            | `objectId`'s of user, group or service principle |
+| `principalIds`            | `objectId`'s of user, group or service principal |
 
 
 Here's an example of specifying a `firewallSkuTier`:
@@ -1154,7 +1154,7 @@ Here's an example of specifying a `firewallZones`:
 Here's an example of specifying a `firewallRoleAssignments`:
 
 **Important** 
-- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
 
 <details>
 
@@ -1221,7 +1221,7 @@ The `bastionHostRoleAssignments` parameter accepts an array value for Azure Bast
 | Name                      | Description                                      |
 | :-------------------------| :------------------------------------------------|
 | `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
-| `principalIds`            | `objectId`'s of user, group or service principle |
+| `principalIds`            | `objectId`'s of user, group or service principal |
 
 Here's an example of specifying a `bastionHostSkuType`:
 
@@ -1256,7 +1256,7 @@ Here's an example of specifying a `bastionHostScaleUnits`:
 Here's an example of specifying a `bastionHostRoleAssignments`:
 
 **Important** 
-- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principle to be assigned the defiend role.
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
 
 <details>
 

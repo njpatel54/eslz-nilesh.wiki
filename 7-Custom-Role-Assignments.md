@@ -23,6 +23,54 @@ Bicep parameters file - `./eslz/roles/.parameters/customRoleAssignments.json`
 
 ## 1. Create Role Assignments at Management Group Scope
 
+**Module (mgRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `mgRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
+
+| Module Symbolic Name   |  Module Template File                                                           |
+|:-----------------------|:--------------------------------------------------------------------------------|
+| mgRbac                 | `./eslz/modules/authorization/roleAssignments/managementGroup/deploy.bicep`     |
+
+Here's an example of `mgRoleAssignments` parameter to create **Custom Role Assignments**:
+
+**Important** 
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
+- `roleDefinitionIdOrName` must be configured with appropriate value of the `roleDefinitionId` or `roleDefinitionName`.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"mgRoleAssignments": {
+    "value": [
+        {
+            "managementGroupName": "mg-A2g",
+            "description": "Security operations (SecOps)",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "managementGroupName": "mg-A2g",
+            "description": "Application owners (DevOps/AppOps)",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "managementGroupName": "mg-A2g",
+            "description": "Network management (NetOps)",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        }
+    ]
+}
+```
+</details>
+
 
 ## 2. Create Role Assignments at Subscription Scope
 
