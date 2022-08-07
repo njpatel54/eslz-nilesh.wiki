@@ -8,7 +8,7 @@
 | json file for Tags     | `./eslz/tags.json`                                                                                               |
 
 ### The Bicep parameters file contains following parameters 
-(`./eslz/platformVNets/.parameters/parameters.json`)
+Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 
 | Parameter Name                       | Description                                                                                  |
 | :------------------------------------| :--------------------------------------------------------------------------------------------|
@@ -33,7 +33,9 @@
 | `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                       |
 | `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                                         |
 
-### The Bicep parameters file contains following parameters (./eslz/platformVNets/.parameters/privateDNSZones.json)
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
+
 <details>
 
 <summary>Parameter JSON format</summary>
