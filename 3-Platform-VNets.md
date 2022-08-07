@@ -1369,21 +1369,25 @@ Here's an example of specifying a `privateDnsZones`:
 
 </details>
 
-#### Variable `spokeVNetsResourceIds`
+#### Variables
 
-This varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
+1. 1. `tags` variable is created using contnet from `tag.json` file.
+
+    **var vNets = json(loadTextContent('.parameters/parameters.json'))**
+
+2. `spokeVNetsResourceIds` varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
 
 **var spokeVNetsResourceIds = [for vNet in vNets.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]**
 
-#### Variable `hubVNetResourceId`
+3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
 
-This varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
+**var hubVNetResourceId = [ resourceId(vNets.parameters.hubVnetSubscriptionId.value, vnetRgName, 'Microsoft.Network/virtualNetworks', vNets.parameters.hubVnetName.value) ]**
 
-#### Variable `vNetResourceIds`
-
-This varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
+4. `vNetResourceIds` varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
 
 ## 13. Retrieve an existing Storage Account resource
+
+**var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)**
 
 **Resource (sa)** - This part of the code retrieves existing **Storage Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
