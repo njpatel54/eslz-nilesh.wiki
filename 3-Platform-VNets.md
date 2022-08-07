@@ -1383,7 +1383,7 @@ Here's an example of specifying a `privateDnsZones`:
 
 ### Private Endpoint details
 
-Key thing to note here is that we are utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** while **Priate Endpoint** is created in **Management Subscription** utilizing local **Subnet** there.
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
 
 | Property Name           |  Property Value                                                                                                                        |
 |:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
@@ -1406,7 +1406,7 @@ Key thing to note here is that we are utilizing **Private DNS Zones** located in
 
 ### Private Endpoint details
 
-Key thing to note here is that we are utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** while **Priate Endpoint** is created in **Management Subscription** utilizing local **Subnet** there.
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
 
 | Property Name           |  Property Value                                                                                                                        |
 |:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
