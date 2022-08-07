@@ -1381,12 +1381,12 @@ Here's an example of specifying a `privateDnsZones`:
 
 3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
 
-    ``var hubVNetResourceId = [ resourceId(vNets.parameters.hubVnetSubscriptionId.value, vnetRgName, 'Microsoft.Network/virtualNetworks', vNets.parameters.hubVnetName.value) ]`
+    `var hubVNetResourceId = [ resourceId(vNets.parameters.hubVnetSubscriptionId.value, vnetRgName, 'Microsoft.Network/virtualNetworks', vNets.parameters.hubVnetName.value) ]`
 
 4. `vNetResourceIds` varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
 
     `var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)`
-    
+
 ## 13. Retrieve an existing Storage Account resource
 
 **var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)**
