@@ -7,5 +7,5 @@
   * [3 - Platform VNets](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets)
   * [4 - Platform Policy Definitions](https://github.com/njpatel54/eslz-nilesh/wiki/4-Platform-Policy-Definitions)
   * [5 - Platform Policy Assignments](https://github.com/njpatel54/eslz-nilesh/wiki/5-Platform-Policy-Assignments)
-  * [6 - Custom Role Definitions](https://github.com/njpatel54/eslz-nilesh/wiki/6-Custom-Role-Definitions.md)
-  * [7 - Custom Role Assignments](https://github.com/njpatel54/eslz-nilesh/wiki/7-Custom-Role-Assignments.md)
+  * [6 - Custom Role Definitions](https://github.com/njpatel54/eslz-nilesh/wiki/6-Custom-Role-Definitions)
+  * [7 - Custom Role Assignments](https://github.com/njpatel54/eslz-nilesh/wiki/7-Custom-Role-Assignments)
