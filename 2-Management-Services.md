@@ -9,17 +9,19 @@
 
 ### The Bicep parameters file contains following parameters (./eslz/managementServices/.parameters/parameters.json)
 
-| Parameter Name                | Description                                                                                |
-| :-----------------------------| :------------------------------------------------------------------------------------------|
-| `logaSentinelGallerySolution` | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
-| `logaGallerySolutions`        | Array of Gallery Solutions for LAW (For resource Diagnostics Settings Logs)                |
-| `storageaccount_sku`          | Storage Account SKU                                                                        |
-| `authorizationRules`          | Array of Authorization Rules for Event Hub Namespce                                        |
-| `eventHubs`                   | Azure of Event Hubs                                                                        |
-| `diagSettingName`             | Diagnostic Settings Name                                                                   |  
-| `projowner`                   | Project Owner (e.g. `ccs`, `proj`)                                                         |
-| `opscope  `                   | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
-| `region`                      | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
+| Parameter Name                    | Description                                                                                |
+| :---------------------------------| :------------------------------------------------------------------------------------------|
+| `logaSentinelGallerySolution`     | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
+| `logaGallerySolutions`            | Array of Gallery Solutions for LAW (For resource Diagnostics Settings Logs)                |
+| `publicNetworkAccessForIngestion` | The network access type for accessing Log Analytics ingestion.                             |
+| `publicNetworkAccessForQuery`     | The network access type for accessing Log Analytics query.                                 |
+| `storageaccount_sku`              | Storage Account SKU                                                                        |
+| `authorizationRules`              | Array of Authorization Rules for Event Hub Namespce                                        |
+| `eventHubs`                       | Azure of Event Hubs                                                                        |
+| `diagSettingName`                 | Diagnostic Settings Name                                                                   |  
+| `projowner`                       | Project Owner (e.g. `ccs`, `proj`)                                                         |
+| `opscope  `                       | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
+| `region`                          | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
 
 **Note** - The second Bicep parameter file that we will utilize (`./eslz/managementGroups/.parameters/parameters.json`) is to provide input through `Subscriptions` array.
 
