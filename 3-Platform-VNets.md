@@ -1369,13 +1369,16 @@ Here's an example of specifying a `privateDnsZones`:
 
 </details>
 
-### Variable `spokeVNetsResourceIds`
+#### Variable `spokeVNetsResourceIds`
+
 This varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
 
-### Variable `hubVNetResourceId`
+#### Variable `hubVNetResourceId`
+
 This varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
 
-### Variable `vNetResourceIds`
+#### Variable `vNetResourceIds`
+
 This varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
 
 ## 13. Retrieve an existing Storage Account resource
