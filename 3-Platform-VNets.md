@@ -1383,6 +1383,8 @@ Here's an example of specifying a `privateDnsZones`:
 
 ### Private Endpoint details
 
+Key thing to note here is that we are utilizing **Private DNS Zones** located in **Connectivity Subscription** while **Priate Endpoint** is created in **Management Subscription** utilizing local **Subnet** there.
+
 | Property Name           |  Property Value                                                                                                                        |
 |:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
 | `groupIds`              | `blob`                                                                                                                                 |
