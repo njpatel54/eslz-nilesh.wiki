@@ -1427,7 +1427,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ## 17. Create Azure Monitor Private Link Scope
 
-**Module (ampls)** - This part of the Bicep code will create **Azure Monitor Private Link Scope** resource so set of Azure Monitor resources can be configured to accessed through private endpoint.
+**Module (ampls)** - This part of the Bicep code will create **Azure Monitor Private Link Scope** resource so set of Azure Monitor resources can be configured to be accessed through private endpoint.
 
 An Azure Monitor Private Link connects a private endpoint to a set of Azure Monitor resources (Log Analytics Workspace, App Insights, Data Collection Endpoints) through an [Azure Monitor Private Link Scope (AMPLS)](https://docs.microsoft.com/en-us/azure/azure-monitor/logs/private-link-security).
 
@@ -1439,3 +1439,28 @@ An Azure Monitor Private Link connects a private endpoint to a set of Azure Moni
 
 ## 18. Create Private Endpoint for Azure Monitor Private Link Scope
 
+**Module (amplsPe)** - This part of the Bicep code will create **Private Endpoint** for Azure Monitor Private Link Scope (groupIds = `azuremonitor`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| amplsPe                | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `azuremonitor`                                                                                                                         |
+| `subnetResourceId`      | `resourceId(hubVnetSubscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', hubVnetName, peSubnetName)`                |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.monitor.azure.us')` <br>
+`resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.oms.opinsights.azure.us')` <br>
+`resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.ods.opinsights.azure.us')` <br>
+`resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.agentsvc.azure-automation.us')` <br>
+`resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')`         |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value                             | Description                           |
+| :-------------------------------| :---------------------------------|:------------------------------------- |
+| `serviceResourceId`             | `ampls.outputs.resourceId`        | `resourceId` output of `ampls` module |
