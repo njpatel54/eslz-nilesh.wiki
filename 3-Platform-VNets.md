@@ -1369,12 +1369,47 @@ Here's an example of specifying a `privateDnsZones`:
 
 </details>
 
-
-
-
 ## 13. Retrieve an existing Storage Account resource
+
+**Resource (sa)** - This part of the code retrieves existing **Storage Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
+
 ## 14. Create Private Endpoint for Storage Account
+
+**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Azure Storage Account PaaS service (groupId=`blob`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| saPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+### Private Endpoint details
+
+
+
+
 ## 15. Retrieve an existing Automation Account resource
 ## 16. Create Private Endpoint for Automation Account
 ## 17. Create Azure Monitor Private Link Scope
 ## 18. Create Private Endpoint for Azure Monitor Private Link Scope
+
+
+**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Azure Storage Account PaaS service (groupId=`blob`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| saPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+#### Parameter Usage: `privateDnsZones`
+
+The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS Zones.
+
+Here's an example of specifying a `privateDnsZones`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+
+```
+
+</details>
