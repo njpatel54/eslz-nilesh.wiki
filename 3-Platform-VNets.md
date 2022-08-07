@@ -180,7 +180,7 @@ Here's an example of `tags.json` file:
 
 ## 2. Create Hub Network Security Group(s)
 
-**Module (hubNsgs)** - This part of the Bicep code will create Network Security Groups for Hub Virtual Network Subnets. It iterates over `hubNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
+**Module (hubNsgs)** - This part of the Bicep code will create **Network Security Group(s)** for Hub Virtual Network Subnets. It iterates over `hubNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -353,7 +353,7 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
 
 ## 3. Create Hub Virtual Network
 
-**Module (hubVnet)** - This part of the Bicep code will create Hub Virtual Network. It iterates over `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, and `hubVnetSubnets` parameters defined in `parameters.json` to create Hub Virtual Network.
+**Module (hubVnet)** - This part of the Bicep code will create **Hub Virtual Network**. It iterates over `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, and `hubVnetSubnets` parameters defined in `parameters.json` to create Hub Virtual Network.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -1293,6 +1293,85 @@ Following input parameters are using values from module properties, module outpu
 | priDNSZonesRg          | `./eslz//modules/resourceGroups/deploy.bicep`                                |
 
 ## 12. Create Private DNS Zones
+
+**Module (priDNSZones)** - This part of the Bicep code will create **Private DNS Zones** to be used as centralized resource by each subscription when private endpoints gets created. It iterates over `privateDnsZones` parameter defined in `privateDNSZones.json` to create Private DNS Zones.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| priDNSZones            | `./eslz/modules/network/privateDnsZones/deploy.bicep`                        |
+
+#### Parameter Usage: `privateDnsZones`
+
+The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS Zones.
+
+Here's an example of specifying a `privateDnsZones`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"privateDnsZones": {
+    "value": [
+        "privatelink.adx.monitor.azure.us",
+        "privatelink.afs.azure.net",
+        "privatelink.agentsvc.azure-automation.us",
+        "privatelink.api.ml.azure.us",
+        "privatelink.azconfig.azure.us",
+        "privatelink.azure-automation.us",
+        "privatelink.azurecr.us",
+        "privatelink.azure-devices.net",
+        "privatelink.azure-devices.us",
+        "privatelink.azurehdinsight.us",
+        "privatelink.azuresynapse.usgovcloudapi.net",
+        "privatelink.azurewebsites.us",
+        "privatelink.batch.usgovcloudapi.net",
+        "privatelink.blob.core.usgovcloudapi.net",
+        "privatelink.cassandra.cosmos.azure.us",
+        "privatelink.cognitiveservices.azure.us",
+        "privatelink.database.usgovcloudapi.net",
+        "privatelink.dev.azuresynapse.usgovcloudapi.net",
+        "privatelink.dfs.core.usgovcloudapi.net",
+        "privatelink.documents.azure.us",
+        "privatelink.eventgrid.windows.net",
+        "privatelink.file.core.usgovcloudapi.net",
+        "privatelink.gremlin.cosmos.azure.us",
+        "privatelink.mariadb.database.usgovcloudapi.net",
+        "privatelink.mongo.cosmos.azure.us",
+        "privatelink.monitor.azure.us",
+        "privatelink.mysql.database.usgovcloudapi.net",
+        "privatelink.notebooks.usgovcloudapi.net",
+        "privatelink.ods.opinsights.azure.us",
+        "privatelink.oms.opinsights.azure.us",
+        "privatelink.postgres.database.usgovcloudapi.net",
+        "privatelink.prod.migration.windowsazure.us",
+        "privatelink.queue.core.usgovcloudapi.net",
+        "privatelink.redis.cache.usgovcloudapi.net",
+        "privatelink.search.windows.us",
+        "privatelink.servicebus.usgovcloudapi.net",
+        "privatelink.servicebus.windows.us",
+        "privatelink.signalr.azure.us",
+        "privatelink.siterecovery.windowsazure.us",
+        "privatelink.sql.azuresynapse.usgovcloudapi.net",
+        "privatelink.table.core.usgovcloudapi.net",
+        "privatelink.table.cosmos.azure.us",
+        "privatelink.udc.backup.windowsazure.us",
+        "privatelink.ude.backup.windowsazure.us",
+        "privatelink.uga.backup.windowsazure.us",
+        "privatelink.ugi.backup.windowsazure.us",
+        "privatelink.ugt.backup.windowsazure.us",
+        "privatelink.ugv.backup.windowsazure.us",
+        "privatelink.vaultcore.usgovcloudapi.net",
+        "privatelink.web.core.usgovcloudapi.net"
+    ]
+}
+```
+
+</details>
+
+
+
+
 ## 13. Retrieve an existing Storage Account resource
 ## 14. Create Private Endpoint for Storage Account
 ## 15. Retrieve an existing Automation Account resource
