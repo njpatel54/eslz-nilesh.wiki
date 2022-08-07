@@ -7,7 +7,7 @@
 | Bicep parameters file  | `./eslz/platformVNets/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json`  |
 | json file for Tags     | `./eslz/tags.json`                                                                                               |
 
-### The Bicep parameters file contains following parameters (./eslz/platformVNets/.parameters/parameters.json).
+### The Bicep parameters file contains following parameters (./eslz/platformVNets/.parameters/parameters.json)
 
 | Parameter Name                       | Description                                                                                  |
 | :------------------------------------| :--------------------------------------------------------------------------------------------|
@@ -32,7 +32,7 @@
 | `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                       |
 | `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                                         |
 
-### The Bicep parameters file contains following parameters (./eslz/platformVNets/.parameters/privateDNSZones.json).
+### The Bicep parameters file contains following parameters (./eslz/platformVNets/.parameters/privateDNSZones.json)
 <details>
 
 <summary>Parameter JSON format</summary>
@@ -152,6 +152,14 @@ Here's an example of `tags.json` file:
 8. [Create Firewall](#8-create-firewall)
 9. [Create Public IP Address for Azure Bastion Host](#9-create-public-ip-address-for-azure-bastion-host)
 10. [Create Azure Bastion Host](#10-create-azure-bastion-host)
+11. [Create Resource Group for Private DNS Zones](#11-create-resource-group-for-private-dns-zones)
+12. [Create Private DNS Zones](#12-create-private-dns-zones)
+13. [Retrieve an existing Storage Account resource](#13-retrieve-an-existing-storage-account-resource)
+14. [Create Private Endpoint for Storage Account](#14-create-private-endpoint-for-storage-account)
+15. [Retrieve an existing Automation Account resource](#15-retrieve-an-existing-automation-account-resource)
+16. [Create Private Endpoint for Automation Account](#16-create-private-endpoint-for-automation-account)
+17. [Create Azure Monitor Private Link Scope](#17-create-azure-monitor-private-link-scope)
+18. [Create Private Endpoint for Azure Monitor Private Link Scope](#18-create-private-endpoint-for-azure-monitor-private-link-scope)
 
 ## 1. Create Hub Resoruce Group
 
@@ -1185,7 +1193,7 @@ For **Parameter Usage** and **Parameter JSON format**, refer to step [6. Create 
 
 ## 10. Create Azure Bastion Host
 
-**Module (bas)** - This part of the Bicep code will create **Azure Firewall** using `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments` parameters defined in `parameters.json` file.
+**Module (bas)** - This part of the Bicep code will create **Azure Bastion Host** using `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments` parameters defined in `parameters.json` file.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -1272,3 +1280,22 @@ Following input parameters are using values from module properties, module outpu
 | :------------------------------| :----------------------------|:--------------------------------------- |
 | `vNetId`                       | `hubVnet.outputs.resourceId` | `resourceId` output of `hubVnet` module |
 | `azureBastionSubnetPublicIpId` | `bhPip.outputs.resourceId`   | `resourceId` output of `bhPip` module   |
+
+
+## 11. Create Resource Group for Private DNS Zones
+
+**Module (priDNSZonesRg)** - This part of the Bicep code will create **Resrouce Group** in **Connectivity Subscription** to host following resoruces.
+
+- **Private DNS Zones**
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| priDNSZonesRg          | `./eslz//modules/resourceGroups/deploy.bicep`                                |
+
+## 12. Create Private DNS Zones
+## 13. Retrieve an existing Storage Account resource
+## 14. Create Private Endpoint for Storage Account
+## 15. Retrieve an existing Automation Account resource
+## 16. Create Private Endpoint for Automation Account
+## 17. Create Azure Monitor Private Link Scope
+## 18. Create Private Endpoint for Azure Monitor Private Link Scope
