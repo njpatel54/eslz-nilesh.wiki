@@ -6,19 +6,22 @@
 | Bicep template file    | `./eslz/policy/policy.assignment.bicep`                                      |
 | Bicep parameters file  | `./eslz/policy/.parameters/mg.policy.assignment.parameters.json` <br> `./eslz/policy/.parameters/sub.policy.assignment.parameters.json` <br> `./eslz/policy/.parameters/rg.policy.assignment.parameters.json` | 
 
-### The Bicep parameters file (`mg.policy.assignment.parameters.json`) contains following parameters.
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/policy/.parameters/mg.policy.assignment.parameters.json`
 
 | Parameter Name                  | Description                                                                                  |
 | :-------------------------------| :--------------------------------------------------------------------------------------------|
 | `mgPolicyAssignments`           | Array of individual Policy & Policy-Set assignment configurations at Management Group scope  |
 
-### The Bicep parameters file (`sub.policy.assignment.parameters.json`) contains following parameters.
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/policy/.parameters/sub.policy.assignment.parameters.json`
 
 | Parameter Name                  | Description                                                                                  |
 | :-------------------------------| :--------------------------------------------------------------------------------------------|
 | `subPolicyAssignments`           | Array of individual Policy & Policy-Set assignment configurations at Subscription scope     |
 
-### The Bicep parameters file (`rg.policy.assignment.parameters.json`) contains following parameters.
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/policy/.parameters/rg.policy.assignment.parameters.json`
 
 | Parameter Name                  | Description                                                                                  |
 | :-------------------------------| :--------------------------------------------------------------------------------------------|
