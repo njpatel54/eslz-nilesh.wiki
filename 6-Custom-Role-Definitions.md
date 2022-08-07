@@ -71,3 +71,15 @@ Here's an example of specifying a `mgRbacRoleDefinitions`:
 ```
 
 </details>
+
+Here is the list of Custom Role Definitions defined in `./eslz/customRoleDefinitions/.parameters/mgRoleDefinitions.json` file.
+
+
+| Custom Role Definition Name                         | Description                                                                                                            |
+| :---------------------------------------------------| :----------------------------------------------------------------------------------------------------------------------|
+| Network management (NetOps)                         | Platform-wide global connectivity management: Virtual networks, UDRs, NSGs, NVAs, VPN, Azure ExpressRoute, and others. |
+| Security operations (SecOps)                        | Security administrator role with a horizontal view across the entire Azure estate and the Azure Key Vault purge policy |
+| Application owners (DevOps/AppOps)                  | Contributor role granted for application/operations team at resource group level                                       |
+| Subscription owner                                  | Delegated role for subscription owner derived from subscription Owner role                                             |
+| Deploy Private Endpoint - Networking Permissions    | Allows you to configure virtual NIC representing Private Endpoint and link it to specific Virtual Network's subnet     |
+| Deploy Private Endpoint - Private DNS A Contributor | Allows you to manage DNS A records for Private Endpoint(s)                                                             |
