@@ -1375,7 +1375,7 @@ Here's an example of specifying a `privateDnsZones`:
 
 ## 14. Create Private Endpoint for Storage Account
 
-**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account (groupId=`blob`). 
+**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account (groupIds = `blob`). 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -1393,7 +1393,28 @@ Key thing to note here is that we are utilizing **Private DNS Zones** located in
 
 
 ## 15. Retrieve an existing Automation Account resource
+
+**Resource (aa)** - This part of the code retrieves existing **Automation Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
+
 ## 16. Create Private Endpoint for Automation Account
+
+**Module (aaPe)** - This part of the Bicep code will create **Private Endpoint** for Automation Account (groupIds = `Webhook` & `DSCAndHybridWorker`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| aaPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+### Private Endpoint details
+
+Key thing to note here is that we are utilizing **Private DNS Zones** located in **Connectivity Subscription** while **Priate Endpoint** is created in **Management Subscription** utilizing local **Subnet** there.
+
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `Webhook` <br> `DSCAndHybridWorker`                                                                                                    |
+| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.azure-automation.us')`         |
+
+
 ## 17. Create Azure Monitor Private Link Scope
 ## 18. Create Private Endpoint for Azure Monitor Private Link Scope
 
