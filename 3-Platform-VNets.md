@@ -7,7 +7,8 @@
 | Bicep parameters file  | `./eslz/platformVNets/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json`  |
 | json file for Tags     | `./eslz/tags.json`                                                                                               |
 
-### The Bicep parameters file contains following parameters (./eslz/platformVNets/.parameters/parameters.json)
+### The Bicep parameters file contains following parameters 
+(`./eslz/platformVNets/.parameters/parameters.json`)
 
 | Parameter Name                       | Description                                                                                  |
 | :------------------------------------| :--------------------------------------------------------------------------------------------|
