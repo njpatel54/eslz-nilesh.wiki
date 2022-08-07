@@ -1373,6 +1373,8 @@ Here's an example of specifying a `privateDnsZones`:
 
 This varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
 
+**var spokeVNetsResourceIds = [for vNet in vNets.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]**
+
 #### Variable `hubVNetResourceId`
 
 This varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
