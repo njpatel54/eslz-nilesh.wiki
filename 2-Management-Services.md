@@ -247,7 +247,7 @@ Here's an example of specifying a `storageaccount_sku`:
 
 </details>
 
-Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
@@ -347,7 +347,7 @@ Here's an example of specifying a `eventHubs`:
 </details>
 
 
-Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
@@ -362,7 +362,7 @@ Following input parameters are using values from module properties, module outpu
 |:-----------------------|:-----------------------------------------------------------------------------|
 | aa                     | `./eslz/modules/automation/automationAccounts/deploy.bicep`                  |
 
-Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
 | :-------------------------------------- | :------------------------------- |:------------------------------------- |
@@ -385,7 +385,7 @@ Following input parameters are using values from module properties, module outpu
 
 Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
 
-Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
 | :-------------------------------------- | :------------------------------- |:------------------------------------- |

@@ -1172,7 +1172,7 @@ Here's an example of specifying a `firewallRoleAssignments`:
 
 </details>
 
-Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                | Value                            | Description                           |
 | :---------------------------| :------------------------------- |:------------------------------------- |
@@ -1274,7 +1274,7 @@ Here's an example of specifying a `bastionHostRoleAssignments`:
 
 </details>
 
-Following input parameters are using values from module properties, module output(s) or `resourceId` function.
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                   | Value                        | Description                             |
 | :------------------------------| :----------------------------|:--------------------------------------- |
@@ -1391,6 +1391,11 @@ Key thing to note here is that we are creating **Priate Endpoint** in **Manageme
 | `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
 | `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')` |
 
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value          | Description                           |
+| :-------------------------------| :--------------|:------------------------------------- |
+| `serviceResourceId`             | `sa.id`        | `resourceId` of `sa` resoruce         |
 
 ## 15. Retrieve an existing Automation Account resource
 
@@ -1414,29 +1419,23 @@ Key thing to note here is that we are creating **Priate Endpoint** in **Manageme
 | `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
 | `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.azure-automation.us')`         |
 
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value          | Description                           |
+| :-------------------------------| :--------------|:------------------------------------- |
+| `serviceResourceId`             | `aa.id`        | `resourceId` of `aa` resoruce         |
 
 ## 17. Create Azure Monitor Private Link Scope
-## 18. Create Private Endpoint for Azure Monitor Private Link Scope
 
+**Module (ampls)** - This part of the Bicep code will create **Azure Monitor Private Link Scope** resource so set of Azure Monitor resources can be configured to accessed through private endpoint.
 
-**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account (groupId=`blob`). 
+An Azure Monitor Private Link connects a private endpoint to a set of Azure Monitor resources (Log Analytics Workspace, App Insights, Data Collection Endpoints) through an [Azure Monitor Private Link Scope (AMPLS)](https://docs.microsoft.com/en-us/azure/azure-monitor/logs/private-link-security).
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| saPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+| ampls                  | `./eslz/modules/insights/privateLinkScopes/deploy.bicep`                     |
 
-#### Parameter Usage: `privateDnsZones`
 
-The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS Zones.
 
-Here's an example of specifying a `privateDnsZones`:
+## 18. Create Private Endpoint for Azure Monitor Private Link Scope
 
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-
-```
-
-</details>
