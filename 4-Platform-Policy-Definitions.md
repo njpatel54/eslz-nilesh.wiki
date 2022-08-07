@@ -7,10 +7,10 @@
 | Policy Definitions folder    | `./eslz/policy/policyDefinitions/`                       |
 | PolicySet Definitions folder | `./eslz/policy/policySetDefinitions/`                    |
 
-**Folder ./eslz/managementServices/policy/policyDefinitions/**  
+**Folder --> ./eslz/managementServices/policy/policyDefinitions/**  
   - Contains json file(s) representing Policy Definitions
 
-**Folder ./eslz/managementServices/policy/policySetDefinitions/** 
+**Folder --> ./eslz/managementServices/policy/policySetDefinitions/** 
   - Contains json file(s) representing Policy-Set Definitions 
   - Contains json file(s) with parameters for each of the policy definitions in policy-set.
 
