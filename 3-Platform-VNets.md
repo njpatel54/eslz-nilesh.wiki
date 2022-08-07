@@ -1447,7 +1447,7 @@ An Azure Monitor Private Link connects a private endpoint to a set of Azure Moni
 
 ### Private Endpoint details
 
-Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+Key thing to note here is that we are creating **Priate Endpoint** in **Connectivity Subscription** utilizing local **Subnet** and **Private DNS Zones**.
 
 | Property Name           |  Property Value                                                                                                                        |
 |:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
