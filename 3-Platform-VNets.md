@@ -1371,20 +1371,22 @@ Here's an example of specifying a `privateDnsZones`:
 
 #### Variables
 
-1. 1. `tags` variable is created using contnet from `tag.json` file.
+1. `vNets` variable is created using contnet from `'.parameters/parameters.json'` file.
 
-    **var vNets = json(loadTextContent('.parameters/parameters.json'))**
+    `var vNets = json(loadTextContent('.parameters/parameters.json'))`
 
 2. `spokeVNetsResourceIds` varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
 
-**var spokeVNetsResourceIds = [for vNet in vNets.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]**
+    `var spokeVNetsResourceIds = [for vNet in vNets.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]`
 
 3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
 
-**var hubVNetResourceId = [ resourceId(vNets.parameters.hubVnetSubscriptionId.value, vnetRgName, 'Microsoft.Network/virtualNetworks', vNets.parameters.hubVnetName.value) ]**
+    ``var hubVNetResourceId = [ resourceId(vNets.parameters.hubVnetSubscriptionId.value, vnetRgName, 'Microsoft.Network/virtualNetworks', vNets.parameters.hubVnetName.value) ]`
 
 4. `vNetResourceIds` varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
 
+    `var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)`
+    
 ## 13. Retrieve an existing Storage Account resource
 
 **var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)**
