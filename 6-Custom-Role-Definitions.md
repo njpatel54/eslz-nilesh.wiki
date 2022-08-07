@@ -26,20 +26,21 @@ Bicep parameters file - `./eslz/customRoleDefinitions/.parameters/mgRoleDefiniti
 | mgCustomRbac           | `./eslz/customRoleDefinitions/mgRoleDefinitions.bicep`   |
 
 
-
-### The Bicep parameters file contains following parameters 
-Bicep parameters file - `./eslz/customRoleDefinitions/.parameters/mgRoleDefinitions.json`
-
+#### Parameter Usage: `mgRbacRoleDefinitions`
 
 The `mgRbacRoleDefinitions` parameter accepts a JSON Array containing the Network Security Groups (roleName, description, actions, notActions, assignableScopes, managementGroupId).
 
-| Name                                                            | Description                                      |
-| :---------------------------------------------------------------| :------------------------------------------------|
-| `mgRbacRoleDefinitions`                                                          | Name of Network Security Group                   |
+| Name                   | Description                                                                                                 |
+| :----------------------| :-----------------------------------------------------------------------------------------------------------|
+| `roleName`             | Display Name of the custom role definition.                                                                 |
+| `description`          | Description of the custom role definition.                                                                  |
+| `actions`              | An array of strings that specifies the control plane actions that the role allows to be performed.          |
+| `notActions`           | An array of strings that specifies the control plane actions that are excluded from the allowed `actions`.  |
+| `assignableScopes`     | An array of strings that specifies the scopes that the role is available for assignment.                    |
+| `managementGroupId`    | Management Group ID                                                                                         |
 
 
-
-#### Parameter Usage: `mgRbacRoleDefinitions`
+Here's an example of specifying a `mgRbacRoleDefinitions`:
 
 <details>
 
@@ -68,3 +69,5 @@ The `mgRbacRoleDefinitions` parameter accepts a JSON Array containing the Networ
     "managementGroupId": "mg-A2g"
 }
 ```
+
+</details>
