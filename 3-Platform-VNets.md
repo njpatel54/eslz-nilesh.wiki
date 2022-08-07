@@ -1371,7 +1371,7 @@ Here's an example of specifying a `privateDnsZones`:
 
 #### Variable `spokeVNetsResourceIds`
 
-This varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
+This varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
 
 #### Variable `hubVNetResourceId`
 
