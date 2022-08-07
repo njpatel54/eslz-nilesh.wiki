@@ -1387,6 +1387,7 @@ Here's an example of specifying a `privateDnsZones`:
 |:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
 | `groupIds`              | `blob`                                                                                                                                 |
 | `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')` |
 
 
 ## 15. Retrieve an existing Automation Account resource
