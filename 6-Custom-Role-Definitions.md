@@ -1,13 +1,13 @@
 ### Important Files and their locations for this step.
 
-|  Type                  |  Location                                                         |
-|:-----------------------|:------------------------------------------------------------------|
-| GitHub Workflow file   | `.github/workflows/6-custom-role-definitions.yml`                 |
-| Bicep template file    | `./eslz/customRoleDefinitions/mgRoleDefinitions.bicep`            |
-| Bicep parameters file  | `./eslz/customRoleDefinitions/.parameters/mgRoleDefinitions.json` |
+|  Type                  |  Location                                         |
+|:-----------------------|:--------------------------------------------------|
+| GitHub Workflow file   | `.github/workflows/6-custom-role-definitions.yml` |
+| Bicep template file    | `./eslz/roles/mgRoleDefinitions.bicep`            |
+| Bicep parameters file  | `./eslz/roles/.parameters/mgRoleDefinitions.json` |
 
 ### The Bicep parameters file contains following parameters 
-Bicep parameters file - `./eslz/customRoleDefinitions/.parameters/mgRoleDefinitions.json`
+Bicep parameters file - `./eslz/roles/.parameters/mgRoleDefinitions.json`
 
 | Parameter Name                    | Description                               |
 | :---------------------------------| :-----------------------------------------|
@@ -19,11 +19,11 @@ Bicep parameters file - `./eslz/customRoleDefinitions/.parameters/mgRoleDefiniti
 
 ## 1. Create Custom RBAC Role Definition(s) at Management Group Scope
 
-**Module (mgCustomRbac)** - This part of the Bicep code will create Custom Role Definitions. It iterates over `mgRbacRoleDefinitions` variable defined in `./eslz/customRoleDefinitions/.parameters/mgRoleDefinitions.json` file to create Custom Role Definitions.
+**Module (mgCustomRbac)** - This part of the Bicep code will create Custom Role Definitions. It iterates over `mgRbacRoleDefinitions` variable defined in `./eslz/roles/.parameters/mgRoleDefinitions.json` file to create Custom Role Definitions.
 
-| Module Symbolic Name   |  Module Template File                                    |
-|:-----------------------|:-------------------------------------------------------- |
-| mgCustomRbac           | `./eslz/customRoleDefinitions/mgRoleDefinitions.bicep`   |
+| Module Symbolic Name   |  Module Template File                    |
+|:-----------------------|:-----------------------------------------|
+| mgCustomRbac           | `./eslz/roles/mgRoleDefinitions.bicep`   |
 
 
 #### Parameter Usage: `mgRbacRoleDefinitions`
@@ -72,7 +72,7 @@ Here's an example of specifying a `mgRbacRoleDefinitions`:
 
 </details>
 
-Here is the list of Custom Role Definitions defined in `./eslz/customRoleDefinitions/.parameters/mgRoleDefinitions.json` file.
+Here is the list of Custom Role Definitions defined in `./eslz/roles/.parameters/mgRoleDefinitions.json` file.
 
 
 | Custom Role Definition Name                         | Description                                                                                                            |
