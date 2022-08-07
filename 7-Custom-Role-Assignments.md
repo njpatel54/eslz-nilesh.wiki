@@ -32,8 +32,8 @@ Bicep parameters file - `./eslz/roles/.parameters/customRoleAssignments.json`
 Here's an example of `mgRoleAssignments` parameter to create **Custom Role Assignments**:
 
 **Important** 
-- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
 - `roleDefinitionIdOrName` must be configured with appropriate value of the `roleDefinitionId` or `roleDefinitionName`.
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
 
 <details>
 
@@ -74,5 +74,154 @@ Here's an example of `mgRoleAssignments` parameter to create **Custom Role Assig
 
 ## 2. Create Role Assignments at Subscription Scope
 
+**Module (subRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `subRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
+
+| Module Symbolic Name   |  Module Template File                                                           |
+|:-----------------------|:--------------------------------------------------------------------------------|
+| subRbac                | `./eslz/modules/authorization/roleAssignments/subscription/deploy.bicep`        |
+
+Here's an example of `subRoleAssignments` parameter to create **Custom Role Assignments**:
+
+**Important** 
+- `subscriptionId` must be configured with appropriate value of the `subscriptionId`.
+- `roleDefinitionIdOrName` must be configured with appropriate value of the `roleDefinitionId` or `roleDefinitionName`.
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"subRoleAssignments": {
+    "value": [
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "description": "Subscription owner",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "description": "Subscription owner",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "description": "Subscription owner",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "description": "Subscription owner",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "description": "Subscription owner",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "description": "Subscription owner",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        }
+    ]
+}
+```
+</details>
+
 
 ## 3. Create Role Assignments at Resource Group Scope
+
+**Module (rgRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `rgRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
+
+| Module Symbolic Name   |  Module Template File                                                           |
+|:-----------------------|:--------------------------------------------------------------------------------|
+| rgRbac                 | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`       |
+
+Here's an example of `rgRoleAssignments` parameter to create **Custom Role Assignments**:
+
+**Important** 
+- `subscriptionId` must be configured with appropriate value of the `subscriptionId`.
+- `resourceGroupName` must be configured with appropriate value of the Resource Group Name.
+- `roleDefinitionIdOrName` must be configured with appropriate value of the `roleDefinitionId` or `roleDefinitionName`.
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"rgRoleAssignments": {
+    "value": [
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "resourceGroupName": "rg-ccs-prod-usva-dnsz",
+            "description": "Deploy Private Endpoint - Private DNS A Contributor",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "resourceGroupName": "rg-ccs-prod-usva-vnet",
+            "description": "Deploy Private Endpoint - Networking Permissions",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "resourceGroupName": "rg-ccs-prod-usva-vnet",
+            "description": "Deploy Private Endpoint - Networking Permissions",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "resourceGroupName": "rg-ccs-prod-usva-vnet",
+            "description": "Deploy Private Endpoint - Networking Permissions",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        },
+        {
+            "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "resourceGroupName": "rg-ccs-prod-usva-vnet",
+            "description": "Deploy Private Endpoint - Networking Permissions",
+            "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "principalIds": [
+                "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            ]
+        }
+    ]
+}
+```
+</details>
