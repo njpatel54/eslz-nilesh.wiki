@@ -1392,7 +1392,7 @@ Here's an example of specifying a `privateDnsZones`:
 ## 18. Create Private Endpoint for Azure Monitor Private Link Scope
 
 
-**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Azure Storage Account PaaS service (groupId=`blob`). 
+**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account (groupId=`blob`). 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
