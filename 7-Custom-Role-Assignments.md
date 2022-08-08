@@ -24,7 +24,7 @@ Bicep parameters file - `./eslz/roles/.parameters/customRoleAssignments.json`
 
 ## 1. Retrieve Custom Role Definition IDs
 
-Retrieve custom Role Definition IDs by running following command.
+Retrieve custom Role Definition IDs by running following command. These role definition IDs will be used to perform role assignments later in this guide.
 
 In this example, we are retrieving **Custom Role Definitions** from `mg-A2g` Management Group Scope.
 
