@@ -85,7 +85,7 @@ Here is the list of Custom Role Definitions defined in `./eslz/roles/.parameters
 | Deploy Private Endpoint - Private DNS A Contributor | Allows you to manage DNS A records for Private Endpoint(s)                                                             |
 
 
-Role assignments considerations for Private Endpoints.
+## Role assignments considerations for Private Endpoints.
 
 - Private DNS Zones are created in Connectivity Subscription. DNS A record for Private Endpoints will be created in these zones.
 
