@@ -95,7 +95,7 @@ Role assignments considerations for Private Endpoints.
 
 - Private Endpoint will be created in Landing Zones or IRAD Subscriptions using Subnet from Virtual Networks in respective subscriptions. 
 
-For example, if someone wants to create Private endpoint in one of the Landing Zone subscription, then user must be granted following role assingments.
+For example, if someone wants to create **Private endpoint** in one of the **Landing Zone subscription**, then user must be granted following role assingments.
 
 
 | Custom Role Definition                              | Custom Role Assignment Scope                                                                |
