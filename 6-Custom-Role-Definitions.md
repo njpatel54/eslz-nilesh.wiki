@@ -83,3 +83,22 @@ Here is the list of Custom Role Definitions defined in `./eslz/roles/.parameters
 | Subscription owner                                  | Delegated role for subscription owner derived from subscription Owner role                                             |
 | Deploy Private Endpoint - Networking Permissions    | Allows you to configure virtual NIC representing Private Endpoint and link it to specific Virtual Network's subnet     |
 | Deploy Private Endpoint - Private DNS A Contributor | Allows you to manage DNS A records for Private Endpoint(s)                                                             |
+
+
+Role assignments considerations for Private Endpoints.
+
+- Private DNS Zones are created in Connectivity Subscription. DNS A record for Private Endpoints will be created in these zones.
+
+    | Subscription                | Resource Group Name    |
+    |:----------------------------|:---------------------- | 
+    | Connectivity Subscription   | rg-ccs-prod-usva-dnsz  |
+
+- Private Endpoint will be created in Landing Zones or IRAD Subscriptions using Subnet from Virtual Networks in respective subscriptions. 
+
+For example, if someone wants to create Private endpoint in one of the Landing Zone subscription, then user must be granted following role assingments.
+
+
+| Custom Role Definition                              | Custom Role Assignment Scope                                                                |
+| :---------------------------------------------------| :-------------------------------------------------------------------------------------------|
+| Deploy Private Endpoint - Networking Permissions    | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet`  |
+| Deploy Private Endpoint - Private DNS A Contributor | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz`  |
