@@ -17,11 +17,22 @@ Bicep parameters file - `./eslz/roles/.parameters/customRoleAssignments.json`
 
 ### This workflow carries out following tasks.
 
-1. [Create Role Assignments at Management Group Scope](#1-create-role-assignments-at-management-group-scope)
-1. [Create Role Assignments at Subscription Scope](#2-create-role-assignments-at-subscription-scope)
-1. [Create Role Assignments at Resource Group Scope](#3-create-role-assignments-at-resource-group-scope)
+1. [Retrieve Custom Role Definition IDs](#1-retrieve-custom-role-definition-ids)
+2. [Create Role Assignments at Management Group Scope](#2-create-role-assignments-at-management-group-scope)
+3. [Create Role Assignments at Subscription Scope](#3-create-role-assignments-at-subscription-scope)
+4. [Create Role Assignments at Resource Group Scope](#4-create-role-assignments-at-resource-group-scope)
 
-## 1. Create Role Assignments at Management Group Scope
+## 1. Retrieve Custom Role Definition IDs
+
+Retrieve custom Role Definition IDs by running following command.
+
+In this example, we are retrieving **Custom Role Definitions** from `mg-A2g` Management Group Scope.
+
+```powershell
+az role definition list --custom-role-only true --scope "/providers/Microsoft.Management/managementGroups/mg-A2g" --query "[].{ID:id, RoleName:roleName, Name:name, RoleType:roleType}" -o table
+```
+
+## 2. Create Role Assignments at Management Group Scope
 
 **Module (mgRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `mgRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
 
@@ -72,7 +83,7 @@ Here's an example of `mgRoleAssignments` parameter to create **Custom Role Assig
 </details>
 
 
-## 2. Create Role Assignments at Subscription Scope
+## 3. Create Role Assignments at Subscription Scope
 
 **Module (subRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `subRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
 
@@ -148,7 +159,7 @@ Here's an example of `subRoleAssignments` parameter to create **Custom Role Assi
 </details>
 
 
-## 3. Create Role Assignments at Resource Group Scope
+## 4. Create Role Assignments at Resource Group Scope
 
 **Module (rgRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `rgRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
 
