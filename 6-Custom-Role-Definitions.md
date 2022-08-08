@@ -100,5 +100,5 @@ For example, if someone wants to create Private endpoint in one of the Landing Z
 
 | Custom Role Definition                              | Custom Role Assignment Scope                                                                |
 | :---------------------------------------------------| :-------------------------------------------------------------------------------------------|
-| Deploy Private Endpoint - Networking Permissions    | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet`  |
-| Deploy Private Endpoint - Private DNS A Contributor | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz`  |
+| Deploy Private Endpoint - Networking Permissions    | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **appropriate Landing Zone Subscription ID** |
+| Deploy Private Endpoint - Private DNS A Contributor | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **Connectivity Subscription ID** |
