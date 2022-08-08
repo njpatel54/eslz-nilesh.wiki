@@ -75,14 +75,15 @@ Here's an example of specifying a `mgRbacRoleDefinitions`:
 Here is the list of Custom Role Definitions defined in `./eslz/roles/.parameters/mgRoleDefinitions.json` file.
 
 
-| Custom Role Definition Name                         | Description                                                                                                            |
-| :---------------------------------------------------| :----------------------------------------------------------------------------------------------------------------------|
-| Network management (NetOps)                         | Platform-wide global connectivity management: Virtual networks, UDRs, NSGs, NVAs, VPN, Azure ExpressRoute, and others. |
-| Security operations (SecOps)                        | Security administrator role with a horizontal view across the entire Azure estate and the Azure Key Vault purge policy |
-| Application owners (DevOps/AppOps)                  | Contributor role granted for application/operations team at resource group level                                       |
-| Subscription owner                                  | Delegated role for subscription owner derived from subscription Owner role                                             |
-| Deploy Private Endpoint - Networking Permissions    | Allows you to configure virtual NIC representing Private Endpoint and link it to specific Virtual Network's subnet     |
-| Deploy Private Endpoint - Private DNS A Contributor | Allows you to manage DNS A records for Private Endpoint(s)                                                             |
+| Custom Role Definition Name                         |Description                                              |
+| :---------------------------------------------------| -----------------------------------------------------------------------------------------------------|
+| Network management (NetOps)  | Platform-wide global connectivity management: Virtual networks, UDRs, NSGs, NVAs, VPN, Azure ExpressRoute, and others. |
+| Security operations (SecOps) | Security administrator role with a horizontal view across the entire Azure estate and the Azure Key Vault purge policy |
+| Application owners (DevOps/AppOps) | Contributor role granted for application/operations team at resource group level                                 |
+| Subscription owner                 | Delegated role for subscription owner derived from subscription Owner role                                       |
+| Deploy Private Endpoint - Networking Permissions | Allows you to configure virtual NIC representing Private Endpoint and link it to specific Virtual Network's subnet |
+| Deploy Private Endpoint - Private DNS A Contributor | Allows you to manage DNS A records for Private Endpoint(s)                     |
+| Bastion Host Reader                                 | Allows you to Read Bastion Host(s)                                             |
 
 
 ## Role assignments considerations for Private Endpoints.
@@ -102,3 +103,16 @@ For example, if someone wants to create **Private Endpoint** in one of the **Lan
 | :---------------------------------------------------| :-------------------------------------------------------------------------------------------|
 | Deploy Private Endpoint - Networking Permissions    | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **appropriate Landing Zone Subscription ID** |
 | Deploy Private Endpoint - Private DNS A Contributor | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **Connectivity Subscription ID** |
+
+## Role assignments considerations for Bastion Host in Peered Hub-and-Spoke Environment.
+
+When VNet peering is configured, Azure Bastion can be deployed in hub-and-spoke or full-mesh topologies. Azure Bastion deployment is per virtual network, not per subscription/account or virtual machine. Once you provision the Azure Bastion service in your virtual network, the RDP/SSH experience is available to all your VMs in the same VNet and peered VNets. This means you can consolidate Bastion deployment to single VNet and still reach VMs deployed in a peered VNet, centralizing the overall deployment.
+
+Permissions required to RDP/SSH into your VMs using Bastion Host in Peered Hub-and-Spoke Environment ...
+
+- Ensure you have read access to both the target VM and the peered VNet.
+- Verify that you have read access to the following resources:
+    - Reader role on the virtual machine.
+    - Reader role on the NIC with private IP of the virtual machine.
+    - Reader role on the Azure Bastion resource.
+    - Reader role on the virtual network (for peered virtual networks).
