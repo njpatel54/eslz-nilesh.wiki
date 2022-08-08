@@ -116,3 +116,9 @@ Permissions required to RDP/SSH into your VMs using Bastion Host in Peered Hub-a
     - Reader role on the NIC with private IP of the virtual machine.
     - Reader role on the Azure Bastion resource.
     - Reader role on the virtual network (for peered virtual networks).
+
+For example, since our Bastion Hosts will be created in **Conectivity Subscription**, you need to assign this role as shown below.
+
+| Custom Role Definition  | Custom Role Assignment Scope                                                                |
+| :-----------------------| :-------------------------------------------------------------------------------------------|
+| Bastion Host Reader     | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **Connectivity Subscription ID** |
