@@ -103,6 +103,21 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
 ```
 </details>
 
+### Parameter values provided through GitHub Secrets in Workflow
+GitHub Workflow file - `.github/workflows/3-platform-vnets.yml`
+
+| Parameter Name                          | GitHub Secret Name                |
+| :---------------------------------------| :-------------------------------- |
+| `location`                              | `AZURE_LOCATION`                  |
+| `hubVnetSubscriptionId`                 | `AZURE_CONNSUBSCRIPTIONID`        |
+| `mgmtsubid`                             | `AZURE_MGMTSUBSCRIPTIONID`        |
+| `diagnosticWorkspaceId`                 | `AZURE_LAWORKSPACEID`             |
+| `diagnosticStorageAccountId`            | `AZURE_DIAGSTORAGEACCTID`         |
+| `diagnosticEventHubName`                | `AZURE_DIAGEHNAME`                |
+| `diagnosticEventHubAuthorizationRuleId` | `AZURE_DIAGEHAUTHRULEID`          |
+
+
+
 ### Tags
 
 `tags.json` is located at **./eslz/tags.json** and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.

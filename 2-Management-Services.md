@@ -26,6 +26,14 @@ Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 
 **Note** - The second Bicep parameter file that we will utilize (`./eslz/managementGroups/.parameters/parameters.json`) is to provide input through `Subscriptions` array.
 
+### Parameter values provided through GitHub Secrets in Workflow
+GitHub Workflow file - `.github/workflows/2-management-services.yml`
+
+| Parameter Name          | GitHub Secret Name                |
+| :-----------------------| :-------------------------------- |
+| `location`              | `AZURE_LOCATION`                  |
+| `mgmtsubid`             | `AZURE_MGMTSUBSCRIPTIONID`        |
+
 ### Tags
 
 `tags.json` is located at **./eslz/tags.json** and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
