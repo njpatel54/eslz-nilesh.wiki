@@ -18,6 +18,14 @@ Bicep parameters file - `./eslz/managementGroups/.parameters/parameters.json`
 | `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
 | `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
 
+### Parameter values provided through GitHub Secrets in Workflow
+GitHub Workflow file - `.github/workflows/1-management-groups.yml`
+
+| Parameter Name          | GitHub Secret Name                |
+| :-----------------------| :-------------------------------- |
+| `location`              | `AZURE_LOCATION`                  |
+| `tenantid`              | `AZURE_TENANTID`                  |
+
 ### This workflow carries out following tasks.
 
 1. [Create Management Groups](#1-create-management-groups)
