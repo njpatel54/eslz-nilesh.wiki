@@ -162,21 +162,22 @@ Here's an example of `tags.json` file:
 1. [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
 2. [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
 3. [Create Hub Virtual Network](#3-create-hub-virtual-network)
-4. [Create Spoke Resoruce Group(s)](#4-create-spoke-resoruce-groups)
-5. [Create Spoke Virtual Network(s)](#5-create-spoke-virtual-networks)
-6. [Create Public IP Address for Azure Firewall](#6-create-public-ip-address-for-azure-firewall)
-7. [Create Fireall Policy and Firewall Policy Rule Collection Groups](#7-create-fireall-policy-and-firewall-policy-rule-collection-groups)
-8. [Create Firewall](#8-create-firewall)
-9. [Create Public IP Address for Azure Bastion Host](#9-create-public-ip-address-for-azure-bastion-host)
-10. [Create Azure Bastion Host](#10-create-azure-bastion-host)
-11. [Create Resource Group for Private DNS Zones](#11-create-resource-group-for-private-dns-zones)
-12. [Create Private DNS Zones](#12-create-private-dns-zones)
-13. [Retrieve an existing Storage Account resource](#13-retrieve-an-existing-storage-account-resource)
-14. [Create Private Endpoint for Storage Account](#14-create-private-endpoint-for-storage-account)
-15. [Retrieve an existing Automation Account resource](#15-retrieve-an-existing-automation-account-resource)
-16. [Create Private Endpoint for Automation Account](#16-create-private-endpoint-for-automation-account)
-17. [Create Azure Monitor Private Link Scope](#17-create-azure-monitor-private-link-scope)
-18. [Create Private Endpoint for Azure Monitor Private Link Scope](#18-create-private-endpoint-for-azure-monitor-private-link-scope)
+4. [Attach NSG to AzureBastionSubnet](#4-attach-nsg-to-azurebastionsubnet)
+5. [Create Spoke Resoruce Group(s)](#5-create-spoke-resoruce-groups)
+6. [Create Spoke Virtual Network(s)](#6-create-spoke-virtual-networks)
+7. [Create Public IP Address for Azure Firewall](#7-create-public-ip-address-for-azure-firewall)
+8. [Create Fireall Policy and Firewall Policy Rule Collection Groups](#8-create-fireall-policy-and-firewall-policy-rule-collection-groups)
+9.  [Create Firewall](#9-create-firewall)
+10. [Create Public IP Address for Azure Bastion Host](#10-create-public-ip-address-for-azure-bastion-host)
+11. [Create Azure Bastion Host](#11-create-azure-bastion-host)
+11. [Create Resource Group for Private DNS Zones](#12-create-resource-group-for-private-dns-zones)
+13. [Create Private DNS Zones](#13-create-private-dns-zones)
+14. [Retrieve an existing Storage Account resource](#14-retrieve-an-existing-storage-account-resource)
+15. [Create Private Endpoint for Storage Account](#15-create-private-endpoint-for-storage-account)
+16. [Retrieve an existing Automation Account resource](#16-retrieve-an-existing-automation-account-resource)
+17. [Create Private Endpoint for Automation Account](#17-create-private-endpoint-for-automation-account)
+18. [Create Azure Monitor Private Link Scope](#18-create-azure-monitor-private-link-scope)
+19. [Create Private Endpoint for Azure Monitor Private Link Scope](#19-create-private-endpoint-for-azure-monitor-private-link-scope)
 
 ## 1. Create Hub Resoruce Group
 
@@ -526,7 +527,10 @@ Here's an example of specifying a `hubVnetSubnets`:
 
 </details>
 
-## 4. Create Spoke Resoruce Group(s)
+## 4. Attach NSG to AzureBastionSubnet
+
+
+## 5. Create Spoke Resoruce Group(s)
 
 **Module (spokeRg)** - This part of the Bicep code will create **Resrouce Group** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
 
@@ -542,7 +546,7 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 | :----------------| :------------------------------------------|
 | `subscriptionId` | `subscriptionId` of the spoke subscription |
 
-## 5. Create Spoke Virtual Network(s)
+## 6. Create Spoke Virtual Network(s)
 
 **Module (spokeVnet)** - This part of the Bicep code will create **Spoke Virtual Networks** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
 
@@ -782,7 +786,7 @@ Here's an example of specifying a `spokeVnets`:
 </details>
 
 
-## 6. Create Public IP Address for Azure Firewall
+## 7. Create Public IP Address for Azure Firewall
 
 **Module (afwPip)** - This part of the Bicep code will create **Public IP** for **Azure Firewall** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
 
@@ -856,7 +860,7 @@ Here's an example of specifying a `publicIPzones`:
 
 </details>
 
-## 7. Create Fireall Policy and Firewall Policy Rule Collection Groups
+## 8. Create Fireall Policy and Firewall Policy Rule Collection Groups
 
 **Module (afwp)** - This part of the Bicep code will create **Azure Firewall Policy**, **Rule Collection Group**,  **Rule Collections** and  **Rules** using `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups` parameters defined in `parameters.json` file.
 
@@ -1075,7 +1079,7 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 </details>
 
 
-## 8. Create Firewall
+## 9. Create Firewall
 
 **Module (afw)** - This part of the Bicep code will create **Azure Firewall** using `firewallSkuTier`, `firewallZones` and `firewallRoleAssignments` parameters defined in `parameters.json` file.
 
@@ -1172,7 +1176,7 @@ Following input parameters are using values from resource/module properties, mod
 | `firewallPolicyId`          | `afwp.outputs.resourceId`        | `resourceId` output of `afwp` module  |
 
 
-## 9. Create Public IP Address for Azure Bastion Host
+## 10. Create Public IP Address for Azure Bastion Host
 
 **Module (bhPip)** - This part of the Bicep code will create **Public IP** for **Azure Bastion Host** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
 
@@ -1182,7 +1186,7 @@ Following input parameters are using values from resource/module properties, mod
 
 For **Parameter Usage** and **Parameter JSON format**, refer to step [6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
 
-## 10. Create Azure Bastion Host
+## 11. Create Azure Bastion Host
 
 **Module (bas)** - This part of the Bicep code will create **Azure Bastion Host** using `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments` parameters defined in `parameters.json` file.
 
@@ -1273,7 +1277,7 @@ Following input parameters are using values from resource/module properties, mod
 | `azureBastionSubnetPublicIpId` | `bhPip.outputs.resourceId`   | `resourceId` output of `bhPip` module   |
 
 
-## 11. Create Resource Group for Private DNS Zones
+## 12. Create Resource Group for Private DNS Zones
 
 **Module (priDNSZonesRg)** - This part of the Bicep code will create **Resrouce Group** in **Connectivity Subscription** to host following resoruces.
 
@@ -1283,7 +1287,7 @@ Following input parameters are using values from resource/module properties, mod
 |:-----------------------|:-----------------------------------------------------------------------------|
 | priDNSZonesRg          | `./eslz//modules/resourceGroups/deploy.bicep`                                |
 
-## 12. Create Private DNS Zones
+## 13. Create Private DNS Zones
 
 **Module (priDNSZones)** - This part of the Bicep code will create **Private DNS Zones** to be used as centralized resource by each subscription when private endpoints gets created. It iterates over `privateDnsZones` parameter defined in `privateDNSZones.json` to create Private DNS Zones.
 
@@ -1313,13 +1317,13 @@ The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS 
 
     `var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)`
 
-## 13. Retrieve an existing Storage Account resource
+## 14. Retrieve an existing Storage Account resource
 
 **var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)**
 
 **Resource (sa)** - This part of the code retrieves existing **Storage Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
-## 14. Create Private Endpoint for Storage Account
+## 15. Create Private Endpoint for Storage Account
 
 **Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account (groupIds = `blob`). 
 
@@ -1343,11 +1347,11 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `sa.id`        | `resourceId` of `sa` resoruce         |
 
-## 15. Retrieve an existing Automation Account resource
+## 16. Retrieve an existing Automation Account resource
 
 **Resource (aa)** - This part of the code retrieves existing **Automation Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
-## 16. Create Private Endpoint for Automation Account
+## 17. Create Private Endpoint for Automation Account
 
 **Module (aaPe)** - This part of the Bicep code will create **Private Endpoint** for Automation Account (groupIds = `Webhook` & `DSCAndHybridWorker`). 
 
@@ -1371,7 +1375,7 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `aa.id`        | `resourceId` of `aa` resoruce         |
 
-## 17. Create Azure Monitor Private Link Scope
+## 18. Create Azure Monitor Private Link Scope
 
 **Module (ampls)** - This part of the Bicep code will create **Azure Monitor Private Link Scope** resource so set of Azure Monitor resources can be configured to be accessed through private endpoint.
 
@@ -1383,7 +1387,7 @@ An Azure Monitor Private Link connects a private endpoint to a set of Azure Moni
 
 
 
-## 18. Create Private Endpoint for Azure Monitor Private Link Scope
+## 19. Create Private Endpoint for Azure Monitor Private Link Scope
 
 **Module (amplsPe)** - This part of the Bicep code will create **Private Endpoint** for Azure Monitor Private Link Scope (groupIds = `azuremonitor`). 
 
