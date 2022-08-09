@@ -21,7 +21,7 @@ Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 | `eventHubs`                       | Azure of Event Hubs                                                                        |
 | `diagSettingName`                 | Diagnostic Settings Name                                                                   |  
 | `projowner`                       | Project Owner (e.g. `ccs`, `proj`)                                                         |
-| `opscope  `                       | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
+| `opscope`                         | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
 | `region`                          | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
 
 **Note** - The second Bicep parameter file that we will utilize (`./eslz/managementGroups/.parameters/parameters.json`) is to provide input through `Subscriptions` array.

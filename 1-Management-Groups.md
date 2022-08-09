@@ -15,7 +15,6 @@ Bicep parameters file - `./eslz/managementGroups/.parameters/parameters.json`
 | `requireAuthorizationForGroupCreation` | Indicates whether RBAC access is required upon group creation under the root Management Group. [More info](https://docs.microsoft.com/en-us/rest/api/managementgroups/hierarchy-settings/create-or-update?tabs=HTTP#request-body)                                                    |
 | `managementGroups`                     | Array of Management Groups hierarchy                                                                    |
 | `subscriptions`                        | Array of Platform Subscription IDs and corresponding Management Group                                   |
-| `tenantid`                             | Azure AD Tenant ID                                                                                      |
 | `mgRoleAssignments`                    | Array of Role Assignemnts to be created at Management Group scope                                       |
 | `subRoleAssignments`                   | Array of Role Assignemnts to be created at Subscription scope                                           |
 

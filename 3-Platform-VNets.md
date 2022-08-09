@@ -14,7 +14,6 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | :------------------------------------| :--------------------------------------------------------------------------------------------|
 | `hubNetworkSecurityGroups`           | Array of NSGs for Hub Virtual Network                                                        |
 | `hubVnetName`                        | Hub Virtual Network Name                                                                     |
-| `hubVnetSubscriptionId`              | `subscriptionId` of **Connectivity Subscription** where Hub Virtual Network will be created  |
 | `hubVnetAddressPrefixes`             | Array of Hub Virtual Network Address Prefixes                                                |
 | `hubVnetSubnets`                     | Array of Hub Virtual Network Subnets                                                         |
 | `spokeVnets`                         | Array of Spoke Virtual Network(s)                                                            |
@@ -356,25 +355,19 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
 
 ## 3. Create Hub Virtual Network
 
-**Module (hubVnet)** - This part of the Bicep code will create **Hub Virtual Network**. It iterates over `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, and `hubVnetSubnets` parameters defined in `parameters.json` to create Hub Virtual Network.
+**Module (hubVnet)** - This part of the Bicep code will create **Hub Virtual Network**. It iterates over `hubVnetName`, `hubVnetAddressPrefixes`, and `hubVnetSubnets` parameters defined in `parameters.json` to create Hub Virtual Network.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
 | hubVnet                | `./eslz/modules/network/virtualNetworks/deploy.bicep`                        |
 
-#### Parameter Usage: `hubVnetName`, `hubVnetSubscriptionId`, `hubVnetAddressPrefixes`, & `hubVnetSubnets`
+#### Parameter Usage: `hubVnetName`, `hubVnetAddressPrefixes`, & `hubVnetSubnets`
 
 The `hubVnetName` parameter accepts a string value containing Hub Virtual Network Name.
 
 | Name           | Description                     |
 | :--------------| :-------------------------------|
 | `hubVnetName`  | Name of the Hub Virtual Network |
-
-The `hubVnetSubscriptionId` parameter accepts a string value containing  `subscriptionId` of **Connectivity Subscription**.
-
-| Name                      | Description                                         |
-| :-------------------------| :-------------------------------------------------- |
-| `hubVnetSubscriptionId`   | `subscriptionId` of **Connectivity Subscription**   |
 
 The `hubVnetAddressPrefixes` parameter accepts an array of Hub Virtual Network Address Prefixes.
 
@@ -409,23 +402,6 @@ Here's an example of specifying a `hubVnetName`:
 </details>
 
 
-Here's an example of specifying a `hubVnetSubscriptionId`:
-
-**Important** 
-- `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
-
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-"hubVnetSubscriptionId": {
-    "value": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-}
-```
-
-</details>
-
 Here's an example of specifying a `hubVnetAddressPrefixes`:
 
 **Important** - `hubVnetAddressPrefixes` must be configured with appropriate Address Prefix for the Subnet.
@@ -448,9 +424,7 @@ Here's an example of specifying a `hubVnetAddressPrefixes`:
 Here's an example of specifying a `hubVnetSubnets`:
 
 **Important** 
-- `hubVnetSubscriptionId` must be configured with `subscriptionId` value of the **Connectivity Subscription**.
-- `hubVnetAddressPrefixes` must be configured with appropriate Address Prefix for the Subnet.
-- `networkSecurityGroupId` must be configured with appropriate `resourceId` of Network Security Group.
+- `addressPrefix` must be configured with appropriate Address Prefix for the Subnet.
 
 <details>
 
@@ -473,8 +447,7 @@ Here's an example of specifying a `hubVnetSubnets`:
         },
         {
             "name": "AzureBastionSubnet",
-            "addressPrefix": "xx.xx.xx.xx/xx",
-            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-css-prod-usva-abh"
+            "addressPrefix": "xx.xx.xx.xx/xx"
         },
         {
             "name": "snet-ccs-prod-usva-app",
@@ -1309,17 +1282,17 @@ The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS 
 
 #### Variables
 
-1. `vNets` variable is created using contnet from `'.parameters/parameters.json'` file.
+1. `params` variable is created using contnet from `'.parameters/parameters.json'` file.
 
-    `var vNets = json(loadTextContent('.parameters/parameters.json'))`
+    `var params = json(loadTextContent('.parameters/parameters.json'))`
 
 2. `spokeVNetsResourceIds` varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
 
-    `var spokeVNetsResourceIds = [for vNet in vNets.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]`
+    `var spokeVNetsResourceIds = [for vNet in params.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]`
 
 3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
 
-    `var hubVNetResourceId = [ resourceId(vNets.parameters.hubVnetSubscriptionId.value, vnetRgName, 'Microsoft.Network/virtualNetworks', vNets.parameters.hubVnetName.value) ]`
+    `var hubVNetResourceId = [ resourceId(hubVnetSubscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', params.parameters.hubVnetName.value) ]`
 
 4. `vNetResourceIds` varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
 
