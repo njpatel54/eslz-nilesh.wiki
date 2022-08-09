@@ -13,6 +13,13 @@ Bicep parameters file - `./eslz/roles/.parameters/mgRoleDefinitions.json`
 | :---------------------------------| :-----------------------------------------|
 | `mgRbacRoleDefinitions`           | Array of Custom RBAC role Definitions     |
 
+### Parameter values provided through GitHub Secrets in Workflow
+GitHub Workflow file - `.github/workflows/6-custom-role-definitions.yml`
+
+| Parameter Name                          | GitHub Secret Name                |
+| :---------------------------------------| :-------------------------------- |
+| `location`                              | `AZURE_LOCATION`                  |
+
 ### This workflow carries out following tasks.
 
 1. [Create Custom RBAC Role Definition(s) at Management Group Scope](#1-create-custom-rbac-role-definitions-at-management-group-scope)

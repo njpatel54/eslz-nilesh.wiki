@@ -15,6 +15,13 @@ Bicep parameters file - `./eslz/roles/.parameters/customRoleAssignments.json`
 | `subRoleAssignments`           | Array of Custom RBAC role Definitions    |
 | `rgRoleAssignments`           | Array of Custom RBAC role Definitions     |
 
+### Parameter values provided through GitHub Secrets in Workflow
+GitHub Workflow file - `.github/workflows/7-custom-role-assignments.yml`
+
+| Parameter Name                          | GitHub Secret Name                |
+| :---------------------------------------| :-------------------------------- |
+| `location`                              | `AZURE_LOCATION`                  |
+
 ### This workflow carries out following tasks.
 
 1. [Retrieve Custom Role Definition IDs](#1-retrieve-custom-role-definition-ids)

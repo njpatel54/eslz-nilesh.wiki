@@ -18,6 +18,14 @@
 
 Our **Custom Policy & Policy-Set Definitions** are created/saved at **Management Group (mg-A2g)**. So they can be assigned to resources within child management groups and all of its child resources. More info on [Definition Location](https://docs.microsoft.com/en-us/azure/governance/policy/concepts/scope#definition-location).
 
+### Parameter values provided through GitHub Secrets in Workflow
+GitHub Workflow file - `.github/workflows/4-platform-policy-definitions.yml`
+
+| Parameter Name                          | GitHub Secret Name                |
+| :---------------------------------------| :-------------------------------- |
+| `location`                              | `AZURE_LOCATION`                  |
+| `targetMgId`                            | `AZURE_MG_TOP`                    |
+
 ### Variables
 
 We are defining two variables.
