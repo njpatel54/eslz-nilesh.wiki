@@ -441,7 +441,7 @@ To achieve this, we need to carry out two tasks.
 1. [Retrieve relevant information](#1-retrieve-relevant-information)
 2. [Create GitHub Repository Secrets](#2-create-github-repository-secrets)
 
-### 1. Retrieve relevant information
+#### 1. Retrieve relevant information
 
 1. Log in to Azure Portal at https://portal.azure.us.
 
@@ -479,7 +479,7 @@ az eventhubs eventhub list --subscription $mgmtsubid --resource-group "rg-ccs-pr
 az eventhubs namespace authorization-rule list --subscription $mgmtsubid --namespace-name $(az eventhubs namespace list --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[].{Name:name}" -o tsv) --subscription $mgmtsubid --resource-group "rg-ccs-prod-usva-siem" --query "[?name=='RootManageSharedAccessKey'].{Id:id}" -o tsv
 ```
 
-### 2. Create GitHub Repository Secrets
+#### 2. Create GitHub Repository Secrets
 
 Create following GitHub repository secrets using values retrieved in previouse step.
 
