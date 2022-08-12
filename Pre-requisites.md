@@ -112,7 +112,6 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 | `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment         |
 | `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                    |
 | `AZURE_MG_TOP`              | mg-A2g                                                        | Top Level Management Group      |
-| `AZURE_RG`                  | Provide the name of the Resource Group                                           | To test `notScope` policy setting |                 
 | `AZURE_MGMTSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Management Subscription ID      |
 | `AZURE_CONNSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Connectivity Subscription ID    |
 | `AZURE_IDENSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Identity Subscription ID        |
