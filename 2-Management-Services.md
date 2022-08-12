@@ -408,6 +408,18 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
 
 
+## Steps to Run a GitHub Workflow 
+
+1. On GitHub.com, navigate to the main page of the repository.
+
+2. Under your repository name, click **Actions**.
+
+3. In the left sidebar, click on the workflow **1 - management group**.
+
+4. Above the list of workflow runs, select **Run workflow**.
+
+5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.
+
 ## Post deployment tasks - Create GitHub Repository Secrets
 
 We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resoruces to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resoruceId` to create GitHub repository secrets.
