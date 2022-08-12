@@ -98,7 +98,7 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 ## 4. Create GitHub Repository Secrets
 
-**Note** - You should have at least following subscriptions already created as a pre-requisite.
+**Note** - You should have at least following subscriptions already manually created as a pre-requisite.
 
 - Management Subscription
 - Connectivity Subscription
