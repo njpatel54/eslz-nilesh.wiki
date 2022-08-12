@@ -1423,7 +1423,7 @@ An Azure Monitor Private Link connects a private endpoint to a set of Azure Moni
 |:-----------------------|:-----------------------------------------------------------------------------|
 | amplsPe                | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
-### Private Endpoint details
+#### Private Endpoint details
 
 Key thing to note here is that we are creating **Priate Endpoint** in **Connectivity Subscription** utilizing local **Subnet** and **Private DNS Zones**.
 
