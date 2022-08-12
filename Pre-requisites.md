@@ -68,7 +68,7 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 5. Then go to **Roles and administrators** and select **Global Reader** role. 
 
-6. Click **Add assignments** and select `azure-eslz-deployer` to complete role assignment.
+6. Click **Add assignments** and select `azure-eslz-deployer` and click **Add** to complete role assignment.
 
     ![](./media/0-AAD-Reader-Role-Assignment.jpg)
 
