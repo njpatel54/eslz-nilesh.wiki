@@ -97,6 +97,7 @@ var customPolicySetDefinitions = [
 1. [Create Custom Policy Defintions](#1-create-custom-policy-defintions)
 2. [Create Custom Policy-Set Defintions](#2-create-custom-policy-set-defintions)
 
+
 ## 1. Create Custom Policy Defintions
 
 **Module (policyDefinitions)** - This part of the Bicep code will create Custom Policy Definitions. It iterates over `customPolicyDefinitions` variable defined in `./eslz/policy/customPolicyDefinition.bicep` file to create Custom Policy Definitions.

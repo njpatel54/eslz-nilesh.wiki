@@ -179,6 +179,8 @@ Here's an example of `tags.json` file:
 18. [Create Azure Monitor Private Link Scope](#18-create-azure-monitor-private-link-scope)
 19. [Create Private Endpoint for Azure Monitor Private Link Scope](#19-create-private-endpoint-for-azure-monitor-private-link-scope)
 
+## Each of the steps below describes parameter(s) that is/are relevant to that step. You must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
+
 ## 1. Create Hub Resoruce Group
 
 **Module (hubRg)** - This part of the Bicep code will create **Resrouce Group** in **Connectivity Subscription** to host following resoruces.
