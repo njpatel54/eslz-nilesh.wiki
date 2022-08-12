@@ -35,6 +35,9 @@ GitHub Workflow file - `.github/workflows/1-management-groups.yml`
 5. [Retrieve Tenant Root Management Group](#5-retrieve-tenant-root-management-group)
 6. [Configure Default Management Group Settings](#6-configure-default-management-group-settings)
 
+
+# Each of the steps below mentions parameters that is relevant to that step. Before running this workflow, you need to update each of the parameters with appropriate values to reflect your deplyment needs.
+
 ## 1. Create Management Groups
 
 **Module (mg)** - This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
@@ -116,9 +119,6 @@ Here's an example of specifying a `managementGroups`:
 ```
 
 </details>
-
-**Action** - Update `managementGroups` parameters in `parameters.json` file with appropriate values that reflects your deployment needs. 
-
 
 ## 2. Create Role Assignments for Management Groups
 
