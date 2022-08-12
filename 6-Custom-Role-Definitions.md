@@ -113,6 +113,7 @@ For example, if someone wants to create **Private Endpoint** in one of the **Lan
 
 ## Role assignments considerations for Bastion Host in Peered Hub-and-Spoke Environment.
 
+
 When VNet peering is configured, Azure Bastion can be deployed in hub-and-spoke or full-mesh topologies. Azure Bastion deployment is per virtual network, not per subscription/account or virtual machine. Once you provision the Azure Bastion service in your virtual network, the RDP/SSH experience is available to all your VMs in the same VNet and peered VNets. This means you can consolidate Bastion deployment to single VNet and still reach VMs deployed in a peered VNet, centralizing the overall deployment.
 
 Permissions required to RDP/SSH into your VMs using Bastion Host in Peered Hub-and-Spoke Environment ...
@@ -129,3 +130,15 @@ For example, since our Bastion Hosts will be created in **Conectivity Subscripti
 | Custom Role Definition  | Custom Role Assignment Scope                                                                |
 | :-----------------------| :-------------------------------------------------------------------------------------------|
 | Bastion Host Reader     | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **Connectivity Subscription ID** |
+
+### Steps to Run a GitHub Workflow 
+
+1. On GitHub.com, navigate to the main page of the repository.
+
+2. Under your repository name, click **Actions**.
+
+3. In the left sidebar, click on the workflow **6 - platform role definitions**.
+
+4. Above the list of workflow runs, select **Run workflow**.
+
+5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.

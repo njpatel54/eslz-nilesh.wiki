@@ -243,3 +243,21 @@ Here's an example of `rgRoleAssignments` parameter to create **Custom Role Assig
 }
 ```
 </details>
+
+
+
+
+
+
+
+### Steps to Run a GitHub Workflow 
+
+1. On GitHub.com, navigate to the main page of the repository.
+
+2. Under your repository name, click **Actions**.
+
+3. In the left sidebar, click on the workflow **7 - platform role assignments**.
+
+4. Above the list of workflow runs, select **Run workflow**.
+
+5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.

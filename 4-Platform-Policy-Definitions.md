@@ -113,3 +113,16 @@ var customPolicySetDefinitions = [
 | Module Symbolic Name   |  Module Template File                                                           |
 |:-----------------------|:--------------------------------------------------------------------------------|
 | policySetDefinitions   | `./eslz/modules/authorization/policySetDefinitions/managementGroup/deploy.bicep`|
+
+
+### Steps to Run a GitHub Workflow 
+
+1. On GitHub.com, navigate to the main page of the repository.
+
+2. Under your repository name, click **Actions**.
+
+3. In the left sidebar, click on the workflow **4 - platform policy definitions**.
+
+4. Above the list of workflow runs, select **Run workflow**.
+
+5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.
