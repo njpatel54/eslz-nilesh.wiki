@@ -66,6 +66,9 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 3. Run Script **deploy-aadprereqs.ps1**
 
+4. Once the script runs successfully, grant `azure-eslz-deployer` service principal AAD Reader role assignment. 
+
+    ![](./media/0-AAD-Reader-Role-Assignment.jpg)
 
 ### Generate a client Secret for the **azure-entlz-deployer** account in the App Registrations blade.  
 
