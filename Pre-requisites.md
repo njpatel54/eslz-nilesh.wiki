@@ -17,8 +17,10 @@ You can use either Bash (CLI) or PowerShell to create the roleAssignment for the
 az login
 
 #assign Owner role to Tenant root scope  ("/") as a Owner (gets object Id of the current user (az login))
-az role assignment create --scope '/'  --role 'Owner' --assignee-object-id $(az ad signed-in-user show --query id --output tsv)
+az role assignment create --scope '/' --role 'Owner' --assignee-object-id $(az ad signed-in-user show --query id --output tsv)
 ```
+
+**Note** - It might take few minutes to recognize your role assignment.
 
 Following steps needs to be carried out.
 
