@@ -414,11 +414,13 @@ Following input parameters are using values from resource/module properties, mod
 
 ## Steps to Run a GitHub Workflow 
 
+### Important - Before running this workflow, make sure you have made/saved all relevant parameters updates. 
+
 1. On GitHub.com, navigate to the main page of the repository.
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **1 - management group**.
+3. In the left sidebar, click on the workflow **2 - management services**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 
