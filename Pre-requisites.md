@@ -6,8 +6,8 @@ Deployment can bootstrap an entire Azure tenant without any infrastructure depen
 To achieve this following is required:
 
 *   A user that is **Global Administrator** in the Azure Active Directory
-*   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope (This is covered in **step 2** below)
-*   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
+*   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope (This is covered in **step 1** below)
+*   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment) (This is covered in **step 2** below)
 
 Following steps needs to be carried out.
 
