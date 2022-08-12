@@ -420,6 +420,7 @@ Following input parameters are using values from resource/module properties, mod
 
 5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.
 
+
 ## Post deployment tasks - Create GitHub Repository Secrets
 
 We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resoruces to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resoruceId` to create GitHub repository secrets.
