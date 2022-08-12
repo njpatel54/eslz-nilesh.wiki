@@ -60,6 +60,8 @@ Here's an example of `tags.json` file:
 ```
 </details>
 
+**Action** Update `tags.json` file with appropriate names/values to reflect your deplyment needs.
+
 ### Variables
 
 1. `tags` variable is created using contnet from `tag.json` file.
