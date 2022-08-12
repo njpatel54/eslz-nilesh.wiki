@@ -9,7 +9,7 @@ To achieve this following is required:
 *   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope
 *   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
 
-If you don't have `owner` role at tenant root scope, grant Access to the User at tenant root scope “/” to deploy Enterprise-Scale
+If you don't have `owner` role at tenant root scope, grant Access to the User at tenant root scope “/” to deploy code.
 You can use either Bash (CLI) or PowerShell to create the roleAssignment for the current user – or a dedicated user – that will do the deployment.
 
 ```powershell
