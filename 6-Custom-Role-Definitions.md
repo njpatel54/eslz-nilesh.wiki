@@ -20,11 +20,17 @@ GitHub Workflow file - `.github/workflows/6-custom-role-definitions.yml`
 | :---------------------------------------| :-------------------------------- |
 | `location`                              | `AZURE_LOCATION`                  |
 
-### This workflow carries out following tasks.
+## This workflow carries out following tasks.
 
 1. [Create Custom RBAC Role Definition(s) at Management Group Scope](#1-create-custom-rbac-role-definitions-at-management-group-scope)
 
-## 1. Create Custom RBAC Role Definition(s) at Management Group Scope
+
+## Steps to Run a GitHub Workflow 
+
+1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
+
+
+### 1. Create Custom RBAC Role Definition(s) at Management Group Scope
 
 **Module (mgCustomRbac)** - This part of the Bicep code will create Custom Role Definitions. It iterates over `mgRbacRoleDefinitions` variable defined in `./eslz/roles/.parameters/mgRoleDefinitions.json` file to create Custom Role Definitions.
 
@@ -93,7 +99,7 @@ Here is the list of Custom Role Definitions defined in `./eslz/roles/.parameters
 | Bastion Host Reader                                 | Allows you to Read Bastion Host(s)                                             |
 
 
-## Role assignments considerations for Private Endpoints.
+### Role assignments considerations for Private Endpoints.
 
 - Private DNS Zones are created in Connectivity Subscription. DNS A record for Private Endpoints will be created in these zones.
 
@@ -111,7 +117,7 @@ For example, if someone wants to create **Private Endpoint** in one of the **Lan
 | Deploy Private Endpoint - Networking Permissions    | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **appropriate Landing Zone Subscription ID** |
 | Deploy Private Endpoint - Private DNS A Contributor | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **Connectivity Subscription ID** |
 
-## Role assignments considerations for Bastion Host in Peered Hub-and-Spoke Environment.
+### Role assignments considerations for Bastion Host in Peered Hub-and-Spoke Environment.
 
 
 When VNet peering is configured, Azure Bastion can be deployed in hub-and-spoke or full-mesh topologies. Azure Bastion deployment is per virtual network, not per subscription/account or virtual machine. Once you provision the Azure Bastion service in your virtual network, the RDP/SSH experience is available to all your VMs in the same VNet and peered VNets. This means you can consolidate Bastion deployment to single VNet and still reach VMs deployed in a peered VNet, centralizing the overall deployment.

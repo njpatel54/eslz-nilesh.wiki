@@ -22,12 +22,16 @@ GitHub Workflow file - `.github/workflows/7-custom-role-assignments.yml`
 | :---------------------------------------| :-------------------------------- |
 | `location`                              | `AZURE_LOCATION`                  |
 
-### This workflow carries out following tasks.
+## This workflow carries out following tasks.
 
 1. [Retrieve Custom Role Definition IDs](#1-retrieve-custom-role-definition-ids)
 2. [Create Role Assignments at Management Group Scope](#2-create-role-assignments-at-management-group-scope)
 3. [Create Role Assignments at Subscription Scope](#3-create-role-assignments-at-subscription-scope)
 4. [Create Role Assignments at Resource Group Scope](#4-create-role-assignments-at-resource-group-scope)
+
+## Steps to Run a GitHub Workflow 
+
+1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
 
 ### 1. Retrieve Custom Role Definition IDs
 
