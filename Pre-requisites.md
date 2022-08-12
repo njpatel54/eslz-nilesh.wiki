@@ -40,7 +40,7 @@ az login
 az role assignment create --scope '/' --role 'Owner' --assignee-object-id $(az ad signed-in-user show --query id --output tsv)
 ```
 
-**Note** - It might take few minutes to recognize your role assignment.
+**Important** - It might take few minutes to recognize your role assignment.
 
 ## 3. Configure Azure Active Directory (AAD) Pre-requisites
 Azure Active Directory (AAD) pre-requisites items including Groups, Service Principal and Role Assignments are required to perform subsequent deployment steps.  This step is intended to be executed **one time** on first deployment.  It is packaged as a single PowerShell script (**deploy-aadprereqs.ps1**) and intended to be executed interactively from a PowerShell instance with access to the management plane of target Azure environment.  
@@ -64,7 +64,11 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 3. Run Script **deploy-aadprereqs.ps1**
 
-4. Once the script runs successfully, grant `azure-eslz-deployer` service principal AAD `Global Reader` role assignment. Open **Azure Active Directory** --> **Roles and administrators** --> Select **Global Reader**. Then click **Add assignments** and select `azure-eslz-deployer` to complete role assignment.
+4. Once the script runs successfully, grant `azure-eslz-deployer` service principal Azure AD `Global Reader` role assignment. To do that, open **Azure Active Directory**.
+
+5. Then go to **Roles and administrators** and select **Global Reader** role. 
+
+6. Click **Add assignments** and select `azure-eslz-deployer` to complete role assignment.
 
     ![](./media/0-AAD-Reader-Role-Assignment.jpg)
 
