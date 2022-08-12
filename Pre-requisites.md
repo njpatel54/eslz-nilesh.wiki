@@ -12,13 +12,13 @@ To achieve this following is required:
 If you don't have `owner` role at tenant root scope, grant Access to the User at tenant root scope “/” to deploy Enterprise-Scale
 You can use either Bash (CLI) or PowerShell to create the roleAssignment for the current user – or a dedicated user – that will do the deployment.
 
-'''powershell
+```powershell
 #sign  into AZ CLI, this will redirect you to a web browser for authentication, if required
 az login
 
 #assign Owner role to Tenant root scope  ("/") as a Owner (gets object Id of the current user (az login))
 az role assignment create --scope '/'  --role 'Owner' --assignee-object-id $(az ad signed-in-user show --query id --output tsv)
-'''
+```
 
 Following steps needs to be carried out.
 
