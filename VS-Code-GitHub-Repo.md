@@ -15,18 +15,17 @@
 
     ![](./media/github/0-create-repo-1.jpg)
 
-2. Type a short, memorable name for your repository. For example, **eslz-a2g**.
+2. Select **Owner** and then provide a short, memorable **Repository name**. For example, **eslz-a2g**.
 
-
-3. Optionally, add a description of your repository. For example, "My first repository on GitHub."
+3. Optionally, add a **Description** of your repository. For example, "This is my repo"
 
 4. Choose a repository visibility. 
 
-5. Select Initialize this repository with a README.
+5. Under **Initialize this repository with:** select **Adda READEME f ile** .
 
     ![](./media/github/0-create-repo-2.jpg)
 
-6. Click Create repository.
+6. Click **Create repository**.
 
 ### 3. Clone GitHub Repository
 
