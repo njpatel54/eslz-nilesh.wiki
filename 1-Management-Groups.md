@@ -55,7 +55,7 @@ The `managementGroups` parameter accepts a JSON Array containing the Management 
 
 
 **Important** 
-- `parentId` must be configured with ID of default **Tenant Root Group** management group. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.)
+- `parentId` must be configured with ID of default **Tenant Root Group** management group. To retrieve this value, go to **Management Groups** and copy value of **ID** property for **Tenant Root Group**. (Note - In some organiztion this default **Tenant Root Group** may have been renamed.) 
 
 Here's an example of specifying a `managementGroups`:
 
@@ -116,6 +116,10 @@ Here's an example of specifying a `managementGroups`:
 ```
 
 </details>
+
+
+**Action** - Update `managementGroups` parameters in `parameters.json` file with appropriate values that reflects your deployment needs. 
+
 
 ## 2. Create Role Assignments for Management Groups
 
