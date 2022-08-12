@@ -117,7 +117,6 @@ Here's an example of specifying a `managementGroups`:
 
 </details>
 
-
 **Action** - Update `managementGroups` parameters in `parameters.json` file with appropriate values that reflects your deployment needs. 
 
 
