@@ -1,7 +1,7 @@
 # Wiki content
 
 ### Deployment Guide
-  * [VS Code - GitHub Repo](https://github.com/njpatel54/eslz-nilesh/VS-Code-GitHub-Repo)
+  * [VS Code - GitHub Repo](https://github.com/njpatel54/eslz-nilesh/wiki/VS-Code-GitHub-Repo)
   * [Pre-requisites](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites)
   * [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups)
   * [2 - Management Services](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services)
