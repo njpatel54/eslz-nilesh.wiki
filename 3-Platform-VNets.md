@@ -144,6 +144,8 @@ Here's an example of `tags.json` file:
 ```
 </details>
 
+**Action** Update `tags.json` file with appropriate names/values to reflect your deplyment needs.
+
 ### Variables
 
 1. `tags` variable is created using contnet from `tag.json` file.
@@ -154,7 +156,7 @@ Here's an example of `tags.json` file:
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
-### This workflow carries out following tasks.
+## This workflow carries out following tasks.
 
 **Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#post-deployment-tasks---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 

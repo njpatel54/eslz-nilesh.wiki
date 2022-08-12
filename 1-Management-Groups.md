@@ -26,7 +26,7 @@ GitHub Workflow file - `.github/workflows/1-management-groups.yml`
 | `location`              | `AZURE_LOCATION`                  |
 | `tenantid`              | `AZURE_TENANTID`                  |
 
-### This workflow carries out following tasks.
+## This workflow carries out following tasks.
 
 1. [Create Management Groups](#1-create-management-groups)
 2. [Create Role Assignments for Management Groups](#2-create-role-assignments-for-management-groups)
