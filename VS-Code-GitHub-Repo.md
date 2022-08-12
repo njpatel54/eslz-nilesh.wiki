@@ -7,7 +7,15 @@
 
 ### 1. Download/Configure VS Code & Extensions
 
-- Download/Install Visual Studio Code from [here.](https://code.visualstudio.com/)
+1. Download/Install Visual Studio Code from [here.](https://code.visualstudio.com/)
+
+2. Download/Install **Bicep extension for Visual Studio code** from [here.](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-bicep)
+
+3. Download/Install **Azure Cli** from [here.](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli )
+
+4. Launch new **Terminal** windows in VS Code and **Install Bicep** using following command.
+    
+    `az bicep install`
 
 ### 2. Create GitHub Repository
 
