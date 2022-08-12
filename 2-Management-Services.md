@@ -109,7 +109,7 @@ Here's an example of `tags.json` file:
 |:-----------------------|:-----------------------------------------------------------------------------|
 | siem_rg                | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
 
-## 2. Create Log Analytics Workspace for Azure Sentinel
+### 2. Create Log Analytics Workspace for Azure Sentinel
 
 **Module (logaSentinel)** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
@@ -147,7 +147,7 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
 
 </details>
 
-## 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
+### 3. Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection
 
 **Module (loga)** - This part of the Bicep code will create Log Analytics Workspace for resource Diagnostics Settings Logs. It iterates over `logaGallerySolutions` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
@@ -235,7 +235,7 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 </details>
 
-## 4. Create Storage Account
+### 4. Create Storage Account
 
 **Module (sa)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
 
@@ -270,7 +270,7 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------| :------------------------------- |:------------------------------------- |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
-## 5. Create Event Hub Namespace and Event Hub
+### 5. Create Event Hub Namespace and Event Hub
 
 **Module (eh)** - This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
 
@@ -371,7 +371,7 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticStorageAccountId`    | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
-## 6. Create Automation Account and link it to Log Analytics Workspace
+### 6. Create Automation Account and link it to Log Analytics Workspace
 
 **Module (aa)** - This part of the Bicep code will create Automation Account and link it to link it to Log Analytics Workspace. 
 
@@ -390,7 +390,7 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')` | Retrieving resourceId using `resourceId` function    |
 
 
-## 7. Configure Diagnostics Settings for Subscriptions
+### 7. Configure Diagnostics Settings for Subscriptions
 
 **Module (subDiagSettings)** - This part of the Bicep code will create Diagnostics Settings for Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to create Diagnostics Settings.
 
@@ -412,7 +412,7 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
 
 
-## Steps to Run a GitHub Workflow 
+### Steps to Run a GitHub Workflow 
 
 ### Important - Before running this workflow, make sure you have made all relevant parameters updates. 
 
@@ -427,7 +427,7 @@ Following input parameters are using values from resource/module properties, mod
 5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.
 
 
-## Post deployment tasks - Create GitHub Repository Secrets
+### Post deployment tasks - Create GitHub Repository Secrets
 
 We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resoruces to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resoruceId` to create GitHub repository secrets.
 
