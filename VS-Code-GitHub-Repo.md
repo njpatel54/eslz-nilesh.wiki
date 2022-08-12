@@ -13,7 +13,7 @@
 
 3. Download/Install **Azure Cli** from [here.](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli )
 
-4. Launch new **Terminal** windows in VS Code and **Install Bicep** using following command.
+4. Launch **VS Code** and in **Terminal** windows type following command to **Install Bicep**.
     
     `az bicep install`
 
