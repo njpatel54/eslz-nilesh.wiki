@@ -359,3 +359,5 @@ Here's an example of specifying `requireAuthorizationForGroupCreation`:
 ```
 
 </details>
+
+## Steps to execute GitHub Workflow 
