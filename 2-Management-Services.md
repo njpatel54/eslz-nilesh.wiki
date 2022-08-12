@@ -73,7 +73,7 @@ Here's an example of `tags.json` file:
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
  
-### This workflow carries out following tasks.
+## This workflow carries out following tasks.
 
 1. [Create Resoruce Group](#1-create-resoruce-group)
 2. [Create Log Analytics Workspace for Azure Sentinel](#2-create-log-analytics-workspace-for-azure-sentinel)
@@ -83,18 +83,18 @@ Here's an example of `tags.json` file:
 6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
 7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
 
-### Steps to Run a GitHub Workflow 
+## Steps to Run a GitHub Workflow 
 
 1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
 
-### Critical Post deployment tasks.
+## Critical Post deployment tasks.
 
 1. [Post deployment tasks - Create GitHub Repository Secrets](#post-deployment-tasks---create-github-repository-secrets)
 
 
 ## If any steps below describes parameter(s) that is/are relevant to that step then you must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
 
-## 1. Create Resoruce Group
+### 1. Create Resoruce Group
 
 **Module (siem_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
 
