@@ -92,7 +92,7 @@ Here's an example of `tags.json` file:
 1. [Post deployment tasks - Create GitHub Repository Secrets](#post-deployment-tasks---create-github-repository-secrets)
 
 
-## If any steps below describes parameter(s) that is/are relevant to that step then you must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
+### If any steps below describes parameter(s) that is/are relevant to that step then you must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
 
 ### 1. Create Resoruce Group
 
