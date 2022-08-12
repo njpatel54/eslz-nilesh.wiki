@@ -35,10 +35,13 @@ GitHub Workflow file - `.github/workflows/1-management-groups.yml`
 5. [Retrieve Tenant Root Management Group](#5-retrieve-tenant-root-management-group)
 6. [Configure Default Management Group Settings](#6-configure-default-management-group-settings)
 
+## Steps to Run a GitHub Workflow 
+
+1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
 
 ## If any steps below describes parameter(s) that is/are relevant to that step then you must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
 
-## 1. Create Management Groups
+### 1. Create Management Groups
 
 **Module (mg)** - This part of the Bicep code iterates over `managementGroups` parameter defined in `parameters.json` to create Management Groups hierarchy.
 
@@ -120,7 +123,7 @@ Here's an example of specifying a `managementGroups`:
 
 </details>
 
-## 2. Create Role Assignments for Management Groups
+### 2. Create Role Assignments for Management Groups
 
 **Module (mgRbac)** - This part of the Bicep code iterates over `mgRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Management Group scope.
 
@@ -171,7 +174,7 @@ Here's an example of specifying a `mgRoleAssignments`:
 
 </details>
 
-## 3. Move Subscriptions to Management Groups
+### 3. Move Subscriptions to Management Groups
 
 **Module (moveSubs)** - This part of the Bicep code iterates over `subscriptions` parameter defined in `parameters.json` to move Subscription(s) under defined Management Group.
 
@@ -230,7 +233,7 @@ Here's an example of specifying a `subscriptions`:
 
 </details>
 
-## 4. Create Role Assignments for Subscriptions
+### 4. Create Role Assignments for Subscriptions
 
 **Module (subRbac)** - This part of the Bicep code iterates over `subRoleAssignments` parameter defined in `parameters.json` to create Role Assignments at Subscription scope.
 
@@ -310,11 +313,11 @@ Here's an example of specifying a `subRoleAssignments`:
 
 </details>
 
-## 5. Retrieve Tenant Root Management Group
+### 5. Retrieve Tenant Root Management Group
 
 **Resource (rootmg)** - This part of the code retrieves default **Tenant Root Group** management group resource. This will be used in next step to define Default Management Group Settings.
 
-## 6. Configure Default Management Group Settings
+### 6. Configure Default Management Group Settings
 
 **Resource (mgSettings)** - This part of the code configures Default Management Group Settings. 
 
@@ -360,7 +363,7 @@ Here's an example of specifying `requireAuthorizationForGroupCreation`:
 
 </details>
 
-## Steps to Run a GitHub Workflow 
+### Steps to Run a GitHub Workflow 
 
 1. On GitHub.com, navigate to the main page of the repository.
 
