@@ -85,8 +85,8 @@ Here's an example of `tags.json` file:
 
 ## Steps to Run a GitHub Workflow 
 
-    [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
-    
+1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
+
 ### Critical Post deployment tasks.
 
 1. [Post deployment tasks - Create GitHub Repository Secrets](#post-deployment-tasks---create-github-repository-secrets)
