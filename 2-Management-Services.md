@@ -83,7 +83,7 @@ Here's an example of `tags.json` file:
 6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
 7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
 
-## Steps to Run a GitHub Workflow 
+### Steps to Run a GitHub Workflow 
 
 1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
 
