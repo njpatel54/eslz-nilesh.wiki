@@ -37,4 +37,25 @@
 
 ### 3. Clone GitHub Repository
 
+When you create a repository on GitHub.com, it exists as a remote repository. You can clone your repository to create a local copy on your computer and sync between the two locations.
+
+1. On GitHub.com, navigate to the main page of the repository (e.g. https://github.com/njpatel54/eslz-nilesh)
+
+2. Above the list of files, click  Code.
+
+3. Copy the URL for the repository.
+
+    To clone the repository using HTTPS, under "HTTPS", click .
+
+    ![](./media/github/0-clone-repo-1.jpg)
+
+4. Open Git Bash.
+
+5. Change the current working directory to the location where you want the cloned directory.
+
+6. Type git clone, and then paste the URL you copied earlier.
+
+7. Press Enter to create your local clone.
+
+
 ### 4. VS Code - Make updates and push changes to GitHub Repo
