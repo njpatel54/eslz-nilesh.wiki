@@ -112,15 +112,12 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 | `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment         |
 | `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                    |
 | `AZURE_MG_TOP`              | mg-A2g                                                        | Top Level Management Group      |
-| `AZURE_RG`                  | Resource Group Name                                           | To test notScope policy setting |                 
+| `AZURE_RG`                  | Resource Group Name                                           | To test `notScope` policy setting |                 
 | `AZURE_MGMTSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Management Subscription ID      |
 | `AZURE_CONNSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Connectivity Subscription ID    |
 | `AZURE_IDENSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Identity Subscription ID        |
 | `AZURE_SANDSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Sandbox Subscription ID         |
 | `AZURE_SSVCSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Shared Services Subscription ID |
-| `AZURE_LZ01SUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Landing Zone Subscription ID    |
-
-
 
 
 ### Steps to create GitHub Repository Secrets. 
