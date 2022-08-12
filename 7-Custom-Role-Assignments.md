@@ -29,7 +29,7 @@ GitHub Workflow file - `.github/workflows/7-custom-role-assignments.yml`
 3. [Create Role Assignments at Subscription Scope](#3-create-role-assignments-at-subscription-scope)
 4. [Create Role Assignments at Resource Group Scope](#4-create-role-assignments-at-resource-group-scope)
 
-## 1. Retrieve Custom Role Definition IDs
+### 1. Retrieve Custom Role Definition IDs
 
 Retrieve custom Role Definition IDs by running following command. These role definition IDs will be used to perform role assignments later in this guide.
 
@@ -39,7 +39,7 @@ In this example, we are retrieving **Custom Role Definitions** from `mg-A2g` Man
 az role definition list --custom-role-only true --scope "/providers/Microsoft.Management/managementGroups/mg-A2g" --query "[].{ID:id, RoleName:roleName, Name:name, RoleType:roleType}" -o table
 ```
 
-## 2. Create Role Assignments at Management Group Scope
+### 2. Create Role Assignments at Management Group Scope
 
 **Module (mgRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `mgRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
 
@@ -90,7 +90,7 @@ Here's an example of `mgRoleAssignments` parameter to create **Custom Role Assig
 </details>
 
 
-## 3. Create Role Assignments at Subscription Scope
+### 3. Create Role Assignments at Subscription Scope
 
 **Module (subRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `subRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
 
@@ -166,7 +166,7 @@ Here's an example of `subRoleAssignments` parameter to create **Custom Role Assi
 </details>
 
 
-## 4. Create Role Assignments at Resource Group Scope
+### 4. Create Role Assignments at Resource Group Scope
 
 **Module (rgRbac)** - This part of the Bicep code will create **Custom Role Assignments** at **Management Group (mg-A2g)** scope. It iterates over `rgRoleAssignments` parameter defined in `customRoleAssignments.json` file to create Custom Role Assignments.
 
@@ -251,6 +251,8 @@ Here's an example of `rgRoleAssignments` parameter to create **Custom Role Assig
 
 
 ### Steps to Run a GitHub Workflow 
+
+**Important** - Before running this workflow, make sure you have made all relevant parameters updates. 
 
 1. On GitHub.com, navigate to the main page of the repository.
 

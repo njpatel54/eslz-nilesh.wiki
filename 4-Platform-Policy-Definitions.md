@@ -92,13 +92,16 @@ var customPolicySetDefinitions = [
 ```
 </details>
 
-### This workflow carries out following tasks.
+## This workflow carries out following tasks.
 
 1. [Create Custom Policy Defintions](#1-create-custom-policy-defintions)
 2. [Create Custom Policy-Set Defintions](#2-create-custom-policy-set-defintions)
 
+## Steps to Run a GitHub Workflow 
 
-## 1. Create Custom Policy Defintions
+1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
+
+### 1. Create Custom Policy Defintions
 
 **Module (policyDefinitions)** - This part of the Bicep code will create Custom Policy Definitions. It iterates over `customPolicyDefinitions` variable defined in `./eslz/policy/customPolicyDefinition.bicep` file to create Custom Policy Definitions.
 
@@ -106,7 +109,7 @@ var customPolicySetDefinitions = [
 |:-----------------------|:--------------------------------------------------------------------------------|
 | policyDefinitions      | `./eslz/modules/authorization/policyDefinitions/managementGroup/deploy.bicep`   |
 
-## 2. Create Custom Policy-Set Defintions
+### 2. Create Custom Policy-Set Defintions
 
 **Module (policySetDefinitions)** - This part of the Bicep code will Custom Policy-Set Definitions. It iterates over `customPolicySetDefinitions` variable defined in `./eslz/policy/customPolicyDefinition.bicep` file to create Custom Policy-Set Definitions.
 
@@ -116,6 +119,8 @@ var customPolicySetDefinitions = [
 
 
 ### Steps to Run a GitHub Workflow 
+
+**Important** - Before running this workflow, make sure you have made all relevant parameters updates. 
 
 1. On GitHub.com, navigate to the main page of the repository.
 

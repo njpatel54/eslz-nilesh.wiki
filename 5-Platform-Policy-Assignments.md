@@ -27,13 +27,18 @@ Bicep parameters file - `./eslz/policy/.parameters/rg.policy.assignment.paramete
 | :-------------------------------| :--------------------------------------------------------------------------------------------|
 | `rgPolicyAssignments`           | Array of individual Policy & Policy-Set assignment configurations at Resource Group scope    |
 
-### This workflow carries out following tasks.
+## This workflow carries out following tasks.
 
 1. [Create Policy Assignment at Management Group Scope](#1-create-policy-assignment-at-management-group-scope)
 2. [Create Policy Assignment at Subscription Scope](#2-create-policy-assignment-at-subscription-scope)
 3. [Create Policy Assignment at Resource Group Scope](#3-create-policy-assignment-at-resource-group-scope)
 
-## 1. Create Policy Assignment at Management Group Scope
+## Steps to Run a GitHub Workflow 
+
+1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
+
+
+### 1. Create Policy Assignment at Management Group Scope
 
 **Module (policyAssignment_mg)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Management Group (mg-A2g)** scope. It iterates over `mgPolicyAssignments` parameter defined in `mg.policy.assignment.parameters.json` file to create Custom Policy & Policy-Set Assignments.
 
@@ -123,7 +128,7 @@ Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy-S
 ```
 </details>
 
-## 2. Create Policy Assignment at Subscription Scope
+### 2. Create Policy Assignment at Subscription Scope
 
 **Module (policyAssignment_sub)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Subscription** scope. It iterates over `subPolicyAssignments` parameter defined in `sub.policy.assignment.parameters.json` file to create Custom Policy & Policy-Set Assignments.
 
@@ -214,7 +219,7 @@ Here's an example of `subPolicyAssignments` parameter to **assign Custom Policy-
 ```
 </details>
 
-## 3. Create Policy Assignment at Resource Group Scope
+### 3. Create Policy Assignment at Resource Group Scope
 
 **Module (policyAssignment_rg)** - This part of the Bicep code will create Custom Policy & Policy-Set Assignments at **Subscription** scope. It iterates over `rgPolicyAssignments` parameter defined in `rg.policy.assignment.parameters.json` file to create Custom Policy & Policy-Set Assignments.
 
@@ -308,6 +313,8 @@ Here's an example of `rgPolicyAssignments` parameter to **assign Custom Policy-S
 </details>
 
 ### Steps to Run a GitHub Workflow 
+
+**Important** - Before running this workflow, make sure you have made all relevant parameters updates. 
 
 1. On GitHub.com, navigate to the main page of the repository.
 
