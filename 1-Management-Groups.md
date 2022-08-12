@@ -36,7 +36,7 @@ GitHub Workflow file - `.github/workflows/1-management-groups.yml`
 6. [Configure Default Management Group Settings](#6-configure-default-management-group-settings)
 
 
-## Each of the steps below describes parameter(s) that is/are relevant to that step. You must update each of the parameter(s) with appropriate values to reflect your deplyment needs.
+## Each of the steps below describes parameter(s) that is/are relevant to that step. You must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
 
 ## 1. Create Management Groups
 
