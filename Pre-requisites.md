@@ -29,7 +29,7 @@ Following steps needs to be carried out.
 
 ## 2 `Owner` Role Assignment at tenant Root Scope (if not already configured)
 
-If you don't have `owner` role at tenant root scope, grant Access to the User at tenant root scope “/” to deploy code.
+If account running these steps don't have `owner` role at tenant root scope (`/`) then run following commands to grant that access.
 You can use either Bash (CLI) or PowerShell to create the roleAssignment for the current user – or a dedicated user – that will do the deployment.
 
 ```powershell
