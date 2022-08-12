@@ -29,8 +29,8 @@ Following steps needs to be carried out.
 
 ## 2 `Owner` Role Assignment at tenant Root Scope (if not already configured)
 
-If account running these steps don't have `owner` role at tenant root scope (`/`) then run following commands to grant that access.
-You can use either Bash (CLI) or PowerShell to create the roleAssignment for the current user – or a dedicated user – that will do the deployment.
+If account running these steps don't have `owner` role at tenant root scope ("/") then run following commands to grant that access.
+You can use either Bash (CLI) or PowerShell to create the roleAssignment for the current user who will do the deployment.
 
 ```powershell
 #sign  into AZ CLI, this will redirect you to a web browser for authentication, if required
