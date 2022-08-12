@@ -9,6 +9,28 @@ To achieve this following is required:
 *   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope
 *   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
 
+
+
+Following steps needs to be carried out.
+
+1. [Elevate Access to manage Azure resources in the directory](#1-elevate-access-to-manage-azure-resources-in-the-directory)
+2. [`Owner` Role Assignment at tenant Root Scope (if not already configured)](#2-owner-role-assignment-at-tenant-root-scope-if-not-already-configured)
+3. [Configure Azure Active Directory (AAD) Pre-requisites](#3-configure-azure-active-directory-aad-pre-requisites)
+4. [Create GitHub Repository Secrets](#3-create-github-repository-secrets)
+
+
+## 1. Elevate Access to manage Azure resources in the directory
+
+1. Login to Azure portal as a user with **Global Administrator** privilege.
+
+2. Open **Azure Active Directory**.
+
+3. Under **Manage**, select **Properties**. Then under **Access management for Azure resources** set the toggle to **Yes**.
+
+    ![](./media/0-User-Rights-Administrator.jpg)
+
+## 2 `Owner` Role Assignment at tenant Root Scope (if not already configured)
+
 If you don't have `owner` role at tenant root scope, grant Access to the User at tenant root scope “/” to deploy code.
 You can use either Bash (CLI) or PowerShell to create the roleAssignment for the current user – or a dedicated user – that will do the deployment.
 
@@ -22,24 +44,7 @@ az role assignment create --scope '/' --role 'Owner' --assignee-object-id $(az a
 
 **Note** - It might take few minutes to recognize your role assignment.
 
-Following steps needs to be carried out.
-
-1. [Elevate Access to manage Azure resources in the directory](#1-elevate-access-to-manage-azure-resources-in-the-directory)
-2. [Configure Azure Active Directory (AAD) Pre-requisites](#2-configure-azure-active-directory-aad-pre-requisites)
-3. [Create GitHub Repository Secrets](#3-create-github-repository-secrets)
-
-
-## 1. Elevate Access to manage Azure resources in the directory
-
-1. Login to Azure portal as a user with **Global Administrator** privilege.
-
-2. Open **Azure Active Directory**.
-
-3. Under **Manage**, select **Properties**. Then under **Access management for Azure resources** set the toggle to **Yes**.
-
-    ![](./media/0-User-Rights-Administrator.jpg)
-
-## 2. Configure Azure Active Directory (AAD) Pre-requisites
+## 3. Configure Azure Active Directory (AAD) Pre-requisites
 Azure Active Directory (AAD) pre-requisites items including Groups, Service Principal and Role Assignments are required to perform subsequent deployment steps.  This step is intended to be executed **one time** on first deployment.  It is packaged as a single PowerShell script (**deploy-aadprereqs.ps1**) and intended to be executed interactively from a PowerShell instance with access to the management plane of target Azure environment.  
 
 Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
@@ -82,7 +87,7 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
     ![](./media/0-Client-Secret.jpg)
 
-## 3. Create GitHub Repository Secrets
+## 4. Create GitHub Repository Secrets
 
 Note - You should have at least following subscriptions already created.
 - Management Subscription
