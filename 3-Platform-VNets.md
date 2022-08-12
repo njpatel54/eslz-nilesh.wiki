@@ -1444,7 +1444,7 @@ Following input parameters are using values from resource/module properties, mod
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **1 - management group**.
+3. In the left sidebar, click on the workflow **3 - platform vnets**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 
