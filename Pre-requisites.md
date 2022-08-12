@@ -9,8 +9,6 @@ To achieve this following is required:
 *   Elevation of privileges of this user which grants him/her the **User Access Administrator** permission at the tenant root scope
 *   Assign **Owner** role at the tenant root scope via Azure CLI or PowerShell (Note: There’s no portal UX to make this roleAssignment)
 
-
-
 Following steps needs to be carried out.
 
 1. [Elevate Access to manage Azure resources in the directory](#1-elevate-access-to-manage-azure-resources-in-the-directory)
@@ -86,9 +84,13 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 6. On **Add a client secret** page, provide appropriate **Description** for this secret and choose appropriate expiration time under **Expires**. Click **Add**.
 
-7. **Important** - Make sure to copy the **Value** of the newly created client secret as this will be needed in the steps below. Once you move away from this screen, you will not be able to view this **Value** filed again.
+***Note** Whenever, your secret expires in the future, you will need to update the GitHub Secret called ***Note** Whenever, your `AZURE_CREDENTIALS`.
+
+7. **Important** - Make sure to copy the **Value** of the newly created client secret as this will be needed in the steps below. Once you move away from this screen, you will not be able to view this **Value** again.
 
     ![](./media/0-Client-Secret.jpg)
+
+
 
 ## 4. Create GitHub Repository Secrets
 
@@ -104,7 +106,7 @@ Note - You should have at least following subscriptions already created.
 
 |  Secret Name              |  Value Format                                                 | Notes                                         |
 |:--------------------------|:--------------------------------------------------------------| :---------------------------------------------|
-| `AZURE_CREDENTIALS`         | { <br>   "clientId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>  "clientSecret": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>       "subscriptionId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>     "tenantId": "xxxxx-xxxx-xxxx-xxx-xxxxxx" <br>         } | Provide appropriate values for <br> - **clientId**<br> - **clientSecret**<br> - **tenantId**<br><br> For **subscriptionId**, provide SubID <br>of Management Subscription.|
+| `AZURE_CREDENTIALS`         | { <br>   "clientId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>  "clientSecret": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>       "subscriptionId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>     "tenantId": "xxxxx-xxxx-xxxx-xxx-xxxxxx" <br>         } | Provide appropriate values for <br> - **clientId (also called Application ID)**<br> - **clientSecret**<br> - **tenantId**<br><br> For **subscriptionId**, provide SubID <br>of Management Subscription.|
 | `AZURE_TENANTID`            | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Azure AD Tenant ID              |
 | `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment         |
 | `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                    |
@@ -116,6 +118,8 @@ Note - You should have at least following subscriptions already created.
 | `AZURE_SANDSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Sandbox Subscription ID         |
 | `AZURE_SSVCSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Shared Services Subscription ID |
 | `AZURE_LZ01SUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Landing Zone Subscription ID    |
+
+
 
 
 ### Steps to create GitHub Repository Secrets. 
