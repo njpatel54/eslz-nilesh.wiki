@@ -7,13 +7,13 @@
 
 ### 1. Download/Configure VS Code & Extensions
 
-1. Download/Install Visual Studio Code from [here.](https://code.visualstudio.com/)
+1. Download/Install **Visual Studio Code** from [here.](https://code.visualstudio.com/)
 
 2. Download/Install **Bicep extension for Visual Studio code** from [here.](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-bicep)
 
 3. Download/Install **Azure Cli** from [here.](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli )
 
-4. Launch **VS Code** and in **Terminal** windows type following command to **Install Bicep**.
+4. Launch **Visual Studio Code** and in **Terminal** windows type following command to **Install Bicep**.
     
     `az bicep install`
 
