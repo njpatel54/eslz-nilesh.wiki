@@ -17,7 +17,7 @@
     
     `az bicep install`
 
-5. Download and install `git` from [here.](https://git-scm.com/downloads)
+5. Download and install **git** from [here.](https://git-scm.com/downloads)
 
 
 ### 2. Create GitHub Repository
