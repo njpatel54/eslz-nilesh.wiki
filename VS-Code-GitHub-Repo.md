@@ -13,7 +13,7 @@
 
 3. Download/Install **Azure Cli** from [here.](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?tabs=azure-cli )
 
-4. Launch **Visual Studio Code** and in **Terminal** windows type following command to **Install Bicep**.
+4. Launch **Visual Studio Code** and in **Terminal** window type following command to **Install Bicep**.
     
     `az bicep install`
 
@@ -59,4 +59,20 @@ When you create a repository on GitHub.com, it exists as a remote repository. Yo
 
 ### 4. Visual Studio Code - Make updates and push changes to GitHub Repo
 
-1. 
+1. Launch **Visual Studio Code** and open folder containig your local repo. 
+
+2. Once your are done with changes to your files/folders, save all the changes (**File** --> **Save All**).
+
+3. In **Terminal** window type following command to **Add file contents to the index** and press **Enter**.
+
+    `git add .`
+
+4. Type following command to **Record changes to the repository** and press **Enter**. 
+
+    **Note** - Make sure to provide meaningful commit message by replacing `<message>` before running command.
+
+    `git commit -m '<message>'`
+
+5. Type following command to **Update remote refs along with associated objects** and press **Enter**.
+
+    `git push`
