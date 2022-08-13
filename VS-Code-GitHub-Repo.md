@@ -3,7 +3,7 @@
 1. [Download/Configure VS Code & Extensions](#1-downloadconfigure-vs-code--extensions)
 2. [Create GitHub Repository](#2-create-github-repository)
 3. [Clone GitHub Repository](#3-clone-github-repository)
-4. [VS Code - Make updates and push changes to GitHub Repo](#4-vs-code---make-updates-and-push-changes-to-github-repo)
+4. [Visual Studio Code - Make updates and push changes to GitHub Repo](#4-visual-studio-code---make-updates-and-push-changes-to-github-repo)
 
 ### 1. Download/Configure VS Code & Extensions/Tools
 
