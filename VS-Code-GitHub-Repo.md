@@ -5,7 +5,7 @@
 3. [Clone GitHub Repository](#3-clone-github-repository)
 4. [VS Code - Make updates and push changes to GitHub Repo](#4-vs-code---make-updates-and-push-changes-to-github-repo)
 
-### 1. Download/Configure VS Code & Extensions
+### 1. Download/Configure VS Code & Extensions/Tools
 
 1. Download/Install **Visual Studio Code** from [here.](https://code.visualstudio.com/)
 
@@ -16,6 +16,9 @@
 4. Launch **Visual Studio Code** and in **Terminal** windows type following command to **Install Bicep**.
     
     `az bicep install`
+
+5. Download and install `git` from [here.](https://git-scm.com/downloads)
+
 
 ### 2. Create GitHub Repository
 
@@ -54,4 +57,6 @@ When you create a repository on GitHub.com, it exists as a remote repository. Yo
 7. Press **Enter** and **Select Repository Folder** to create your local clone.
 
 
-### 4. VS Code - Make updates and push changes to GitHub Repo
+### 4. Visual Studio Code - Make updates and push changes to GitHub Repo
+
+1. 
