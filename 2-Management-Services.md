@@ -33,6 +33,7 @@ GitHub Workflow file - `.github/workflows/2-management-services.yml`
 | :-----------------------| :-------------------------------- |
 | `location`              | `AZURE_LOCATION`                  |
 | `mgmtsubid`             | `AZURE_MGMTSUBSCRIPTIONID`        |
+| `enrollmentID`          | `AZURE_ENROLLMENTID`              |
 
 ### Tags
 
