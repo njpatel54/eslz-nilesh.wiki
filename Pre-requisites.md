@@ -112,15 +112,16 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 |  Secret Name              |  Value Format                                                 | Notes                                         |
 |:--------------------------|:--------------------------------------------------------------| :---------------------------------------------|
 | `AZURE_CREDENTIALS`         | { <br>   "clientId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>  "clientSecret": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>       "subscriptionId": "xxxxx-xxxx-xxxx-xxx-xxxxxx", <br>     "tenantId": "xxxxx-xxxx-xxxx-xxx-xxxxxx" <br>         } | Provide appropriate values for <br> - **clientId (also called Application ID)**<br> - **clientSecret**<br> - **tenantId**<br><br> For **subscriptionId**, provide SubID <br>of Management Subscription.|
-| `AZURE_TENANTID`            | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Azure AD Tenant ID              |
-| `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment         |
-| `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                    |
-| `AZURE_MG_TOP`              | mg-A2g                                                        | Top Level Management Group      |
-| `AZURE_MGMTSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Management Subscription ID      |
-| `AZURE_CONNSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Connectivity Subscription ID    |
-| `AZURE_IDENSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Identity Subscription ID        |
-| `AZURE_SANDSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Sandbox Subscription ID         |
-| `AZURE_SSVCSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Shared Services Subscription ID |
+| `AZURE_TENANTID`            | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Azure AD Tenant ID                  |
+| `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment             |
+| `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                        |
+| `AZURE_MG_TOP`              | mg-A2g                                                        | Top Level Management Group          |
+| `AZURE_ENROLLMENTID`        | "xxxx"                                                        | Last 4 digits of your Enrollment ID |
+| `AZURE_MGMTSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Management Subscription ID          |
+| `AZURE_CONNSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Connectivity Subscription ID        |
+| `AZURE_IDENSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Identity Subscription ID            |
+| `AZURE_SANDSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Sandbox Subscription ID             |
+| `AZURE_SSVCSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Shared Services Subscription ID     |
 
 
 ### Steps to create GitHub Repository Secrets. 
