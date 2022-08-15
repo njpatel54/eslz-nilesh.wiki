@@ -115,6 +115,7 @@ GitHub Workflow file - `.github/workflows/3-platform-vnets.yml`
 | `diagnosticStorageAccountId`            | `AZURE_DIAGSTORAGEACCTID`         |
 | `diagnosticEventHubName`                | `AZURE_DIAGEHNAME`                |
 | `diagnosticEventHubAuthorizationRuleId` | `AZURE_DIAGEHAUTHRULEID`          |
+| `enrollmentID`                          | `AZURE_ENROLLMENTID`              |
 
 
 
