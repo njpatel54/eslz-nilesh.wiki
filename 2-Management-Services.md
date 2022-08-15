@@ -451,7 +451,7 @@ To achieve this, we need to carry out two tasks.
 
 3. First we need to store `subscriptionId` of **Management Subscription** & Resoruce Group Name into variable. Run following command to achieve that.
 
-    **Important** - `mgmtsubid` must be configured with `subscriptionId` of **Management Subscription**
+    **Important** - `mgmtsubid` must be configured with `subscriptionId` of **Management Subscription** <br>
     **Important** - `rgName` must be configured with **Resoruce Group Name** where are all resoruces are created in this step.
 
 ```powershell
