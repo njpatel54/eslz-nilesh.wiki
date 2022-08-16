@@ -51,7 +51,7 @@ az ad group create --display-name "Sandbox Sub Owner" --mail-nickname "SandboxSu
 | Shared Services Private Endpoint Creators | Shared Services Subscription     | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
 | Sandbox Private Endpoint Creators         | Sandbox Subscription             | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
 
-```json
+```powershell
 az ad group create --display-name "Private Endpoint Creators" --mail-nickname "PrivateEndpointCreators" 
 az ad group create --display-name "Management Private Endpoint Creators" --mail-nickname "ManagementPrivateEndpointCreators" 
 az ad group create --display-name "Connectivity Private Endpoint Creators" --mail-nickname "ConnectivityPrivateEndpointCreators"
@@ -66,7 +66,7 @@ az ad group create --display-name "Sandbox Private Endpoint Creators" --mail-nic
 | Application Owners          | mg-A2g                           | Application owners (DevOps/AppOps)  |
 | Network Admins              | mg-A2g                           | Network management (NetOps)         |
 
-```json
+```powershell
 az ad group create --display-name "Security Admins" --mail-nickname "SecurityAdmins"
 az ad group create --display-name "Application Owners" --mail-nickname "ApplicationOwners"
 az ad group create --display-name "Network Admins" --mail-nickname "NetworkAdmins"
