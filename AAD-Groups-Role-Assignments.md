@@ -1,6 +1,4 @@
 
-| Parameter Name - `mgRoleAssignments`                   |
-| :------------------------------------------------------| 
 | Parameter Name                    | Group Name                               | Role Assignment Scope            | Role Name                   |
 | :---------------------------------| :--------------------------------------- |:-------------------------------- |:--------------------------- |
 | `mgRoleAssignments`               | Management Group Reader                  | mg-A2g                           | Reader                      |
