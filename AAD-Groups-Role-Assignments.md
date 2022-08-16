@@ -62,7 +62,7 @@ az ad group create --display-name "Sandbox Private Endpoint Creators" --mail-nic
 
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)   |
 | :---------------------------------------- |:-------------------------------- |:------------------------ |:-------------------- |
-| Private Endpoint Creators                 | Connectivity Subscription        | rg-ccs-prod-usva-dnsz    | Bastion Host Reader  |
+| Bastion Host Reader                       | Connectivity Subscription        | rg-ccs-prod-usva-dnsz    | Bastion Host Reader  |
 
 ```powershell
 az ad group create --display-name "Bastion Host Reader" --mail-nickname "BastionHostReader" 
