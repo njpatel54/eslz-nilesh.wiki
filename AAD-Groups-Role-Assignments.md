@@ -14,9 +14,9 @@ az ad group create --display-name "Management Group Contributor" --mail-nickname
 | :---------------------------------| :--------------------------------------- |:-------------------------------- |:--------------------------- |
 | `subRoleAssignments`              | Management Sub Contributor               | Management Subscription          | Contributor                 |
 | `subRoleAssignments`              | Connectivity Sub Contributor             | Connectivity Subscription        | Contributor                 |
-| `subRoleAssignments`              | Identity Sub Reader                      | Identity Subscription            | Contributor                 |
+| `subRoleAssignments`              | Identity Sub Contributor                 | Identity Subscription            | Contributor                 |
 | `subRoleAssignments`              | Shared Services Sub Contributor          | Shared Services Subscription     | Contributor                 |
-| `subRoleAssignments`              | Sandbox Sub Reader                       | Sandbox Subscription             | Contributor                 |
+| `subRoleAssignments`              | Sandbox Sub Contributor                  | Sandbox Subscription             | Contributor                 |
 
 ```powershell
 az ad group create --display-name "Management Sub Contributor" --mail-nickname "ManagementSubContributor"
@@ -24,4 +24,50 @@ az ad group create --display-name "Connectivity Sub Contributor" --mail-nickname
 az ad group create --display-name "Identity Sub Contributor" --mail-nickname "IdentitySubContributor"
 az ad group create --display-name "Shared Services Sub Contributor" --mail-nickname "SharedServicesSubContributor"
 az ad group create --display-name "Sandbox Sub Contributor" --mail-nickname "SandboxSubContributor"
+```
+
+| Parameter Name                    | Group Name                               | Role Assignment Scope            | Role Name             |
+| :---------------------------------| :--------------------------------------- |:-------------------------------- |:--------------------- |
+| `subRoleAssignments`              | Management Sub Owner                     | Management Subscription          | Owner                 |
+| `subRoleAssignments`              | Connectivity Sub Owner                   | Connectivity Subscription        | Owner                 |
+| `subRoleAssignments`              | Identity Sub Owner                       | Identity Subscription            | Owner                 |
+| `subRoleAssignments`              | Shared Services Sub Owner                | Shared Services Subscription     | Owner                 |
+| `subRoleAssignments`              | Sandbox Sub Owner                        | Sandbox Subscription             | Owner                 |
+
+```powershell
+az ad group create --display-name "Management Sub Owner" --mail-nickname "ManagementSubOwner"
+az ad group create --display-name "Connectivity Sub Owner" --mail-nickname "ConnectivitySubOwner"
+az ad group create --display-name "Identity Sub Owner" --mail-nickname "IdentitySubOwner"
+az ad group create --display-name "Shared Services Sub Owner" --mail-nickname "SharedServicesSubOwner"
+az ad group create --display-name "Sandbox Sub Owner" --mail-nickname "SandboxSubOwner"
+```
+
+| Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)                                   |
+| :---------------------------------------- |:-------------------------------- |:------------------------ |:---------------------------------------------------- |
+| Private Endpoint Creators                 | Connectivity Subscription        | rg-ccs-prod-usva-dnsz    | Deploy Private Endpoint - Private DNS A Contributor  |
+| Management Private Endpoint Creators      | Management Subscription          | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
+| Connectivity Private Endpoint Creators    | Connectivity Subscription        | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
+| Identity Private Endpoint Creators        | Identity Subscription            | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
+| Shared Services Private Endpoint Creators | Shared Services Subscription     | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
+| Sandbox Private Endpoint Creators         | Sandbox Subscription             | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
+
+```json
+az ad group create --display-name "Private Endpoint Creators" --mail-nickname "PrivateEndpointCreators" 
+az ad group create --display-name "Management Private Endpoint Creators" --mail-nickname "ManagementPrivateEndpointCreators" 
+az ad group create --display-name "Connectivity Private Endpoint Creators" --mail-nickname "ConnectivityPrivateEndpointCreators"
+az ad group create --display-name "Identity Private Endpoint Creators" --mail-nickname "IdentityPrivateEndpointCreators"
+az ad group create --display-name "Shared Services Private Endpoint Creators" --mail-nickname "SharedServicesPrivateEndpointCreators"
+az ad group create --display-name "Sandbox Private Endpoint Creators" --mail-nickname "SandboxPrivateEndpointCreators"
+```
+
+| Group Name                  | Role Assignment Scope            | Role Name (Custom)                  |
+| :---------------------------|:-------------------------------- |:----------------------------------- |
+| Security Admins             | mg-A2g                           | Security operations (SecOps)        |
+| Application Owners          | mg-A2g                           | Application owners (DevOps/AppOps)  |
+| Network Admins              | mg-A2g                           | Network management (NetOps)         |
+
+```json
+az ad group create --display-name "Security Admins" --mail-nickname "SecurityAdmins"
+az ad group create --display-name "Application Owners" --mail-nickname "ApplicationOwners"
+az ad group create --display-name "Network Admins" --mail-nickname "NetworkAdmins"
 ```
