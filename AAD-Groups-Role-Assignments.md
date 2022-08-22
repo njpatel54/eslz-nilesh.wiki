@@ -92,7 +92,7 @@ az ad group create --display-name "Application Owners" --mail-nickname "Applicat
 az ad group create --display-name "Network Admins" --mail-nickname "NetworkAdmins"
 ```
 
-## Retrieve Custom Role Definition IDs
+## Retrieve Custom Role Definition `id`
 
 
 ```powershell
@@ -103,4 +103,31 @@ az role definition list --custom-role-only true --name "Application owners (DevO
 az role definition list --custom-role-only true --name "Deploy Private Endpoint - Networking Permissions" --query "[].{ID:id}" -o tsv
 az role definition list --custom-role-only true --name "Deploy Private Endpoint - Private DNS A Contributor" --query "[].{ID:id}" -o tsv
 az role definition list --custom-role-only true --name "Bastion Host Reader" --query "[].{ID:id}" -o tsv
+```
+
+## Retrieve Security Groups `objectId`
+
+```powershell
+az ad group list --display-name "Management Group Reader" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Group Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Connectivity Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Identity Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Shared Services Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Sandbox Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Connectivity Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Identity Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Shared Services Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Sandbox Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Connectivity Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Identity Private Endpoint Creators"  --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Shared Services Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Sandbox Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Bastion Host Reader" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Security Admins" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Application Owners" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 ```
