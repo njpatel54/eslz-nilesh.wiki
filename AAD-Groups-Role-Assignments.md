@@ -91,3 +91,16 @@ az ad group create --display-name "Security Admins" --mail-nickname "SecurityAdm
 az ad group create --display-name "Application Owners" --mail-nickname "ApplicationOwners"
 az ad group create --display-name "Network Admins" --mail-nickname "NetworkAdmins"
 ```
+
+## Retrieve Custom Role Definition IDs
+
+
+```powershell
+az role definition list --custom-role-only true --name "Subscription owner" --query "[].{ID:id}" -o tsv
+az role definition list --custom-role-only true --name "Network management (NetOps)" --query "[].{ID:id}" -o tsv
+az role definition list --custom-role-only true --name "Security operations (SecOps)" --query "[].{ID:id}" -o tsv
+az role definition list --custom-role-only true --name "Application owners (DevOps/AppOps)" --query "[].{ID:id}" -o tsv
+az role definition list --custom-role-only true --name "Deploy Private Endpoint - Networking Permissions" --query "[].{ID:id}" -o tsv
+az role definition list --custom-role-only true --name "Deploy Private Endpoint - Private DNS A Contributor" --query "[].{ID:id}" -o tsv
+az role definition list --custom-role-only true --name "Bastion Host Reader" --query "[].{ID:id}" -o tsv
+```
