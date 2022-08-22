@@ -60,6 +60,18 @@ az ad group create --display-name "Shared Services Private Endpoint Creators" --
 az ad group create --display-name "Sandbox Private Endpoint Creators" --mail-nickname "SandboxPrivateEndpointCreators"
 ```
 
+| Group Name                  | Group Members                    | 
+| :---------------------------|:-------------------------------- |
+| Private Endpoint Creators   | Management Private Endpoint Creators <br> Connectivity Private Endpoint Creators  <br> Identity Private Endpoint Creators  <br> Shared Services Private Endpoint Creators  <br> Sandbox Private Endpoint Creators        | 
+
+```powershell
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Management Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Connectivity Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Identity Private Endpoint Creators"  --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Shared Services Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Sandbox Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+```
+
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)   |
 | :---------------------------------------- |:-------------------------------- |:------------------------ |:-------------------- |
 | Bastion Host Reader                       | Connectivity Subscription        | rg-ccs-prod-usva-vnet    | Bastion Host Reader  |
