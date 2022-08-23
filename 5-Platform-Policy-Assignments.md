@@ -33,7 +33,7 @@ Bicep parameters file - `./eslz/policy/.parameters/rg.policy.assignment.paramete
 2. [Create Policy Assignment at Subscription Scope](#2-create-policy-assignment-at-subscription-scope)
 3. [Create Policy Assignment at Resource Group Scope](#3-create-policy-assignment-at-resource-group-scope)
 
-## Steps to Run a GitHub Workflow 
+## Steps to Run a GitHub Workflow
 
 1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
 
@@ -312,7 +312,7 @@ Here's an example of `rgPolicyAssignments` parameter to **assign Custom Policy-S
 ```
 </details>
 
-### Steps to Run a GitHub Workflow 
+### Steps to Run a GitHub Workflow
 
 **Important** - Before running this workflow, make sure you have made all relevant parameters updates. 
 
@@ -325,3 +325,4 @@ Here's an example of `rgPolicyAssignments` parameter to **assign Custom Policy-S
 4. Above the list of workflow runs, select **Run workflow**.
 
 5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.
+
