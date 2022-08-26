@@ -7,7 +7,7 @@
 | Policy Definitions folder    | `./eslz/policy/policyDefinitions/`                       |
 | PolicySet Definitions folder | `./eslz/policy/policySetDefinitions/`                    |
 
-**Note** - To avoid [template limits](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#template-limits) we need to separate out custom policy defition creation in 3 separate modules.
+**Note** - To avoid [template limits](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#template-limits) we need to separate out custom policy defition creation in 3 separate modules - thereby 3 Bicep template files listed above.
 
 **Folder --> ./eslz/managementServices/policy/policyDefinitions/**  
   - Contains json file(s) representing Policy Definitions
