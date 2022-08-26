@@ -181,6 +181,8 @@ Here's an example of `tags.json` file:
 17. [Create Private Endpoint for Automation Account](#17-create-private-endpoint-for-automation-account)
 18. [Create Azure Monitor Private Link Scope](#18-create-azure-monitor-private-link-scope)
 19. [Create Private Endpoint for Azure Monitor Private Link Scope](#19-create-private-endpoint-for-azure-monitor-private-link-scope)
+20. [Retrieve an existing Key Vault resource](#20-retrieve-an-existing-key-vault-resource)
+21. [Create Private Endpoint for Key Vault](#21-create-private-endpoint-for-key-vault)
 
 ## Steps to Run a GitHub Workflow 
 
@@ -1439,6 +1441,20 @@ Following input parameters are using values from resource/module properties, mod
 | Parameter(s)                    | Value                             | Description                           |
 | :-------------------------------| :---------------------------------|:------------------------------------- |
 | `serviceResourceId`             | `ampls.outputs.resourceId`        | `resourceId` output of `ampls` module |
+
+
+
+### 20. Retrieve an existing Key Vault resource
+
+**Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
+
+### 21. Create Private Endpoint for Key Vault
+
+**Module (akvPe)** - This part of the Bicep code will create **Private Endpoint** for Key Vault (groupIds = `vault`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| akvPe                  | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
 
 ### Steps to Run a GitHub Workflow 
