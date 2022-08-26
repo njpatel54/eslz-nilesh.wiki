@@ -413,10 +413,10 @@ The `kvRoleAssignments` parameter accepts a string value containing the Role Ass
 
 Here's an example of specifying a `kvRoleAssignments`:
 
-<details>
-
 **Important** 
 - `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role. In this case, we are using `servicePrincipal` of `azure-eslz-deployer` Azure AD App.
+
+<details>
 
 <summary>Parameter JSON format</summary>
 
