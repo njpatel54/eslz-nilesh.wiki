@@ -398,6 +398,52 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 7. Create Azure Key Vault
 
+**Module (akv)** - This part of the Bicep code will create Key Vault to store secrets to be used by differernt Azure Services. It iterates over `kvRoleAssignments` parameter defined in `parameters.json` to create Key Vault.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| akv                    | `./eslz/modules/keyVault/vaults/deploy.bicep`                                |
+
+#### Parameter Usage: `kvRoleAssignments`
+
+The `kvRoleAssignments` parameter accepts a string value containing the Role Assignments for Key Vault.
+
+**Important** 
+- Value `kvRoleAssignments` must be replaced with appropriate Role Assignments for Key Vault.
+
+Here's an example of specifying a `kvRoleAssignments`:
+
+<details>
+
+**Important** 
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role. In this case, we are using `servicePrincipal` of `azure-eslz-deployer` Azure AD App.
+
+<summary>Parameter JSON format</summary>
+
+```json
+"kvRoleAssignments": {
+    "value": [
+    {
+        "principalType": "ServicePrincipal",
+        "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        ],
+        "roleDefinitionIdOrName": "Key Vault Administrator"
+    }
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value                            | Description                           |
+| :-------------------------------| :------------------------------- |:------------------------------------- |
+| `diagnosticStorageAccountId`    | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
+
+
 
 ### 8. Configure Diagnostics Settings for Subscriptions
 
