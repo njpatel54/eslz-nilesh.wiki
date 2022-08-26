@@ -87,7 +87,8 @@ Here's an example of `tags.json` file:
 4. [Create Storage Account](#4-create-storage-account)
 5. [Create Event Hub Namespace and Event Hub](#5-create-event-hub-namespace-and-event-hub)
 6. [Create Automation Account and link it to Log Analytics Workspace](#6-create-automation-account-and-link-it-to-log-analytics-workspace)
-7. [Configure Diagnostics Settings for Subscriptions](#7-configure-diagnostics-settings-for-subscriptions)
+7. [Create Azure Key Vault](#7-create-azure-key-vault)
+8. [Configure Diagnostics Settings for Subscriptions](#8-configure-diagnostics-settings-for-subscriptions)
 
 ## Steps to Run a GitHub Workflow 
 
@@ -395,8 +396,10 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticEventHubName`                | `eventHubs[0].name`              | First Event Hub name from `eventHubs` object in parameter file  |
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')` | Retrieving resourceId using `resourceId` function    |
 
+### 7. Create Azure Key Vault
 
-### 7. Configure Diagnostics Settings for Subscriptions
+
+### 8. Configure Diagnostics Settings for Subscriptions
 
 **Module (subDiagSettings)** - This part of the Bicep code will create Diagnostics Settings for Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to create Diagnostics Settings.
 
