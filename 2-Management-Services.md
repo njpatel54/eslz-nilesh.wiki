@@ -548,6 +548,14 @@ Following input parameters are using values from resource/module properties, mod
 
 #### Parameter Usage: `kvRoleAssignments`
 
+The `kvRoleAssignments` parameter accepts a JSON Array containing the Containers (principalType, principalIds & roleDefinitionIdOrName).
+
+| Name                      | Description                                      |
+| :-------------------------| :------------------------------------------------|
+| `principalType`           | Principal type                                   |
+| `roleDefinitionIdOrName`  | Azure Role Definition Name                       |
+| `principalIds`            | `objectId`'s of user, group or service principal |     
+
 The `kvRoleAssignments` parameter accepts a string value containing the Role Assignments for Key Vault.
 
 **Important** 
