@@ -244,7 +244,7 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 ### 4. Create Storage Account
 
-**Module (sa)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku` parameter defined in `parameters.json` to create Storage Account.
+**Module (sa)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices` and `queueServices` parameter defined in `parameters.json` to create Storage Account.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -266,6 +266,112 @@ Here's an example of specifying a `storageaccount_sku`:
 ```json
 "storageaccount_sku": {
     "value":"Standard_LRS"
+}
+```
+
+</details>
+
+The `blobServices` parameter accepts a string value containing the blob services configuration.
+
+**Important** 
+- Value `blobServices` must be replaced with appropriate blob services configuration.
+
+Here's an example of specifying a `blobServices`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"blobServices": {
+    "value": {
+    "containers": [
+        {
+        "name": "test",
+        "publicAccess": "None",
+        "roleAssignments": []
+        }
+    ]
+    }
+}
+```
+
+</details>
+
+The `fileServices` parameter accepts a string value containing the file services configuration.
+
+**Important** 
+- Value `fileServices` must be replaced with appropriate file services configuration.
+
+Here's an example of specifying a `fileServices`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"fileServices": {
+    "value": {
+    "shares": [
+        {
+        "name": "testfileshare",
+        "shareQuota": "5120",
+        "roleAssignments": []
+        }
+    ]
+    }
+}
+```
+
+</details>
+
+The `tableServices` parameter accepts a string value containing the table services configuration.
+
+**Important** 
+- Value `tableServices` must be replaced with appropriate table services configuration.
+
+Here's an example of specifying a `tableServices`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"tableServices": {
+    "value": {
+    "tables": [
+        "table1",
+        "table2"
+    ]
+    }
+}
+```
+
+</details>
+
+
+The `queueServices` parameter accepts a string value containing the queue services configuration.
+
+**Important** 
+- Value `queueServices` must be replaced with appropriate queue services configuration.
+
+Here's an example of specifying a `queueServices`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"queueServices": {
+    "value": {
+    "queues": [
+        {
+        "name": "queue1",
+        "metadata": {},
+        "roleAssignments": []
+        }
+    ]
+    }
 }
 ```
 
