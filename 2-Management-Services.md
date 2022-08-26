@@ -96,10 +96,12 @@ Here's an example of `tags.json` file:
 
 ## Critical Post deployment tasks.
 
-1. [Post deployment tasks - Create GitHub Repository Secrets](#post-deployment-tasks---create-github-repository-secrets)
+1. [Create GitHub Repository Secrets](#1-create-github-repository-secrets)
+2. [Create Key Vault Secrets](#2-create-key-vault-secrets)
 
 
 ### Important -If any steps below describes parameter(s) that is/are relevant to that step then you must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
+
 
 ### 1. Create Resoruce Group
 
@@ -589,7 +591,7 @@ Following input parameters are using values from resource/module properties, mod
 
 
 
-### Post deployment tasks - Create GitHub Repository Secrets
+### 1. Create GitHub Repository Secrets
 
 We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resoruces to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resoruceId` to create GitHub repository secrets.
 
@@ -657,3 +659,5 @@ Create following GitHub repository secrets using values retrieved in previouse s
 
 
 To create GitHub Repository Secrets, refer to [Steps to create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites#steps-to-create-github-repository-secrets)
+
+### 2. Create Key Vault Secrets
