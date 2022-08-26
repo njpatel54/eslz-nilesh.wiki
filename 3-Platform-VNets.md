@@ -1456,6 +1456,21 @@ Following input parameters are using values from resource/module properties, mod
 |:-----------------------|:-----------------------------------------------------------------------------|
 | akvPe                  | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
+#### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `vault`                                                                                                                                |
+| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.vaultcore.usgovcloudapi.net')` |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value          | Description                           |
+| :-------------------------------| :--------------|:------------------------------------- |
+| `serviceResourceId`             | `akv.id`       | `resourceId` of `akv` resoruce        |
 
 ### Steps to Run a GitHub Workflow 
 
