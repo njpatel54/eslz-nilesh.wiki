@@ -613,13 +613,11 @@ To achieve this, we need to carry out two tasks.
 
 3. First we need to store `subscriptionId` of **Management Subscription** & Resoruce Group Name into variable. Run following command to achieve that.
 
-    **Important** - `mgmtsubid` must be configured with `subscriptionId` of **Management Subscription** <br>
     **Important** - `rgName` must be configured with **Resoruce Group Name** where are all resoruces are created in this step.
 
 ```powershell
-mgmtsubid="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+mgmtsubid=$(az account list --query "[?name=='Management'].{SubscriptionId:id}" --all -o tsv)
 rgName="<Resoruce_Group_Name>"
-
 ```
 
 4. To retrieve `resourceId` of **Log Analytics Workspace**, run following command.
@@ -662,3 +660,45 @@ To create GitHub Repository Secrets, refer to [Steps to create GitHub Repository
 
 ### 2. Post Deplpoyment Task - Create Key Vault Secrets
 
+Key Vault that we created earlier will be used to store some secrets that will be utilized by other Azure Services when they are deployed. For example, when you create Virtual Machine you will need to provide `administrator` account and `password` for that account. Another example would be when you create Azure SQL Server, you will need to provide `administrator` account and `password`.
+
+So we will create following secrets manually in our key vault for future use. This will allow us to reference these secrets in our code rather than hard coding the values.
+
+| Key Vault Secret Name           | Notes                                                                     |
+| :-------------------------------| :------------------------------------------------------------------------ |
+| `vmAdmin`                       | Stores the value of Administrator account loginId for Virtual Machine     |
+| `vmAdminPassword`               | Stores the value of Administrator account password for Virtual Machine    |
+| `sqlAdministratorLogin`         | Stores the value of Administrator account loginId for Azure SQL Server    |
+| `sqlAdministratorLoginPassword` | Stores the value of Administrator account password for Azure SQL Server   | 
+
+To achieve this, we need to carry out these steps.
+
+1. Log in to Azure Portal at https://portal.azure.us. Account must have `Owner` permission on the key vault.
+
+2. Launch **Cloud Shell** (`Bash`).
+
+3. Run follwoing command to `Key Vault Administrator` role assignment to `signed-in-user` at `Management` subscription scope.
+
+```powershell
+mgmtsubid=$(az account list --query "[?name=='Management'].{SubscriptionId:id}" --all -o tsv)
+az role assignment create --assignee $(az ad signed-in-user show --query "{Id:id}" -o tsv) --role "Key Vault Administrator" --scope /subscriptions/$mgmtsubid
+```
+
+4. Create key vault secrets by running following commands.
+
+    **Important** - `<administrator_account_loginId>` must be configured with appropriate administrator account name. <br>
+    **Important** - `<administrator_account_password>` must be configured with appropriate administrator account password.
+
+```powershell
+kvname="kv-ccs-prod-usva-siem"
+az keyvault secret set --subscription $mgmtsubid --vault-name $kvname --name vmAdmin --value <administrator_account_loginId>
+az keyvault secret set --subscription $mgmtsubid --vault-name $kvname --name vmAdminPassword --value <administrator_account_password>
+az keyvault secret set --subscription $mgmtsubid --vault-name $kvname --name sqlAdministratorLogin --value <administrator_account_loginId>
+az keyvault secret set --subscription $mgmtsubid --vault-name $kvname --name sqlAdministratorLoginPassword --value <administrator_account_password>
+```
+
+5. Update key vault settings by running following command.
+
+```powershewll
+az keyvault update --subscription $mgmtsubid --name $kvname --public-network-access Disabled --bypass AzureServices --default-action Deny
+```
