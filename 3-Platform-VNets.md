@@ -1362,7 +1362,7 @@ The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS 
 |:-----------------------|:-----------------------------------------------------------------------------|
 | saPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
-**Private Endpoint details**
+#### Private Endpoint details
 
 Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
 
@@ -1390,7 +1390,7 @@ Following input parameters are using values from resource/module properties, mod
 |:-----------------------|:-----------------------------------------------------------------------------|
 | aaPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
-### Private Endpoint details
+#### Private Endpoint details
 
 Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
 
