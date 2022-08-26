@@ -252,6 +252,40 @@ Here's an example of specifying a `logaGallerySolutions`:
 |:-----------------------|:-----------------------------------------------------------------------------|
 | sa                     | `./eslz/modules/storageAccounts/deploy.bicep`                                |
 
+#### Parameter Usage: `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices` & `queueServices`
+
+The `storageaccount_sku` parameter accepts a string value containing the Storage Account SKU.
+
+The `blobServices` parameter accepts a JSON Array containing the Containers (name, publicAccess & roleAssignments).
+
+| Name                 | Description                          |
+| :--------------------| :------------------------------------|
+| `name`               | Name of the blob container           |
+| `publicAccess`       | Blob Container public access config  |
+| `roleAssignments`    | Blob Container Role assignments      |
+
+The `fileServices` parameter accepts a JSON Array containing the Shares (name, shareQuota & roleAssignments).
+
+| Name                 | Description                      |
+| :--------------------| :--------------------------------|
+| `name`               | Name of the file share           |
+| `shareQuota`         | File share quota                 |
+| `roleAssignments`    | File share Role assignments      |
+
+The `tableServices` parameter accepts a JSON Array containing the tables (tables).
+
+| Name                 | Description                  |
+| :--------------------| :----------------------------|
+| `tables`             | Name of the tables           |
+
+The `queueServices` parameter accepts a JSON Array containing the queues (name, metadata & roleAssignments).
+
+| Name                 | Description                 |
+| :--------------------| :---------------------------|
+| `name`               | Name of the queue           |
+| `metadata`           | Queue metada                |
+| `roleAssignments`    | Queue Role assignments      |
+
 #### Parameter Usage: `storageaccount_sku`
 
 The `storageaccount_sku` parameter accepts a string value containing the Storage Account SKU.
