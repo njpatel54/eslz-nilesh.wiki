@@ -173,7 +173,7 @@ Here's an example of `tags.json` file:
 9.  [Create Firewall](#9-create-firewall)
 10. [Create Public IP Address for Azure Bastion Host](#10-create-public-ip-address-for-azure-bastion-host)
 11. [Create Azure Bastion Host](#11-create-azure-bastion-host)
-11. [Create Resource Group for Private DNS Zones](#12-create-resource-group-for-private-dns-zones)
+12. [Create Resource Group for Private DNS Zones](#12-create-resource-group-for-private-dns-zones)
 13. [Create Private DNS Zones](#13-create-private-dns-zones)
 14. [Retrieve an existing Storage Account resource](#14-retrieve-an-existing-storage-account-resource)
 15. [Create Private Endpoint for Storage Account](#15-create-private-endpoint-for-storage-account)

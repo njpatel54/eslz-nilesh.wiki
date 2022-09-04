@@ -125,7 +125,7 @@ GitHub Workflow file - `.github/workflows/8-landing-zone.yml`
 
 ### Tags
 
-`lzTags.json` is located at **./eslz/lzTags.json** and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `lzTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
+`lzTags.json` is located at **./eslz/landingZones/lzTags.json** and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `lzTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
 
 **Important** 
 - `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
