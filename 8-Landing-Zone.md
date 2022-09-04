@@ -123,3 +123,42 @@ GitHub Workflow file - `.github/workflows/8-landing-zone.yml`
 | `mgmtsubid`                             | `AZURE_MGMTSUBSCRIPTIONID`        |
 
 
+### Tags
+
+`lzTags.json` is located at **./eslz/lzTags.json** and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `lzTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
+
+**Important** 
+- `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
+
+Here's an example of `lzTags.json` file:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+{
+  "lzTags": {
+    "value": {
+        "Customer": "LZ Customer",
+        "ProjectID": "LZ01",
+        "ProjectName": "LZ Prod Workload",
+        "SecurityContactEmail": "your@email.com",
+        "TechContactEmail": "your@email.com"
+    }
+  }
+}
+```
+</details>
+
+**Action** Update `lzTags.json` file with appropriate names/values to reflect your deplyment needs.
+
+### Variables
+
+1. `tags` variable is created using contnet from `tag.json` file.
+
+    **var tags = json(loadTextContent('lzTags.json'))**
+
+2. `combinedTags` variable is created by combining two values (`dynamictags` & `tags.lzTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
+
+    **var combinedTags = union(dynamictags, tags.lzTags.value)**
