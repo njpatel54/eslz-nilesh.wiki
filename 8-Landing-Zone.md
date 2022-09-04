@@ -166,18 +166,56 @@ Here's an example of `lzTags.json` file:
 
 ## This workflow carries out following tasks.
 
-**Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
+**Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 
 
-1.  [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
-2.  [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
-3.  [Create Hub Virtual Network](#3-create-hub-virtual-network)
-4.  [Attach NSG to AzureBastionSubnet](#4-attach-nsg-to-azurebastionsubnet)
-5.  [Create Spoke Resoruce Group(s)](#5-create-spoke-resoruce-groups)
-6.  [Create Spoke Virtual Network(s)](#6-create-spoke-virtual-networks)
-7.  [Create Public IP Address for Azure Firewall](#7-create-public-ip-address-for-azure-firewall)
-8.  [Create Fireall Policy and Firewall Policy Rule Collection Groups](#8-create-fireall-policy-and-firewall-policy-rule-collection-groups)
-9.  [Create Firewall](#9-create-firewall)
-10. [Create Public IP Address for Azure Bastion Host](#10-create-public-ip-address-for-azure-bastion-host)
-11. [Create Azure Bastion Host](#11-create-azure-bastion-host)
-12. [Create Resource Group for Private DNS Zones](#12-create-resource-group-for-private-dns-zones)
+1.  [Retrieve exisiting Key Vault (From Management Subscription)](#1-retrieve-exisiting-key-vault-from-management-subscription)
+2.  [Create Subscription](#2-create-subscription)
+3.  [Create Resoruce Groups](#3-create-resoruce-groups)
+4.  [Create Log Analytics Workspace](#4-create-log-analytics-workspace)
+5.  [Configure Subscription](#5-configure-subscription)
+6.  [Create Virtual Network](#6-create-virtual-network)
+7.  [Create Storage Account](#7-create-storage-account)
+8.  [Create Azure Key Vault](#8-create-azure-key-vault)
+9.  [Create SQL Server(s)](#9-create-sql-server)
+10. [Create Virtual Machine(s)](#10-create-virtual-machines)
+11. [Create Recovery Services Vault](#11-create-recovery-services-vault)
+12. [Create Policy Assignment](#12-create-policy-assignment)
+
+
+### 1. Retrieve exisiting Key Vault (From Management Subscription)
+
+
+### 2. Create Subscription
+
+
+### 3. Create Resoruce Groups
+
+
+### 4. Create Log Analytics Workspace
+
+
+### 5. Configure Subscription
+
+
+### 6. Create Virtual Network
+
+
+### 7. Create Storage Account
+
+
+### 8. Create Azure Key Vault
+
+
+### 9. Create SQL Server
+
+
+### 10. Create Virtual Machine(s)
+
+
+### 11. Create Recovery Services Vault
+
+
+### 12. Create Policy Assignment
+
+

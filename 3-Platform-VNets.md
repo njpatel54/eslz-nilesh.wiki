@@ -159,7 +159,7 @@ Here's an example of `tags.json` file:
 
 ## This workflow carries out following tasks.
 
-**Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#post-deployment-tasks---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
+**Important** - Make sure that you have completed [Post Deplpoyment Task - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 
 
 1.  [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
