@@ -182,6 +182,11 @@ Here's an example of `lzTags.json` file:
 11. [Create Recovery Services Vault](#11-create-recovery-services-vault)
 12. [Create Policy Assignment](#12-create-policy-assignment)
 
+## Steps to Run a GitHub Workflow 
+
+1. [Steps to Run a GitHub Workflow](#steps-to-run-a-github-workflow-1)
+
+## Each of the steps below describes parameter(s) that is/are relevant to that step. You must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
 
 ### 1. Retrieve exisiting Key Vault (From Management Subscription)
 
@@ -219,3 +224,16 @@ Here's an example of `lzTags.json` file:
 ### 12. Create Policy Assignment
 
 
+### Steps to Run a GitHub Workflow 
+
+**Important** - Before running this workflow, make sure you have made all relevant parameters updates. 
+
+1. On GitHub.com, navigate to the main page of the repository.
+
+2. Under your repository name, click **Actions**.
+
+3. In the left sidebar, click on the workflow **3 - platform vnets**.
+
+4. Above the list of workflow runs, select **Run workflow**.
+
+5. Use the Branch dropdown to select the workflow's branch, and click **Run workflow**.
