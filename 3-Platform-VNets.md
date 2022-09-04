@@ -1308,7 +1308,7 @@ Following input parameters are using values from resource/module properties, mod
 | `azureBastionSubnetPublicIpId` | `bhPip.outputs.resourceId`   | `resourceId` output of `bhPip` module   |
 
 
-#####12. Create Resource Group for Private DNS Zones
+### 12. Create Resource Group for Private DNS Zones
 
 **Module (priDNSZonesRg)** - This part of the Bicep code will create **Resrouce Group** in **Connectivity Subscription** to host following resoruces.
 
