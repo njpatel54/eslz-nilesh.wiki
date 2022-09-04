@@ -114,17 +114,12 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
 </details>
 
 ### Parameter values provided through GitHub Secrets in Workflow
-GitHub Workflow file - `.github/workflows/3-platform-vnets.yml`
+GitHub Workflow file - `.github/workflows/8-landing-zone.yml`
 
 | Parameter Name                          | GitHub Secret Name                |
 | :---------------------------------------| :-------------------------------- |
 | `location`                              | `AZURE_LOCATION`                  |
-| `hubVnetSubscriptionId`                 | `AZURE_CONNSUBSCRIPTIONID`        |
+| `connsubid`                             | `AZURE_CONNSUBSCRIPTIONID`        |
 | `mgmtsubid`                             | `AZURE_MGMTSUBSCRIPTIONID`        |
-| `diagnosticWorkspaceId`                 | `AZURE_LAWORKSPACEID`             |
-| `diagnosticStorageAccountId`            | `AZURE_DIAGSTORAGEACCTID`         |
-| `diagnosticEventHubName`                | `AZURE_DIAGEHNAME`                |
-| `diagnosticEventHubAuthorizationRuleId` | `AZURE_DIAGEHAUTHRULEID`          |
-| `enrollmentID`                          | `AZURE_ENROLLMENTID`              |
 
 
