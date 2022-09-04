@@ -1,0 +1,130 @@
+### Important Files and their locations for this step.
+
+|  Type                  |  Location                                                                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------------------------------------------|
+| GitHub Workflow file   | `.github/workflows/8-landing-zone.yml`                                                                           |
+| Bicep template file    | `./eslz/landingZones/deploy.bicep`                                                                               |
+| Bicep parameters file  | `./eslz/landingZones/.parameters/parameters.json` <br> `./eslz/landingZones/.parameters/policy.assignment.parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json` |
+| json file for Tags     | `./eslz/landingZones/lzTags.json`                                                                                |
+
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
+
+| Parameter Name                       | Description                                                             |
+| :------------------------------------| :-----------------------------------------------------------------------|
+| `billingAccount`                     | Billing Account Number                                                  |
+| `enrollmentAccount`                  | Enrollment Account Number                                               |
+| `subscriptionAlias`                  | Subscription Alias                                                      |
+| `subscriptionDisplayName`            | Subscription Display Name                                               |
+| `subscriptionWorkload`               | Subscription Workload                                                   |
+| `managementGroupId`                  | Management Group ID under which newly created Subscription will be moved|
+| `subscriptionOwnerId`                | Subscription Owner ID - UPN                                             |
+| `suffix`                             | Suffix                                                                  |
+| `subRoleAssignments`                 | Subscription Role Assignments                                           |
+| `rgRoleAssignments`                  | Resource Group Role Assignments                                         |
+| `diagSettingName`                    | Diagnostic Settings Name                                                |
+| `networkSecurityGroups`              | Network Security Groups                                                 |
+| `vnetName`                           | Virtual Network Name                                                    |
+| `vnetAddressPrefixes`                | Virtual Network Address Prefixes                                        |
+| `subnets`                            | Subnets                                                                 |
+| `virtualNetworkPeerings`             | Virtual Network Peerings                                                |
+| `storageaccount_sku`                 | Storage Account SKU                                                     |
+| `stgGroupIds`                        | Storage Account sub-resource IDs for Private Endpoint creation          |
+| `publicNetworkAccessForIngestion`    | Public Network Access setting for Ingestion (LAW)                       |
+| `publicNetworkAccessForQuery`        | Public Network Access setting for Query (LAW)                           |
+| `networkAcls`                        | Key Vault Network ACLs                                                  |
+| `sqlAdministratorLogin`              | Azure SQL Adminstrator Login ID                                         |
+| `sqlAdministratorLoginPassword`      | Azure SQL Adminstrator Password                                         |
+| `administrators`                     | Azure SQL Administrators Configuration                                  |
+| `databases`                          | Azure SQL Databases configuration                                       |
+| `virtualMachines`                    | Azure Virtual Machines configuration                                    |
+| `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                      |
+| `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)  |
+| `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                    |
+
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "privateDnsZones": {
+            "value": [
+                "privatelink.adx.monitor.azure.us",
+                "privatelink.afs.azure.net",
+                "privatelink.agentsvc.azure-automation.us",
+                "privatelink.api.ml.azure.us",
+                "privatelink.azconfig.azure.us",
+                "privatelink.azure-automation.us",
+                "privatelink.azurecr.us",
+                "privatelink.azure-devices.net",
+                "privatelink.azure-devices.us",
+                "privatelink.azurehdinsight.us",
+                "privatelink.azuresynapse.usgovcloudapi.net",
+                "privatelink.azurewebsites.us",
+                "privatelink.batch.usgovcloudapi.net",
+                "privatelink.blob.core.usgovcloudapi.net",
+                "privatelink.cassandra.cosmos.azure.us",
+                "privatelink.cognitiveservices.azure.us",
+                "privatelink.database.usgovcloudapi.net",
+                "privatelink.dev.azuresynapse.usgovcloudapi.net",
+                "privatelink.dfs.core.usgovcloudapi.net",
+                "privatelink.documents.azure.us",
+                "privatelink.eventgrid.windows.net",
+                "privatelink.file.core.usgovcloudapi.net",
+                "privatelink.gremlin.cosmos.azure.us",
+                "privatelink.mariadb.database.usgovcloudapi.net",
+                "privatelink.mongo.cosmos.azure.us",
+                "privatelink.monitor.azure.us",
+                "privatelink.mysql.database.usgovcloudapi.net",
+                "privatelink.notebooks.usgovcloudapi.net",
+                "privatelink.ods.opinsights.azure.us",
+                "privatelink.oms.opinsights.azure.us",
+                "privatelink.postgres.database.usgovcloudapi.net",
+                "privatelink.prod.migration.windowsazure.us",
+                "privatelink.queue.core.usgovcloudapi.net",
+                "privatelink.redis.cache.usgovcloudapi.net",
+                "privatelink.search.windows.us",
+                "privatelink.servicebus.usgovcloudapi.net",
+                "privatelink.servicebus.windows.us",
+                "privatelink.signalr.azure.us",
+                "privatelink.siterecovery.windowsazure.us",
+                "privatelink.sql.azuresynapse.usgovcloudapi.net",
+                "privatelink.table.core.usgovcloudapi.net",
+                "privatelink.table.cosmos.azure.us",
+                "privatelink.udc.backup.windowsazure.us",
+                "privatelink.ude.backup.windowsazure.us",
+                "privatelink.uga.backup.windowsazure.us",
+                "privatelink.ugi.backup.windowsazure.us",
+                "privatelink.ugt.backup.windowsazure.us",
+                "privatelink.ugv.backup.windowsazure.us",
+                "privatelink.vaultcore.usgovcloudapi.net",
+                "privatelink.web.core.usgovcloudapi.net"
+            ]
+        }
+    }
+}
+```
+</details>
+
+### Parameter values provided through GitHub Secrets in Workflow
+GitHub Workflow file - `.github/workflows/3-platform-vnets.yml`
+
+| Parameter Name                          | GitHub Secret Name                |
+| :---------------------------------------| :-------------------------------- |
+| `location`                              | `AZURE_LOCATION`                  |
+| `hubVnetSubscriptionId`                 | `AZURE_CONNSUBSCRIPTIONID`        |
+| `mgmtsubid`                             | `AZURE_MGMTSUBSCRIPTIONID`        |
+| `diagnosticWorkspaceId`                 | `AZURE_LAWORKSPACEID`             |
+| `diagnosticStorageAccountId`            | `AZURE_DIAGSTORAGEACCTID`         |
+| `diagnosticEventHubName`                | `AZURE_DIAGEHNAME`                |
+| `diagnosticEventHubAuthorizationRuleId` | `AZURE_DIAGEHAUTHRULEID`          |
+| `enrollmentID`                          | `AZURE_ENROLLMENTID`              |
+
+
