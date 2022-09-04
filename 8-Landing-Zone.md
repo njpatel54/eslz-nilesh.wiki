@@ -200,13 +200,43 @@ Here's an example of `lzTags.json` file:
 |:-----------------------|:-----------------------------------------------------------------------------|
 | sub                    | `./eslz/landingZones/wrapperModule/createSub.bicep`                          |
 
-#### Parameter Usage:`billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`
-
-The `billingAccount` parameter accepts a string value for Billing Account number.
+#### Parameter Usage: `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`
 
 | Name               | Description                              |
 | :------------------| :----------------------------------------|
 | `billingAccount`   | Billing Account Number                   |
+
+Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"billingAccount": {
+    "value": "xxxxxxxx"
+},
+"enrollmentAccount": {
+    "value": "xxxxxx"
+},
+"subscriptionAlias": {
+    "value": "mySubscription"
+},
+"subscriptionDisplayName": {
+    "value": "mySubscription"
+},
+"subscriptionWorkload": {
+    "value": "Production"
+},
+"managementGroupId": {
+    "value": "mg-A2g-Landing-Zones"
+},
+"subscriptionOwnerId": {
+    "value": ""
+}
+```
+
+</details>
 
 ### 3. Create Resoruce Groups
 
