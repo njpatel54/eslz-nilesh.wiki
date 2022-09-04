@@ -162,3 +162,22 @@ Here's an example of `lzTags.json` file:
 2. `combinedTags` variable is created by combining two values (`dynamictags` & `tags.lzTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
 
     **var combinedTags = union(dynamictags, tags.lzTags.value)**
+
+
+## This workflow carries out following tasks.
+
+**Important** - Make sure that you have completed [Post deployment tasks - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
+
+
+1.  [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
+2.  [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
+3.  [Create Hub Virtual Network](#3-create-hub-virtual-network)
+4.  [Attach NSG to AzureBastionSubnet](#4-attach-nsg-to-azurebastionsubnet)
+5.  [Create Spoke Resoruce Group(s)](#5-create-spoke-resoruce-groups)
+6.  [Create Spoke Virtual Network(s)](#6-create-spoke-virtual-networks)
+7.  [Create Public IP Address for Azure Firewall](#7-create-public-ip-address-for-azure-firewall)
+8.  [Create Fireall Policy and Firewall Policy Rule Collection Groups](#8-create-fireall-policy-and-firewall-policy-rule-collection-groups)
+9.  [Create Firewall](#9-create-firewall)
+10. [Create Public IP Address for Azure Bastion Host](#10-create-public-ip-address-for-azure-bastion-host)
+11. [Create Azure Bastion Host](#11-create-azure-bastion-host)
+12. [Create Resource Group for Private DNS Zones](#12-create-resource-group-for-private-dns-zones)
