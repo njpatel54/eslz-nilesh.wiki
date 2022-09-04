@@ -190,9 +190,23 @@ Here's an example of `lzTags.json` file:
 
 ### 1. Retrieve exisiting Key Vault (From Management Subscription)
 
+**Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in earlier step. Key Vault contains several secrets that will be utilized by Azure resources during their creation/configuration.
 
 ### 2. Create Subscription
 
+**Module (sub)** - This part of the Bicep code will create **Azure Subscription** using `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| sub                    | `./eslz/landingZones/wrapperModule/createSub.bicep`                          |
+
+#### Parameter Usage:`billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`
+
+The `billingAccount` parameter accepts a string value for Billing Account number.
+
+| Name               | Description                              |
+| :------------------| :----------------------------------------|
+| `billingAccount`   | Billing Account Number                   |
 
 ### 3. Create Resoruce Groups
 
@@ -232,7 +246,7 @@ Here's an example of `lzTags.json` file:
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **3 - platform vnets**.
+3. In the left sidebar, click on the workflow **3 - landing zone**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 
