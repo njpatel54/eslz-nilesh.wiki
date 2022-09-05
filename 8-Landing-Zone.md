@@ -377,6 +377,182 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 6. Create Virtual Network
 
+**Module (lzVnet)** - This part of the Bicep code will create **Virtual Network** using `vnetName`, `vnetAddressPrefixes`, `subnets`, `virtualNetworkPeerings`, `networkSecurityGroups` and `diagSettingName` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzVnet                 | `./eslz/landingZones/wrapperModule/virtualNetwork.bicep`                     |
+
+Here's an example of specifying `vnetName`, `vnetAddressPrefixes`, `subnets`, `virtualNetworkPeerings`, `networkSecurityGroups` and `diagSettingName`:
+
+**Important** 
+- `vnetName` must be configured with appripriate value. 
+- `vnetAddressPrefixes` & `addressPrefix` must be configured with appropriate Address Prefixes. 
+- `remoteVirtualNetworkId` under `virtualNetworkPeerings` must be configured with `resourceId` of **Hub Virtual Network**. 
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"networkSecurityGroups": {
+    "value": [
+    {
+        "name": "nsg-css-prod-usva-vms",
+        "securityRules": [
+        {
+            "name": "AllowInboundBastionHostTraffic",
+            "description": "Controls inboud traffic from Bastion Host",
+            "properties": {
+            "access": "Allow",
+            "direction": "Inbound",
+            "priority": 120,
+            "sourceAddressPrefix": "xx.xx.xx.xx/xx",
+            "destinationAddressPrefix": "*",
+            "protocol": "Tcp",
+            "sourcePortRange": "*",
+            "destinationPortRanges": [
+                "3389",
+                "22"
+            ]
+            }
+        }
+        ],
+        "roleAssignments": []
+    }
+    ]
+},
+"vnetName": {
+    "value": "vnet-ccs-prod-usva-lz01"
+},
+"vnetAddressPrefixes": {
+    "value": [
+    "xx.xx.xx.xx/xx"
+    ]
+},
+"subnets": {
+    "value": [
+    {
+        "name": "snet-ccs-prod-usva-app",
+        "addressPrefix": "xx.xx.xx.xx/xx",
+        "serviceEndpoints": [
+        {
+            "service": "Microsoft.EventHub"
+        },
+        {
+            "service": "Microsoft.KeyVault"
+        },
+        {
+            "service": "Microsoft.Storage"
+        },
+        {
+            "service": "Microsoft.Sql"
+        },
+        {
+            "service": "Microsoft.Web"
+        }
+        ],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+    },
+    {
+        "name": "snet-ccs-prod-usva-data",
+        "addressPrefix": "xx.xx.xx.xx/xx",
+        "serviceEndpoints": [
+        {
+            "service": "Microsoft.EventHub"
+        },
+        {
+            "service": "Microsoft.KeyVault"
+        },
+        {
+            "service": "Microsoft.Storage"
+        },
+        {
+            "service": "Microsoft.Sql"
+        },
+        {
+            "service": "Microsoft.Web"
+        }
+        ],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+    },
+    {
+        "name": "snet-ccs-prod-usva-mgmt",
+        "addressPrefix": "xx.xx.xx.xx/xx",
+        "serviceEndpoints": [
+        {
+            "service": "Microsoft.EventHub"
+        },
+        {
+            "service": "Microsoft.KeyVault"
+        },
+        {
+            "service": "Microsoft.Storage"
+        },
+        {
+            "service": "Microsoft.Sql"
+        },
+        {
+            "service": "Microsoft.Web"
+        }
+        ],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+    },
+    {
+        "name": "snet-ccs-prod-usva-web",
+        "addressPrefix": "xx.xx.xx.xx/xx",
+        "serviceEndpoints": [
+        {
+            "service": "Microsoft.EventHub"
+        },
+        {
+            "service": "Microsoft.KeyVault"
+        },
+        {
+            "service": "Microsoft.Storage"
+        },
+        {
+            "service": "Microsoft.Sql"
+        },
+        {
+            "service": "Microsoft.Web"
+        }
+        ],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+    }
+    ]
+},
+"virtualNetworkPeerings": {
+    "value": [
+    {
+        "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
+        "allowForwardedTraffic": true,
+        "allowGatewayTransit": false,
+        "allowVirtualNetworkAccess": true,
+        "useRemoteGateways": false,
+        "remotePeeringEnabled": true,
+        "remotePeeringAllowVirtualNetworkAccess": true,
+        "remotePeeringAllowForwardedTraffic": true
+    }
+    ]
+},
+"diagSettingName": {
+    "value": "logging-diagSetting-local"
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                               |
+| :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 ### 7. Create Storage Account
 
