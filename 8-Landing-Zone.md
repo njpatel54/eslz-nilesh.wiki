@@ -270,6 +270,34 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 4. Create Log Analytics Workspace
 
+**Module (lzLoga)** - This part of the Bicep code will create **Log Analytics Workspace** using `publicNetworkAccessForIngestion` and `publicNetworkAccessForQuery` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzLoga                 | `./eslz/landingZones/wrapperModule/logAnalytics.bicep`                       |
+
+Here's an example of specifying `publicNetworkAccessForIngestion` and `publicNetworkAccessForQuery`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"publicNetworkAccessForIngestion": {
+    "value": "Disabled"
+},
+"publicNetworkAccessForQuery": {
+    "value": "Disabled"
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                            |
+| :---------------------------| :------------------------------- |:-------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
 
 ### 5. Configure Subscription
 
