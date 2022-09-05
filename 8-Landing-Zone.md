@@ -264,6 +264,9 @@ param resourceGroups array = [
 
 Here's an example of `rgRoleAssignments` parameter.
 
+**Important** 
+- `roleDefinitionIdOrName` and `principalIds` must be configured with appropriate values.
+
 <details>
 
 <summary>Parameter JSON format</summary>
@@ -325,24 +328,41 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 5. Configure Subscription
 
-**Module (subConfig)** - This part of the Bicep code will create **Log Analytics Workspace** using `subRoleAssignments` and `publicNetworkAccessForQuery` parameters defined in `parameters.json` file.
+**Module (subConfig)** - This part of the Bicep code will create **Log Analytics Workspace** using `subRoleAssignments` and `diagSettingName` parameters defined in `parameters.json` file.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
 | subConfig              | `./eslz/landingZones/wrapperModule/subconfig.bicep`                          |
 
-Here's an example of specifying `publicNetworkAccessForIngestion` and `publicNetworkAccessForQuery`:
+Here's an example of specifying `subRoleAssignments` and `diagSettingName`:
+
+**Important** 
+- `roleDefinitionIdOrName` and `principalIds` must be configured with appropriate values.
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
-"publicNetworkAccessForIngestion": {
-    "value": "Disabled"
+"subRoleAssignments": {
+    "value": [
+    {
+        "roleDefinitionIdOrName": "Contributor",
+        "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        ]
+    },
+    {
+        "description": "Subscription owner",
+        "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        ]
+    }
+    ]
 },
-"publicNetworkAccessForQuery": {
-    "value": "Disabled"
+"diagSettingName": {
+    "value": "logging-diagSetting-local"
 }
 ```
 
@@ -350,9 +370,10 @@ Here's an example of specifying `publicNetworkAccessForIngestion` and `publicNet
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
-| Parameter(s)                | Value                            | Description                            |
-| :---------------------------| :------------------------------- |:-------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
+| Parameter(s)                | Value                            | Description                               |
+| :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 ### 6. Create Virtual Network
 
