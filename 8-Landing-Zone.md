@@ -202,6 +202,9 @@ Here's an example of `lzTags.json` file:
 
 Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`:
 
+**Important** 
+- `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId` must be configured with appropriate values.
+
 <details>
 
 <summary>Parameter JSON format</summary>
@@ -226,7 +229,7 @@ Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscrip
     "value": "mg-A2g-Landing-Zones"
 },
 "subscriptionOwnerId": {
-    "value": ""
+    "value": "your@email.com"
 }
 ```
 
