@@ -556,6 +556,43 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 7. Create Storage Account
 
+**Module (lzSa)** - This part of the Bicep code will create **Storage Account** using `storageaccount_sku`, `stgGroupIds` and `diagSettingName` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzSa                 | `./eslz/landingZones/wrapperModule/storage.bicep`                              |
+
+Here's an example of specifying `storageaccount_sku`, `stgGroupIds` and `diagSettingName` :
+
+**Important** 
+- `storageaccount_sku` must be configured with appripriate value. 
+- `stgGroupIds` must be configured with appropriate Storage Account sub-resoruce names to create appropriate Private Endpoints. 
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"storageaccount_sku": {
+    "value": "Standard_LRS"
+},
+"stgGroupIds": {
+    "value": [
+    "blob",
+    "table"
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                               |
+| :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
+
 
 ### 8. Create Azure Key Vault
 
