@@ -237,6 +237,31 @@ Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscrip
 
 ### 3. Create Resoruce Groups
 
+**Module (rgs)** - This part of the Bicep code will create **Resoruce Groups** using `resoruceGroups` parameters defined in `deploy.bicep` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| rgs                    | `./eslz/landingZones/wrapperModule/resourceGroup.bicep`                          |
+
+Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```powershell
+param wlRgName string = 'rg-${projowner}-${opscope}-${region}-wl01'
+
+param vnetRgName string = 'rg-${projowner}-${opscope}-${region}-vnet'
+
+param resourceGroups array = [
+  wlRgName
+  vnetRgName
+]
+```
+
+</details>
+
 
 ### 4. Create Log Analytics Workspace
 
