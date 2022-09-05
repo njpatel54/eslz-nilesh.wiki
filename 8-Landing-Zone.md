@@ -200,12 +200,6 @@ Here's an example of `lzTags.json` file:
 |:-----------------------|:-----------------------------------------------------------------------------|
 | sub                    | `./eslz/landingZones/wrapperModule/createSub.bicep`                          |
 
-#### Parameter Usage: `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`
-
-| Name               | Description                              |
-| :------------------| :----------------------------------------|
-| `billingAccount`   | Billing Account Number                   |
-
 Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`:
 
 <details>
