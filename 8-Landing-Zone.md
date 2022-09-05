@@ -596,6 +596,37 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 8. Create Azure Key Vault
 
+**Module (lzAkv)** - This part of the Bicep code will create **Key Vault** using `networkAcls`parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzAkv                 | `./eslz/landingZones/wrapperModule/keyVault.bicep`                              |
+
+Here's an example of specifying `networkAcls` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"networkAcls": {
+    "value": {
+    "bypass": "AzureServices",
+    "defaultAction": "Deny",
+    "ipRules": [],
+    "virtualNetworkRules": []
+    }
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                               |
+| :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 ### 9. Create SQL Server
 
