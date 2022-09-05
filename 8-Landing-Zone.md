@@ -680,7 +680,7 @@ Here's an example of specifying `sqlAdministratorLogin`, `sqlAdministratorLoginP
 
 </details>
 
-We are fetching `sqlAdministratorLogin` and `sqlAdministratorLoginPassword` values using `getSecret` function.
+We are fetching `sqlAdministratorLogin` and `sqlAdministratorLoginPassword` secret values using `getSecret` function.
 
 **akv.getSecret(sqlAdministratorLogin)**
 **akv.getSecret(sqlAdministratorLoginPassword)**
@@ -696,6 +696,114 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 10. Create Virtual Machine(s)
 
+**Module (lzVms)** - This part of the Bicep code will create **Virtual Machine** using `virtualMachines` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzVms                  | `./eslz/landingZones/wrapperModule/virtualMachine.bicep`                     |
+
+Here's an example of specifying `virtualMachines` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"virtualMachines": {
+    "value": [
+    {
+        "osType": "Windows",
+        "licenseType": "",
+        "availabilityZone": 0,
+        "operatingSystem": "Server2019",
+        "virtualMachineSize": "Standard_DS2_v2",
+        "vmAdmin": "vmAdmin",
+        "vmAdminPassword": "vmAdminPassword",
+        "dataDisks": [
+        {
+            "diskSizeGB": 64
+        },
+        {
+            "diskSizeGB": 32
+        }
+        ],
+        "extensionDependencyAgentConfig": {
+        "value": {
+            "enabled": true
+        }
+        },
+        "extensionMonitoringAgentConfig": {
+        "value": {
+            "enabled": true
+        }
+        },
+        "extensionAntiMalwareConfig": {
+        "value": {
+            "enabled": true,
+            "settings": {
+            "AntimalwareEnabled": "true",
+            "Exclusions": {
+                "Extensions": ".ext1;.ext2",
+                "Paths": "c:\\excluded-path-1;c:\\excluded-path-2",
+                "Processes": "excludedproc1.exe;excludedproc2.exe"
+            },
+            "RealtimeProtectionEnabled": "true",
+            "ScheduledScanSettings": {
+                "day": "7",
+                "isEnabled": "true",
+                "scanType": "Quick",
+                "time": "120"
+            }
+            }
+        }
+        }
+    },
+    {
+        "osType": "Linux",
+        "licenseType": "",
+        "availabilityZone": 1,
+        "operatingSystem": "UbuntuServer1904",
+        "virtualMachineSize": "Standard_DS2_v2",
+        "vmAdmin": "vmAdmin",
+        "vmAdminPassword": "vmAdminPassword",
+        "dataDisks": [
+        {
+            "diskSizeGB": 64
+        },
+        {
+            "diskSizeGB": 32
+        }
+        ],
+        "extensionDependencyAgentConfig": {
+        "value": {
+            "enabled": true
+        }
+        },
+        "extensionMonitoringAgentConfig": {
+        "value": {
+            "enabled": true
+        }
+        }
+    }
+    ]
+}
+```
+
+</details>
+
+We are fetching `vmAdmin` and `vmAdminPassword` secret values using `getSecret` function.
+
+**akv.getSecret(virtualMachine.vmAdmin)**
+**akv.getSecret(virtualMachine.vmAdminPassword)**
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                          | Description                                                 |
+| :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
+| `subnetResourceId`     | `resourceId(sub.outputs.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', vnetName, lzVMsSubnetName)`                | `resourceId` of `lzVMsSubnetName` subnet                  |
+| `vmAdmin`                   | `akv.getSecret(virtualMachine.vmAdmin)`        | Fetching `vmAdmin` secret from `akv` resource              |
+| `vmAdminPassword`           | `akv.getSecret(virtualMachine.vmAdminPassword)`| Fetching `vmAdminPassword` secret from `akv` resource      | 
 
 ### 11. Create Recovery Services Vault
 
