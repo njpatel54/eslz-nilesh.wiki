@@ -807,9 +807,82 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 11. Create Recovery Services Vault
 
+**Module (rsv)** - This part of the Bicep code will create **Recovery Services Vault**.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| rsv                    | `./eslz/landingZones/wrapperModule/recoveryServicesVault.bicep`              |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                         | Description                                                 |
+| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
 
 ### 12. Create Policy Assignment
 
+**Module (policyAssignment)** - This part of the Bicep code will create **Policy Assignment** at Subscription level using `subPolicyAssignments` defined in `policy.assignment.parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| policyAssignment       | `./eslz/landingZones/wrapperModule/policyAssignment.bicep`                   |
+
+Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy Definition(s)**:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"subPolicyAssignments": {
+    "value": [
+        {                    
+            "name": "Deploy-VM-Backup",
+            "description": "Enforce backup for all virtual machines by backing them up to an existing central recovery services vault in the same location and subscription as the virtual machine. Doing this is useful when there is a central team in your organization managing backups for all resources in a subscription. You can optionally include virtual machines containing a specified tag to control the scope of assignment. See https://aka.ms/AzureVMCentralBackupIncludeTag.",
+            "displayName": "Configure backup on virtual machines with a given tag to an existing recovery services vault in the same location",
+            "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-A2g/providers/Microsoft.Authorization/policyDefinitions/Deploy-VM-Backup",
+            "parameters": {
+                "effect": {
+                    "value": "DeployIfNotExists"
+                },
+                "vaultLocation": {
+                    "value": "usgovvirginia"
+                },
+                "inclusionTagName": {
+                    "value": "ProjectID"
+                },
+                "inclusionTagValue": {
+                    "value": [
+                        "LZ01"
+                    ]
+                },
+                "backupPolicyId": {
+                    "value": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourcegroups/rg-ccs-sand-usva-wl01/providers/microsoft.recoveryservices/vaults/rsv-ccs-sand-usva-lz01/backuppolicies/lz01vmbackuppolicy"
+                }
+            },
+            "nonComplianceMessage": "Virutal Machines must be backed up to Recovery Services Vault in the same location.",                    
+            "enforcementMode": "Default",
+            "metadata": {},                    
+            "scope": null,
+            "notScopes": [],
+            "location": "usgovvirginia",
+            "identity": "SystemAssigned",                    
+            "roleDefinitionIds": [
+                "/providers/microsoft.authorization/roleDefinitions/9980e02c-c2be-4d73-94e8-173b1dc7cf3c",
+                "/providers/microsoft.authorization/roleDefinitions/5e467623-bb1f-42f4-a55d-6e525e11384b"
+                ]
+        }    
+    ]      
+}
+```
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                         | Description                                                 |
+| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
 
 ### Steps to Run a GitHub Workflow 
 
