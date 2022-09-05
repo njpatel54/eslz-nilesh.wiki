@@ -630,6 +630,69 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 9. Create SQL Server
 
+**Module (lzSql)** - This part of the Bicep code will create **Key Vault** using `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzSql                  | `./eslz/landingZones/wrapperModule/sql.bicep`                                |
+
+Here's an example of specifying `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` :
+
+**Important** 
+- `sid` and `tenantId` must be configured with appropriate values.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"sqlAdministratorLogin": {
+    "value": "sqlAdministratorLogin"
+},
+"sqlAdministratorLoginPassword": {
+    "value": "sqlAdministratorLoginPassword"
+},
+"administrators": {
+    "value": {
+    "administratorType": "ActiveDirectory",
+    "azureADOnlyAuthentication": "false",
+    "login": "IRAD01 SQL Server Admins",
+    "principalType": "Group",
+    "sid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "tenantId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    }
+},
+"databases": {
+    "value": [
+    {
+        "name": "sqldb-ccs-prod-usva-lz01",
+        "collation": "SQL_Latin1_General_CP1_CI_AS",
+        "skuTier": "GeneralPurpose",
+        "skuName": "GP_Gen5",
+        "skuCapacity": 2,
+        "skuFamily": "Gen5",
+        "maxSizeBytes": 34359738368,
+        "licenseType": "LicenseIncluded"
+    }
+    ]
+}
+```
+
+</details>
+
+We are fetching `sqlAdministratorLogin` and `sqlAdministratorLoginPassword` values using `getSecret` function.
+
+**akv.getSecret(sqlAdministratorLogin)**
+**akv.getSecret(sqlAdministratorLoginPassword)**
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                         | Description                                                 |
+| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
+| `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource |
+| `administratorLoginPassword`| `akv.getSecret(sqlAdministratorLoginPassword)`| Fetching `sqlAdministratorLoginPassword` secret from `akv` resource | 
 
 ### 10. Create Virtual Machine(s)
 
