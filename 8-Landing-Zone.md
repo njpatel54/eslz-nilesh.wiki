@@ -243,7 +243,7 @@ Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscrip
 |:-----------------------|:-----------------------------------------------------------------------------|
 | rgs                    | `./eslz/landingZones/wrapperModule/resourceGroup.bicep`                          |
 
-Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`:
+Here's an example ..
 
 <details>
 
@@ -262,6 +262,11 @@ param resourceGroups array = [
 
 </details>
 
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                            |
+| :---------------------------| :------------------------------- |:-------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
 
 ### 4. Create Log Analytics Workspace
 
