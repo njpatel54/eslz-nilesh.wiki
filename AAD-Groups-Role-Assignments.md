@@ -132,6 +132,7 @@ az ad group list --display-name "Application Owners" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 ```
 
+## Landing Zone
 
 | Group Name                               | Role Assignment Scope            | Role Name                                       |
 | :--------------------------------------- |:-------------------------------- |:----------------------------------------------- |
@@ -142,9 +143,7 @@ az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 ```powershell
 az ad group create --display-name "LZ01 Sub Owner" --mail-nickname "LZ01SubOwner"
 az ad group create --display-name "LZ01 Sub Contributor" --mail-nickname "LZ01SubContributor"
-az ad group create --display-name "LZ01 Private Endpoint Creators" --mail-nickname "LZ01PrivateEndpointCreators"
 az ad group create --display-name "LZ01 SQL Server Admins" --mail-nickname "LZ01SQLServerAdmins"
-az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ01 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
 
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)                                   |
