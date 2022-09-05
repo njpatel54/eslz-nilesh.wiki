@@ -237,13 +237,13 @@ Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscrip
 
 ### 3. Create Resoruce Groups
 
-**Module (rgs)** - This part of the Bicep code will create **Resoruce Groups** using `resoruceGroups` parameters defined in `deploy.bicep` file.
+**Module (rgs)** - This part of the Bicep code will create **Resoruce Groups** using `resoruceGroups` and `rgRoleAssignments` parameters defined in `deploy.bicep` file and `parameters.json` file respectively.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
 | rgs                    | `./eslz/landingZones/wrapperModule/resourceGroup.bicep`                          |
 
-Here's an example ..
+Here's an example of `resoruceGroups` parameter.
 
 <details>
 
@@ -258,6 +258,30 @@ param resourceGroups array = [
   wlRgName
   vnetRgName
 ]
+```
+
+</details>
+
+Here's an example of `rgRoleAssignments` parameter.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"rgRoleAssignments": {
+    "value": [
+    {
+        "subscriptionId": "",
+        "resourceGroupName": "rg-ccs-prod-usva-vnet",
+        "description": "Deploy Private Endpoint - Networking Permissions",
+        "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        ]
+    }
+    ]
+}
 ```
 
 </details>
@@ -301,6 +325,34 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 5. Configure Subscription
 
+**Module (subConfig)** - This part of the Bicep code will create **Log Analytics Workspace** using `subRoleAssignments` and `publicNetworkAccessForQuery` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| subConfig              | `./eslz/landingZones/wrapperModule/subconfig.bicep`                          |
+
+Here's an example of specifying `publicNetworkAccessForIngestion` and `publicNetworkAccessForQuery`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"publicNetworkAccessForIngestion": {
+    "value": "Disabled"
+},
+"publicNetworkAccessForQuery": {
+    "value": "Disabled"
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                            |
+| :---------------------------| :------------------------------- |:-------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
 
 ### 6. Create Virtual Network
 
