@@ -139,11 +139,13 @@ az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 | LZ01 Sub Owner                           | LZ01 Subscription                | Subscription owner                              |
 | LZ01 Sub Contributor                     | LZ01 Subscription                | Contributor                                     |
 | LZ01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator                    |
+| LZ01 Backup Operator                     | rg-ccs-sand-usva-mgmt            | Backup Operator                                 |
 
 ```powershell
 az ad group create --display-name "LZ01 Sub Owner" --mail-nickname "LZ01SubOwner"
 az ad group create --display-name "LZ01 Sub Contributor" --mail-nickname "LZ01SubContributor"
 az ad group create --display-name "LZ01 SQL Server Admins" --mail-nickname "LZ01SQLServerAdmins"
+az ad group create --display-name "LZ01 Backup Operator" --mail-nickname "LZ01BackupOperator"
 ```
 
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)                                   |
