@@ -24,6 +24,7 @@ Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 | `authorizationRules`              | Array of Authorization Rules for Event Hub Namespce                                        |
 | `eventHubs`                       | Azure of Event Hubs                                                                        |
 | `kvRoleAssignments`               | Key Vault Role Assignments                                                                 |
+| `diagSettingName`                 | Diagnostics Settings Name                                                                  |
 | `projowner`                       | Project Owner (e.g. `ccs`, `proj`)                                                         |
 | `opscope`                         | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
 | `region`                          | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
