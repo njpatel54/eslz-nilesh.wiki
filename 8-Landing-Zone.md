@@ -20,6 +20,10 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | `managementGroupId`                  | Management Group ID under which newly created Subscription will be moved|
 | `subscriptionOwnerId`                | Subscription Owner ID - UPN                                             |
 | `suffix`                             | Suffix                                                                  |
+| `lzSqlDeploy`                        | To deploy "lzSql" module or not                                         |
+| `lzVmsDeploy`                        | To deploy "lzVms" module or not                                         |
+| `lzSaDeploy`                         | To deploy "lzSa" module or not                                          |
+| `lzAkvDeploy`                        | To deploy "lzAkv" module or not                                         |
 | `subRoleAssignments`                 | Subscription Role Assignments                                           |
 | `rgRoleAssignments`                  | Resource Group Role Assignments                                         |
 | `diagSettingName`                    | Diagnostic Settings Name                                                |
