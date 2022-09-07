@@ -640,7 +640,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 9. Create Recovery Services Vault (Management Subscription)
 
-**Module (rsv_mgmt)** - This part of the Bicep code will create **Recovery Services Vault**.
+**Module (rsv_mgmt)** - This part of the Bicep code will create **Recovery Services Vault** in **Management** subscription.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -656,7 +656,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 10. Create Recovery Services Vault (Shared Services Subscription)
 
-**Module (rsv_ssvc)** - This part of the Bicep code will create **Recovery Services Vault**.
+**Module (rsv_ssvc)** - This part of the Bicep code will create **Recovery Services Vault** in **Shared Services** subscription.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
