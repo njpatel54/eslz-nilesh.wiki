@@ -180,10 +180,10 @@ Here's an example of `tags.json` file:
 15. [Create Private Endpoint for Storage Account](#15-create-private-endpoint-for-storage-account)
 16. [Retrieve an existing Automation Account resource](#16-retrieve-an-existing-automation-account-resource)
 17. [Create Private Endpoint for Automation Account](#17-create-private-endpoint-for-automation-account)
-18. [Create Azure Monitor Private Link Scope](#18-create-azure-monitor-private-link-scope)
-19. [Create Private Endpoint for Azure Monitor Private Link Scope](#19-create-private-endpoint-for-azure-monitor-private-link-scope)
-20. [Retrieve an existing Key Vault resource](#20-retrieve-an-existing-key-vault-resource)
-21. [Create Private Endpoint for Key Vault](#21-create-private-endpoint-for-key-vault)
+18. [Retrieve an existing Key Vault resource](#18-retrieve-an-existing-key-vault-resource)
+19. [Create Private Endpoint for Key Vault](#19-create-private-endpoint-for-key-vault)
+<!--20. [Create Azure Monitor Private Link Scope](#20-create-azure-monitor-private-link-scope)
+21. [Create Private Endpoint for Azure Monitor Private Link Scope](#21-create-private-endpoint-for-azure-monitor-private-link-scope)-->
 
 ## Steps to Run a GitHub Workflow 
 
@@ -1407,49 +1407,12 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `aa.id`        | `resourceId` of `aa` resoruce         |
 
-### 18. Create Azure Monitor Private Link Scope
 
-**Module (ampls)** - This part of the Bicep code will create **Azure Monitor Private Link Scope** resource so set of Azure Monitor resources can be configured to be accessed through private endpoint.
-
-An Azure Monitor Private Link connects a private endpoint to a set of Azure Monitor resources (Log Analytics Workspace, App Insights, Data Collection Endpoints) through an [Azure Monitor Private Link Scope (AMPLS)](https://docs.microsoft.com/en-us/azure/azure-monitor/logs/private-link-security).
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| ampls                  | `./eslz/modules/insights/privateLinkScopes/deploy.bicep`                     |
-
-
-
-### 19. Create Private Endpoint for Azure Monitor Private Link Scope
-
-**Module (amplsPe)** - This part of the Bicep code will create **Private Endpoint** for Azure Monitor Private Link Scope (groupIds = `azuremonitor`). 
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| amplsPe                | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
-
-#### Private Endpoint details
-
-Key thing to note here is that we are creating **Priate Endpoint** in **Connectivity Subscription** utilizing local **Subnet** and **Private DNS Zones**.
-
-| Property Name           |  Property Value                                                                                                                        |
-|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
-| `groupIds`              | `azuremonitor`                                                                                                                         |
-| `subnetResourceId`      | `resourceId(hubVnetSubscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', hubVnetName, peSubnetName)`                |
-| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.monitor.azure.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.oms.opinsights.azure.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.ods.opinsights.azure.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.agentsvc.azure-automation.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')`         |
-
-Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
-
-| Parameter(s)                    | Value                             | Description                           |
-| :-------------------------------| :---------------------------------|:------------------------------------- |
-| `serviceResourceId`             | `ampls.outputs.resourceId`        | `resourceId` output of `ampls` module |
-
-
-
-### 20. Retrieve an existing Key Vault resource
+### 18. Retrieve an existing Key Vault resource
 
 **Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
-### 21. Create Private Endpoint for Key Vault
+### 19. Create Private Endpoint for Key Vault
 
 **Module (akvPe)** - This part of the Bicep code will create **Private Endpoint** for Key Vault (groupIds = `vault`). 
 
@@ -1472,6 +1435,45 @@ Following input parameters are using values from resource/module properties, mod
 | Parameter(s)                    | Value          | Description                           |
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `akv.id`       | `resourceId` of `akv` resoruce        |
+
+<!--
+### 20. Create Azure Monitor Private Link Scope
+
+**Module (ampls)** - This part of the Bicep code will create **Azure Monitor Private Link Scope** resource so set of Azure Monitor resources can be configured to be accessed through private endpoint.
+
+An Azure Monitor Private Link connects a private endpoint to a set of Azure Monitor resources (Log Analytics Workspace, App Insights, Data Collection Endpoints) through an [Azure Monitor Private Link Scope (AMPLS)](https://docs.microsoft.com/en-us/azure/azure-monitor/logs/private-link-security).
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| ampls                  | `./eslz/modules/insights/privateLinkScopes/deploy.bicep`                     |
+
+
+
+### 21. Create Private Endpoint for Azure Monitor Private Link Scope
+
+**Module (amplsPe)** - This part of the Bicep code will create **Private Endpoint** for Azure Monitor Private Link Scope (groupIds = `azuremonitor`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| amplsPe                | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+#### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Connectivity Subscription** utilizing local **Subnet** and **Private DNS Zones**.
+
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `azuremonitor`                                                                                                                         |
+| `subnetResourceId`      | `resourceId(hubVnetSubscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', hubVnetName, peSubnetName)`                |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.monitor.azure.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.oms.opinsights.azure.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.ods.opinsights.azure.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.agentsvc.azure-automation.us')` <br> `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')`         |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value                             | Description                           |
+| :-------------------------------| :---------------------------------|:------------------------------------- |
+| `serviceResourceId`             | `ampls.outputs.resourceId`        | `resourceId` output of `ampls` module |
+-->
+
 
 ### Steps to Run a GitHub Workflow 
 

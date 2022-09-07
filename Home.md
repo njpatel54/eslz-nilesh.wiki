@@ -1,7 +1,5 @@
 Welcome to the wiki!
 
 <!--
-/*
-Test
-*/
+This is the way to commont out in markdown file.
 -->
