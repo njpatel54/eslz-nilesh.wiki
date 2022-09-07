@@ -644,7 +644,7 @@ Following input parameters are using values from resource/module properties, mod
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rsv_mgmt               | `../modules/recoveryServices/vaults/deploy.bicep`                            |
+| rsv_mgmt               | `./modules/recoveryServices/vaults/deploy.bicep`                             |
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
@@ -660,7 +660,7 @@ Following input parameters are using values from resource/module properties, mod
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rsv_ssvc               | `../modules/recoveryServices/vaults/deploy.bicep`                            |
+| rsv_ssvc               | `./modules/recoveryServices/vaults/deploy.bicep`                             |
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
