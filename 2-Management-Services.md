@@ -38,6 +38,7 @@ GitHub Workflow file - `.github/workflows/2-management-services.yml`
 | :-----------------------| :-------------------------------- |
 | `location`              | `AZURE_LOCATION`                  |
 | `mgmtsubid`             | `AZURE_MGMTSUBSCRIPTIONID`        |
+| `ssvcsubid`             | `AZURE_SSVCSUBSCRIPTIONID`        |
 | `tenantid`              | `AZURE_TENANTID`                  |
 | `enrollmentID`          | `AZURE_ENROLLMENTID`              |
 
@@ -639,7 +640,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 9. Create Recovery Services Vault (Management Subscription)
 
-**Module (rsv)** - This part of the Bicep code will create **Recovery Services Vault**.
+**Module (rsv_mgmt)** - This part of the Bicep code will create **Recovery Services Vault**.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -655,7 +656,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 10. Create Recovery Services Vault (Shared Services Subscription)
 
-**Module (rsv)** - This part of the Bicep code will create **Recovery Services Vault**.
+**Module (rsv_ssvc)** - This part of the Bicep code will create **Recovery Services Vault**.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
