@@ -123,7 +123,7 @@ az ad group list --display-name "Sandbox Sub Owner" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Private Endpoint Creators" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Management Private Endpoint Creators" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Connectivity Private Endpoint Creators" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "Identity Private Endpoint Creators"  --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Identity Private Endpoint Creators" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Shared Services Private Endpoint Creators" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Sandbox Private Endpoint Creators" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Bastion Host Reader" --query "[].{ID:id}" -o tsv
