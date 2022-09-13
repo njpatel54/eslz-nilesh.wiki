@@ -164,3 +164,19 @@ az ad group create --display-name "LZ01 Private Endpoint Creators" --mail-nickna
 az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ01 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
 
+<!-- 
+az ad group list --display-name "LZ03 Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZ03 Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZ03 SQL Server Admins" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZ03 Backup Operator" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZ03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+
+
+az ad group create --display-name "LZ03 Sub Owner" --mail-nickname "LZ03SubOwner"
+az ad group create --display-name "LZ03 Sub Contributor" --mail-nickname "LZ03SubContributor"
+az ad group create --display-name "LZ03 SQL Server Admins" --mail-nickname "LZ03SQLServerAdmins"
+az ad group create --display-name "LZ03 Backup Operator" --mail-nickname "LZ03BackupOperator"
+az ad group create --display-name "LZ03 Private Endpoint Creators" --mail-nickname "LZ03PrivateEndpointCreators"
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+
+-->
