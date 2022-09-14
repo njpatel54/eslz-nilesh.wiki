@@ -27,7 +27,7 @@
 
 | Folder                                                        | Contains                                                      |  Example                                            |
 |:--------------------------------------------------------------|:--------------------------------------------------------------|:----------------------------------------------------|
-| ./eslz/managementServices/policy/**policySetDefinitions**/    | Policy-Set Definitions <br> Parameters file for each of the policy definitions in policy-set              | `<PolicySet_Definition_FileName>.json` <br> `<PolicySet_Definition_FileName>.parameters.json`                |
+| ./eslz/managementServices/policy/**policySetDefinitions**/    | Policy-Set Definitions <br> <br> <br> Parameters file for each of the policy definitions in policy-set              | `<PolicySet_Definition_FileName>.json` <br> `<PolicySet_Definition_FileName>.parameters.json`                |
 
 ### Custom Policy & Policy-Set Definition Location
 
