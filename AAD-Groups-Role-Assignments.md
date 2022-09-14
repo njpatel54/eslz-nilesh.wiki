@@ -147,13 +147,13 @@ az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 | LZ01 Sub Owner                           | LZ01 Subscription                | Subscription owner                              |
 | LZ01 Sub Contributor                     | LZ01 Subscription                | Contributor                                     |
 | LZ01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator                    |
-| LZ01 Backup Operator                     | rg-ccs-sand-usva-mgmt            | Backup Operator                                 |
+| LZ01 Backup Contributor                  | rg-ccs-sand-usva-mgmt            | Backup Contributor                              |
 
 ```powershell
 az ad group create --display-name "LZ01 Sub Owner" --mail-nickname "LZ01SubOwner"
 az ad group create --display-name "LZ01 Sub Contributor" --mail-nickname "LZ01SubContributor"
 az ad group create --display-name "LZ01 SQL Server Admins" --mail-nickname "LZ01SQLServerAdmins"
-az ad group create --display-name "LZ01 Backup Operator" --mail-nickname "LZ01BackupOperator"
+az ad group create --display-name "LZ01 Backup Contributor" --mail-nickname "LZ01BackupContributor"
 ```
 ## Landing Zone - Role Assignments related to Privated Endpoint configuration
 
@@ -177,14 +177,14 @@ az ad group member add --group "Private Endpoint Creators" --member-id $(az ad g
 az ad group list --display-name "LZ03 Sub Owner" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "LZ03 Sub Contributor" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "LZ03 SQL Server Admins" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZ03 Backup Operator" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZ03 Backup Contributor" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "LZ03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv
 
 
 az ad group create --display-name "LZ03 Sub Owner" --mail-nickname "LZ03SubOwner"
 az ad group create --display-name "LZ03 Sub Contributor" --mail-nickname "LZ03SubContributor"
 az ad group create --display-name "LZ03 SQL Server Admins" --mail-nickname "LZ03SQLServerAdmins"
-az ad group create --display-name "LZ03 Backup Operator" --mail-nickname "LZ03BackupOperator"
+az ad group create --display-name "LZ03 Backup Contributor" --mail-nickname "LZ03BackupContributor"
 az ad group create --display-name "LZ03 Private Endpoint Creators" --mail-nickname "LZ03PrivateEndpointCreators"
 az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 
