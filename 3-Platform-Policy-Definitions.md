@@ -20,6 +20,12 @@
   - Contains json file(s) with parameters for each of the policy definitions in policy-set.
       - e.g. <PolicySet_Definition_FileName>.parameters.json
 
+
+| Folder `./eslz/managementServices/policy/policyDefinitions/`  |  Example                                            |
+|:--------------------------------------------------------------|:----------------------------------------------------|
+| Contains json file(s) representing Policy Definitions         | `<Policy_Definition_FileName>.json`                 |
+
+
 ### Custom Policy & Policy-Set Definition Location
 
 Our **Custom Policy & Policy-Set Definitions** are created/saved at **Management Group (mg-A2g)**. So they can be assigned to resources within child management groups and all of its child resources. More info on [Definition Location](https://docs.microsoft.com/en-us/azure/governance/policy/concepts/scope#definition-location).
