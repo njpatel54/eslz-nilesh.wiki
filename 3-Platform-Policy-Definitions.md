@@ -9,7 +9,7 @@
 
 **Note** - To avoid [template limits](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#template-limits) we need to separate out custom policy defition creation in 3 separate modules - thereby 3 Bicep template files listed above.
 
-**Folder Structure**
+### Folder Structure
 
 Folders `./eslz/policy/policyDefinitions/` and `./eslz/policy/policySetDefinitions/` contains set of files that makes up Policy and Policy-Set definitions as memtnioned below.
 
