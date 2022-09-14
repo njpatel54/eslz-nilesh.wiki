@@ -27,7 +27,7 @@
 
 | Folder                                                        | Contains                                                      |  Example                                            |
 |:--------------------------------------------------------------|:--------------------------------------------------------------|:----------------------------------------------------|
-| **policySetDefinitions**    | Policy-Set Definitions <br> <br> <br> Parameters file for each of the policy definitions in policy-set              | `<PolicySet_Definition_FileName>.json` <br> <br> `<PolicySet_Definition_FileName>.parameters.json`                |
+| **policySetDefinitions**    | <br> Policy-Set Definitions <br> <br> <br> Parameters file for each of the policy definitions in policy-set              | `<PolicySet_Definition_FileName>.json` <br> <br> `<PolicySet_Definition_FileName>.parameters.json`                |
 
 ### Custom Policy & Policy-Set Definition Location
 
