@@ -1,3 +1,4 @@
+## Management Group level Role Assignments
 
 | Parameter Name                    | Group Name                               | Role Assignment Scope            | Role Name                   |
 | :---------------------------------| :--------------------------------------- |:-------------------------------- |:--------------------------- |
@@ -9,6 +10,7 @@
 az ad group create --display-name "Management Group Reader" --mail-nickname "ManagementGroupReader"
 az ad group create --display-name "Management Group Contributor" --mail-nickname "ManagementGroupContributor"
 ```
+## Subscription level Role Assignments
 
 | Parameter Name                    | Group Name                               | Role Assignment Scope            | Role Name                   |
 | :---------------------------------| :--------------------------------------- |:-------------------------------- |:--------------------------- |
@@ -42,6 +44,8 @@ az ad group create --display-name "Shared Services Sub Owner" --mail-nickname "S
 az ad group create --display-name "Sandbox Sub Owner" --mail-nickname "SandboxSubOwner"
 ```
 
+## Role Assignments related to Privated Endpoint configuration
+
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)                                   |
 | :---------------------------------------- |:-------------------------------- |:------------------------ |:---------------------------------------------------- |
 | Private Endpoint Creators                 | Connectivity Subscription        | rg-ccs-prod-usva-dnsz    | Deploy Private Endpoint - Private DNS A Contributor  |
@@ -72,6 +76,8 @@ az ad group member add --group "Private Endpoint Creators" --member-id $(az ad g
 az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Sandbox Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
 
+## Role Assignments related to Bastion Host
+
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)   |
 | :---------------------------------------- |:-------------------------------- |:------------------------ |:-------------------- |
 | Bastion Host Reader                       | Connectivity Subscription        | rg-ccs-prod-usva-vnet    | Bastion Host Reader  |
@@ -79,6 +85,8 @@ az ad group member add --group "Private Endpoint Creators" --member-id $(az ad g
 ```powershell
 az ad group create --display-name "Bastion Host Reader" --mail-nickname "BastionHostReader" 
 ```
+
+## Role Assignments related to Security Admin, Application Owners & Network Admins
 
 | Group Name                  | Role Assignment Scope            | Role Name (Custom)                  |
 | :---------------------------|:-------------------------------- |:----------------------------------- |
@@ -132,7 +140,7 @@ az ad group list --display-name "Application Owners" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 ```
 
-## Landing Zone
+## Landing Zone - Subscription level Role Assignments
 
 | Group Name                               | Role Assignment Scope            | Role Name                                       |
 | :--------------------------------------- |:-------------------------------- |:----------------------------------------------- |
@@ -147,6 +155,7 @@ az ad group create --display-name "LZ01 Sub Contributor" --mail-nickname "LZ01Su
 az ad group create --display-name "LZ01 SQL Server Admins" --mail-nickname "LZ01SQLServerAdmins"
 az ad group create --display-name "LZ01 Backup Operator" --mail-nickname "LZ01BackupOperator"
 ```
+## Landing Zone - Role Assignments related to Privated Endpoint configuration
 
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)                                   |
 | :---------------------------------------- |:-------------------------------- |:------------------------ |:---------------------------------------------------- |
