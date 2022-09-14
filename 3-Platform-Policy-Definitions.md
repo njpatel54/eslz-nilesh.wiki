@@ -23,7 +23,7 @@
 
 | Folder                                                        | Contains                                                      |  Example                                            |
 |:--------------------------------------------------------------|:--------------------------------------------------------------|:----------------------------------------------------|
-| `./eslz/managementServices/policy/policyDefinitions/`         | json file(s) representing Policy Definitions                  | `<Policy_Definition_FileName>.json`                 |
+| `./eslz/managementServices/policy/**policyDefinitions/**`         | json file(s) representing Policy Definitions                  | `<Policy_Definition_FileName>.json`                 |
 
 | Folder                                                        | Contains                                                      |  Example                                            |
 |:--------------------------------------------------------------|:--------------------------------------------------------------|:----------------------------------------------------|
