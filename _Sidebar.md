@@ -4,7 +4,7 @@
   * [VS Code & GitHub Repo](https://github.com/njpatel54/eslz-nilesh/wiki/VS-Code-GitHub-Repo)
   * [AAD Groups & Role Assignments](https://github.com/njpatel54/eslz-nilesh/wiki/AAD-Groups-Role-Assignments)
   * [Pre-requisites](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites)
-  * [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1--Management-Groups)
+  * [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups)
   * [2 - Management Services](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services)
   * [3 - Platform Policy Definitions](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-Policy-Definitions)
   * [4 - Custom Role Definitions](https://github.com/njpatel54/eslz-nilesh/wiki/4-Custom-Role-Definitions)
