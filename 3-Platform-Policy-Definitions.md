@@ -10,15 +10,15 @@
 **Note** - To avoid [template limits](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#template-limits) we need to separate out custom policy defition creation in 3 separate modules - thereby 3 Bicep template files listed above.
 
 **Folder --> ./eslz/managementServices/policy/policyDefinitions/**  
-  - Contains json file(s) representing Policy Definitions 
-    - e.g. <Policy_Definition_FileName>.json
+  - Contains json file(s) representing Policy Definitions
+     - e.g. <Policy_Definition_FileName>.json
 
 **Folder --> ./eslz/managementServices/policy/policySetDefinitions/** 
-  - Contains json file(s) representing Policy-Set Definitions 
-    - e.g. <PolicySet_Definition_FileName>.json 
+  - Contains json file(s) representing Policy-Set Definitions
+      - e.g. <PolicySet_Definition_FileName>.json 
 
   - Contains json file(s) with parameters for each of the policy definitions in policy-set.
-    - e.g. <PolicySet_Definition_FileName>.parameters.json
+      - e.g. <PolicySet_Definition_FileName>.parameters.json
 
 ### Custom Policy & Policy-Set Definition Location
 
