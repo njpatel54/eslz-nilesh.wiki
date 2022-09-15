@@ -171,24 +171,6 @@ Here's an example of `lzTags.json` file:
     **var combinedTags = union(dynamictags, tags.lzTags.value)**
 
 
-## This workflow carries out following tasks.
-
-**Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
-
-
-1.  [Retrieve exisiting Key Vault (From Management Subscription)](#1-retrieve-exisiting-key-vault-from-management-subscription)
-2.  [Create Subscription](#2-create-subscription)
-3.  [Create Resoruce Groups](#3-create-resoruce-groups)
-4.  [Create Log Analytics Workspace](#4-create-log-analytics-workspace)
-5.  [Configure Subscription](#5-configure-subscription)
-6.  [Create Virtual Network](#6-create-virtual-network)
-7.  [Create Storage Account](#7-create-storage-account)
-8.  [Create Azure Key Vault](#8-create-azure-key-vault)
-9.  [Create SQL Server(s)](#9-create-sql-server)
-10. [Create Virtual Machine(s)](#10-create-virtual-machines)
-11. [Create Recovery Services Vault](#11-create-recovery-services-vault)
-12. [Create Policy Assignment](#12-create-policy-assignment)
-
 ## Pre-requistes
 
 1.  [Create Azure Subscription)](#1-create-azure-subscription)
@@ -203,7 +185,6 @@ Here's an example of `lzTags.json` file:
 - `subAlias` must be configured with Subscription Alias value.
 - `subDisplayName` must be configured with Subscription Dispaly Name value.
 
-
 ```powershell
 billingAccountName="xxxxxxx"
 enrollmentAccountName="xxxxxx"
@@ -212,6 +193,7 @@ subDisplayName="lxx"
 subWorkload="Production"
 az account alias create --name $subAlias --billing-scope "/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName" --display-name $subDisplayName --workload $subWorkload
 ```
+
 1. Log in to Azure Portal at https://portal.azure.us
 
 2. Launch Cloud Shell (Make sure it is Bash)
@@ -242,6 +224,26 @@ az ad group create --display-name "LZXX Private Endpoint Creators" --mail-nickna
 az ad group create --display-name "LZXX SQL Server Admins" --mail-nickname "LZXXSQLServerAdmins"
 az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZXX Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
+
+
+
+## This workflow carries out following tasks.
+
+**Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
+
+
+1.  [Retrieve exisiting Key Vault (From Management Subscription)](#1-retrieve-exisiting-key-vault-from-management-subscription)
+2.  [Create Subscription](#2-create-subscription)
+3.  [Create Resoruce Groups](#3-create-resoruce-groups)
+4.  [Create Log Analytics Workspace](#4-create-log-analytics-workspace)
+5.  [Configure Subscription](#5-configure-subscription)
+6.  [Create Virtual Network](#6-create-virtual-network)
+7.  [Create Storage Account](#7-create-storage-account)
+8.  [Create Azure Key Vault](#8-create-azure-key-vault)
+9.  [Create SQL Server(s)](#9-create-sql-server)
+10. [Create Virtual Machine(s)](#10-create-virtual-machines)
+11. [Create Recovery Services Vault](#11-create-recovery-services-vault)
+12. [Create Policy Assignment](#12-create-policy-assignment)
 
 
 ## Steps to Run a GitHub Workflow 
