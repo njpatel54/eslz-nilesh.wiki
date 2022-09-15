@@ -220,11 +220,13 @@ az account alias create --name $subAlias --billing-scope "/providers/Microsoft.B
 
 ### 2. Create & Update Landing Zone Parameter file
 
-**Note** You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
+**Important** - You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
 
 1. If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.parameters.json`. 
 
-2. Once `lzxx.parameters.json` file is created, update the parameters values and save the file.
+2. Once `lzxx.parameters.json` file is created, copy the content from `./eslz/landingZones/.parameters/parameters.json` file into your newly created file.
+
+3. Make necessary parameters updates and save the file. 
 
 3. Now, copy all the content of this file `lzxx.parameters.json` and the overwrite into file `./eslz/landingZones/.parameters/parameters.json`.
 
