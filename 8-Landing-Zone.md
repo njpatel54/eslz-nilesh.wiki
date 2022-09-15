@@ -4,8 +4,11 @@
 |:-----------------------|:-----------------------------------------------------------------------------------------------------------------|
 | GitHub Workflow file   | `.github/workflows/8-landing-zone.yml`                                                                           |
 | Bicep template file    | `./eslz/landingZones/deploy.bicep`                                                                               |
-| Bicep parameters file  | `./eslz/landingZones/.parameters/parameters.json` <br> `./eslz/landingZones/.parameters/policy.assignment.parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json` |
+| Bicep parameters file  | `./eslz/landingZones/lzParameterFiles/.parameters/<lzxx>.parameters.json` <br> `./eslz/landingZones/.parameters/parameters.json` <br> `./eslz/landingZones/.parameters/policy.assignment.parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json` |
 | json file for Tags     | `./eslz/landingZones/lzTags.json`                                                                                |
+
+**Note** Parameter file `./eslz/landingZones/lzParameterFiles/.parameters/<lzxx>.parameters.json` represents each of the landing zone. For example, `./eslz/landingZones/lzParameterFiles/.parameters/lz01.parameters.json` represent configuration for Landing Zone 1 (**lz01**).
+
 
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
@@ -185,6 +188,50 @@ Here's an example of `lzTags.json` file:
 10. [Create Virtual Machine(s)](#10-create-virtual-machines)
 11. [Create Recovery Services Vault](#11-create-recovery-services-vault)
 12. [Create Policy Assignment](#12-create-policy-assignment)
+
+## Pre-requistes
+
+1.  [Create Azure Subscription)](#1-create-azure-subscription)
+2.  [Create & Update Landing Zone Parameter file](#2-create--update-landing-zone-parameter-file)
+
+### 1. Create Azure Subscription
+
+To create Azure Subscription manually, update the values for variables listed below and then run the commands.
+
+```powershell
+billingAccountName="xxxxxxx"
+enrollmentAccountName="xxxxxx"
+subAlias="lzxx"
+subDisplayName="lxx4"
+subWorkload="Production"
+az account alias create --name $subAlias --billing-scope "/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName" --display-name $subDisplayName --workload $subWorkload
+```
+1. Log in to Azure Portal at https://portal.azure.us
+
+2. Launch Cloud Shell (Make sure it is Bash)
+
+3. Copy and paste above code then paste into cloud shell and run it.
+
+### 2. Create & Update Landing Zone Parameter file
+
+**Note** You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
+
+1. If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.parameters.json`. 
+
+2. Once `lzxx.parameters.json` file is created, update the parameters values and save the file.
+
+3. Now, copy all the content of this file `lzxx.parameters.json` and the overwrite into file `./eslz/landingZones/.parameters/parameters.json`.
+
+### 3. Create Security Groups for RBAC Role Assignments
+
+If you are deploying Landing Zone called **lzxx** then create 
+**Create the associated LZ AD Groups
+az ad group create --display-name "LZ04 Sub Owner" --mail-nickname "LZ04SubOwner"
+az ad group create --display-name "LZ04 Sub Contributor" --mail-nickname "LZ04SubContributor"
+az ad group create --display-name "LZ04 Backup Contributor" --mail-nickname "LZ04BackupContributor"
+az ad group create --display-name "LZ04 Private Endpoint Creators" --mail-nickname "LZ04PrivateEndpointCreators"
+az ad group create --display-name "LZ04 SQL Server Admins" --mail-nickname "LZ04SQLServerAdmins"
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ04 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 
 ## Steps to Run a GitHub Workflow 
 
