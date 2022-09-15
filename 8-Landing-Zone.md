@@ -225,13 +225,16 @@ az account alias create --name $subAlias --billing-scope "/providers/Microsoft.B
 ### 3. Create Security Groups for RBAC Role Assignments
 
 If you are deploying Landing Zone called **lzxx** then create 
-**Create the associated LZ AD Groups
-az ad group create --display-name "LZ04 Sub Owner" --mail-nickname "LZ04SubOwner"
-az ad group create --display-name "LZ04 Sub Contributor" --mail-nickname "LZ04SubContributor"
-az ad group create --display-name "LZ04 Backup Contributor" --mail-nickname "LZ04BackupContributor"
-az ad group create --display-name "LZ04 Private Endpoint Creators" --mail-nickname "LZ04PrivateEndpointCreators"
-az ad group create --display-name "LZ04 SQL Server Admins" --mail-nickname "LZ04SQLServerAdmins"
-az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ04 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+
+```powershell
+az ad group create --display-name "LZXX Sub Owner" --mail-nickname "LZXXSubOwner"
+az ad group create --display-name "LZXX Sub Contributor" --mail-nickname "LZXXSubContributor"
+az ad group create --display-name "LZXX Backup Contributor" --mail-nickname "LZXXBackupContributor"
+az ad group create --display-name "LZXX Private Endpoint Creators" --mail-nickname "LZXXPrivateEndpointCreators"
+az ad group create --display-name "LZXX SQL Server Admins" --mail-nickname "LZXXSQLServerAdmins"
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZXX Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+```
+
 
 ## Steps to Run a GitHub Workflow 
 
