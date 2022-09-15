@@ -196,13 +196,19 @@ Here's an example of `lzTags.json` file:
 
 ### 1. Create Azure Subscription
 
-To create Azure Subscription manually, update the values for variables listed below and then run the commands.
+**Important** - To create Azure Subscription manually, update the values for variables listed below and then run the commands.
+
+- `billingAccountName` must be configured with Billing Account ID.
+- `enrollmentAccountName` must be configured with Enrollment Account ID. 
+- `subAlias` must be configured with Subscription Alias value.
+- `subDisplayName` must be configured with Subscription Dispaly Name value.
+
 
 ```powershell
 billingAccountName="xxxxxxx"
 enrollmentAccountName="xxxxxx"
 subAlias="lzxx"
-subDisplayName="lxx4"
+subDisplayName="lxx"
 subWorkload="Production"
 az account alias create --name $subAlias --billing-scope "/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName" --display-name $subDisplayName --workload $subWorkload
 ```
