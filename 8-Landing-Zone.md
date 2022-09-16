@@ -310,11 +310,6 @@ Here's an example of `rgRoleAssignments` parameter.
 
 </details>
 
-Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
-
-| Parameter(s)                | Value                            | Description                            |
-| :---------------------------| :------------------------------- |:-------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
 
 ### 3. Create Log Analytics Workspace
 
@@ -341,11 +336,6 @@ Here's an example of specifying `publicNetworkAccessForIngestion` and `publicNet
 
 </details>
 
-Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
-
-| Parameter(s)                | Value                            | Description                            |
-| :---------------------------| :------------------------------- |:-------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
 
 ### 4. Configure Subscription
 
@@ -393,7 +383,6 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 ### 5. Create Virtual Network
@@ -572,7 +561,6 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 ### 6. Create Storage Account
@@ -611,7 +599,6 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 
@@ -646,7 +633,6 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 ### 8. Create SQL Server
@@ -710,7 +696,6 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                                         | Description                                                 |
 | :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
 | `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource |
 | `administratorLoginPassword`| `akv.getSecret(sqlAdministratorLoginPassword)`| Fetching `sqlAdministratorLoginPassword` secret from `akv` resource | 
@@ -821,7 +806,6 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                                          | Description                                                 |
 | :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
 | `subnetResourceId`     | `resourceId(sub.outputs.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', vnetName, lzVMsSubnetName)`                | `resourceId` of `lzVMsSubnetName` subnet                  |
 | `vmAdmin`                   | `akv.getSecret(virtualMachine.vmAdmin)`        | Fetching `vmAdmin` secret from `akv` resource              |
 | `vmAdminPassword`           | `akv.getSecret(virtualMachine.vmAdminPassword)`| Fetching `vmAdminPassword` secret from `akv` resource      | 
@@ -838,7 +822,6 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                                         | Description                                                 |
 | :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
 
 
