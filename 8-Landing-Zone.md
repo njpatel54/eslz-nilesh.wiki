@@ -7,7 +7,7 @@
 | Bicep parameters file  | `./eslz/landingZones/lzParameterFiles/.parameters/<lzxx>.parameters.json` <br> `./eslz/landingZones/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json` |
 | json file for Tags     | `./eslz/landingZones/lzTags.json`                                                                                |
 
-**Note** - Parameter file `<lzxx>.parameters.json` represents input parameters for each of the landing zone. For example, `lz01.parameters.json` represent configuration for **lz01** Landing Zone.
+**Note** - Parameter file `<lzxx>.parameters.json` represents input parameters for the landing zone. For example, `lz01.parameters.json` represent configuration for **lz01** Landing Zone.
 
 
 ### The Bicep parameters file contains following parameters 
