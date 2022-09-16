@@ -175,8 +175,9 @@ Here's an example of `lzTags.json` file:
 ## Pre-requistes - You must complete these pre-requisites steps before proceeding further.
 
 1.  [Create Azure Subscription)](#1-create-azure-subscription)
-2.  [Create & Update Landing Zone Parameter file](#2-create--update-landing-zone-parameter-file)
-3.  [Create Security Groups for RBAC Role Assignments](#3-create-security-groups-for-rbac-role-assignments)
+2.  [Create Security Groups for RBAC Role Assignments](#2-create-security-groups-for-rbac-role-assignments)
+3.  [Create & Update Landing Zone Parameter file](#3-create--update-landing-zone-parameter-file)
+
 
 ### 1. Create Azure Subscription
 
@@ -202,32 +203,46 @@ az account alias create --name $subAlias --billing-scope "/providers/Microsoft.B
 
 3. Copy and paste above code then paste into cloud shell and run it.
 
-### 2. Create & Update Landing Zone Parameter file
 
-**Important** - You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
+### 2. Create Security Groups for RBAC Role Assignments
 
-1. If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.parameters.json`. 
+If you are deploying Landing Zone called **lzxx** then create following AAD Security Groups for Role Assignments purpose.
 
-2. Once `lzxx.parameters.json` file is created, copy the content from `./eslz/landingZones/.parameters/parameters.json` file into your newly created file.
-
-3. Make necessary parameters updates and save the file. 
-
-3. Now, copy all the content of this file `lzxx.parameters.json` and the overwrite into file `./eslz/landingZones/.parameters/parameters.json`.
-
-### 3. Create Security Groups for RBAC Role Assignments
-
-If you are deploying Landing Zone called **lzxx** then create 
+**Important** - Make sure to replace **XX** with appropriate values before running the commands.
 
 ```powershell
-az ad group create --display-name "LZXX Sub Owner" --mail-nickname "LZXXSubOwner"
 az ad group create --display-name "LZXX Sub Contributor" --mail-nickname "LZXXSubContributor"
+az ad group create --display-name "LZXX Sub Owner" --mail-nickname "LZXXSubOwner"
 az ad group create --display-name "LZXX Backup Contributor" --mail-nickname "LZXXBackupContributor"
 az ad group create --display-name "LZXX Private Endpoint Creators" --mail-nickname "LZXXPrivateEndpointCreators"
 az ad group create --display-name "LZXX SQL Server Admins" --mail-nickname "LZXXSQLServerAdmins"
 az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZXX Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
 
+Once above groups are created then retrieve their `objectId` by running following commands. 
 
+```powerhell 
+az ad group list --display-name "LZXX Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZXX Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZXX Backup Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZXX Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "LZXX SQL Server Admins" --query "[].{ID:id}" -o tsv
+```
+
+
+### 3. Create & Update Landing Zone Parameter file
+
+**Important** - You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
+
+1. Create Landing Zone parameters file. (Note - If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.parameters.json`.)
+
+2. Once `lzxx.parameters.json` file is created, copy all the content from `./eslz/landingZones/.parameters/parameters.json` file into your newly created file.
+
+3. Make necessary parameters updates in `lzxx.parameters.json` and save the file. 
+
+3. Now, copy all the updated content from `lzxx.parameters.json` file and then overwrite content into `./eslz/landingZones/.parameters/parameters.json` file.
+
+### 4. 
 
 ## This workflow carries out following tasks.
 
