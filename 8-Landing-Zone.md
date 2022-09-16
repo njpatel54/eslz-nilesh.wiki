@@ -175,7 +175,7 @@ Here's an example of `lzTags.json` file:
 ## Pre-requistes - You must complete these pre-requisites steps before proceeding further.
 
 1.  [Create Azure Subscription)](#1-create-azure-subscription)
-2.  [Create Security Groups for RBAC Role Assignments](#2-create-security-groups-for-rbac-role-assignments)
+2.  [Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments](#2-create-aad-security-groups--retrieve-objectid-for-rbac-role-assignments)
 3.  [Create & Update Landing Zone Parameter file](#3-create--update-landing-zone-parameter-file)
 
 
