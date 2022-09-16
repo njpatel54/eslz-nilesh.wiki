@@ -263,7 +263,7 @@ Update `lzTags.json` file with appropriate key/pair tag values. File is lcoated 
 ```
 
 
-## This workflow carries out following tasks.
+## This workflow carries out following tasks
 
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 
@@ -275,7 +275,7 @@ Update `lzTags.json` file with appropriate key/pair tag values. File is lcoated 
 5.  [Create Virtual Network](#5-create-virtual-network)
 6.  [Create Storage Account](#6-create-storage-account)
 7.  [Create Azure Key Vault](#7-create-azure-key-vault)
-8.  [Create SQL Server(s)](#8-create-sql-server)
+8.  [Create SQL Server(s)](#8-create-sql-servers)
 9.  [Create Virtual Machine(s)](#9-create-virtual-machines)
 10. [Create Recovery Services Vault](#10-create-recovery-services-vault)
 
@@ -669,7 +669,7 @@ Following input parameters are using values from resource/module properties, mod
 | :---------------------------| :------------------------------- |:----------------------------------------- |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 8. Create SQL Server
+### 8. Create SQL Server(s)
 
 **Module (lzSql)** - This part of the Bicep code will create **Key Vault** using `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` parameters defined in `parameters.json` file.
 
@@ -868,7 +868,7 @@ Following input parameters are using values from resource/module properties, mod
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **3 - landing zone**.
+3. In the left sidebar, click on the workflow **8 - landing zone**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 

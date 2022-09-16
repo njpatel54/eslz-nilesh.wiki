@@ -99,7 +99,7 @@ var customPolicySetDefinitions = [
 ```
 </details>
 
-## This workflow carries out following tasks.
+## This workflow carries out following tasks
 
 1. [Create Custom Policy Defintions](#1-create-custom-policy-defintions)
 2. [Create Custom Policy-Set Defintions](#2-create-custom-policy-set-defintions)

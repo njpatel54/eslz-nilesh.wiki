@@ -1,4 +1,4 @@
-### Important Files and their locations for this step.
+### Important Files and their locations for this step
 
 |  Type                  |  Location                                                                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------------------------------------------|
@@ -229,7 +229,7 @@ az ad group member add --group "Private Endpoint Creators" --member-id $(az ad g
 
 
 
-## This workflow carries out following tasks.
+## This workflow carries out following tasks
 
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 

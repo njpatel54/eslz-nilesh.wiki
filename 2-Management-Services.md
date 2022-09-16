@@ -81,7 +81,7 @@ Here's an example of `tags.json` file:
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
  
-## This workflow carries out following tasks.
+## This workflow carries out following tasks
 
 1.  [Create Resoruce Group](#1-create-resoruce-group)
 2.  [Create Log Analytics Workspace for Azure Sentinel](#2-create-log-analytics-workspace-for-azure-sentinel)

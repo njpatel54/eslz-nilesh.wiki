@@ -20,7 +20,7 @@ GitHub Workflow file - `.github/workflows/6-custom-role-definitions.yml`
 | :---------------------------------------| :-------------------------------- |
 | `location`                              | `AZURE_LOCATION`                  |
 
-## This workflow carries out following tasks.
+## This workflow carries out following tasks
 
 1. [Create Custom RBAC Role Definition(s) at Management Group Scope](#1-create-custom-rbac-role-definitions-at-management-group-scope)
 

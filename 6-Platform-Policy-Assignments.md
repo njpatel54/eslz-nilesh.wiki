@@ -27,7 +27,7 @@ Bicep parameters file - `./eslz/policy/.parameters/rg.policy.assignment.paramete
 | :-------------------------------| :--------------------------------------------------------------------------------------------|
 | `rgPolicyAssignments`           | Array of individual Policy & Policy-Set assignment configurations at Resource Group scope    |
 
-## This workflow carries out following tasks.
+## This workflow carries out following tasks
 
 1. [Create Policy Assignment at Management Group Scope](#1-create-policy-assignment-at-management-group-scope)
 2. [Create Policy Assignment at Subscription Scope](#2-create-policy-assignment-at-subscription-scope)

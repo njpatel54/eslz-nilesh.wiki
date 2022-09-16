@@ -158,7 +158,7 @@ Here's an example of `tags.json` file:
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
-## This workflow carries out following tasks.
+## This workflow carries out following tasks
 
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 
