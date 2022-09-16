@@ -37,6 +37,10 @@ Here's an example of one of the policy assignment parameter called `deployVMBack
 - `backupPolicyId` must be configured with appropriate `resourceId` representing backup policy configured for Recovery Services Vault in same subscription as VM.
 - `inclusionTagName` and `inclusionTagValue` represents the tag key/pair values defined in `lzTags.json`. Make sure values are provided exactly same as in `lzTags.json` file.
 
+<details>
+
+<summary>Parameter JSON format</summary>
+
 ```json
 {
     "name": "Deploy-VM-Backup",
@@ -76,6 +80,7 @@ Here's an example of one of the policy assignment parameter called `deployVMBack
 }
 ```
 
+</details>
 
 ### Steps to Run a GitHub Workflow
 
