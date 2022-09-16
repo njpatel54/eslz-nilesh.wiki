@@ -204,7 +204,7 @@ az account alias create --name $subAlias --billing-scope "/providers/Microsoft.B
 3. Copy and paste above code then paste into cloud shell and run it.
 
 
-### 2. Create Security Groups & Retrieve `objectId` for RBAC Role Assignments
+### 2. Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments
 
 If you are deploying Landing Zone called **lzxx** then create following AAD Security Groups for Role Assignments purpose.
 
