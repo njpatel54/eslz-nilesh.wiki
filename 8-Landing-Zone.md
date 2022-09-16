@@ -172,7 +172,7 @@ Here's an example of `lzTags.json` file:
     **var combinedTags = union(dynamictags, tags.lzTags.value)**
 
 
-## Pre-requistes
+## Pre-requistes - You must complete these pre-requisites steps before proceeding further.
 
 1.  [Create Azure Subscription)](#1-create-azure-subscription)
 2.  [Create & Update Landing Zone Parameter file](#2-create--update-landing-zone-parameter-file)
