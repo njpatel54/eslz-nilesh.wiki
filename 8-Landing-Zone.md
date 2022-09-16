@@ -178,6 +178,7 @@ Here's an example of `lzTags.json` file:
 2.  [Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments](#2-create-aad-security-groups--retrieve-objectid-for-rbac-role-assignments)
 3.  [Create & Update Landing Zone Parameter file](#3-create--update-landing-zone-parameter-file)
 4.  [Update `deploy.bicep` file](#4-update-deploybicep-file)
+5.  [Update `lzTags.json` file](#5-update-lztagsjson-file)
 
 
 ### 1. Create Azure Subscription
@@ -259,7 +260,7 @@ Update `lzTags.json` file with appropriate key/pair tag values. File is lcoated 
 
 ```json
 "ProjectID": "LZXX"
-``
+```
 
 
 ## This workflow carries out following tasks.
