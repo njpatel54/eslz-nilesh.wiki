@@ -251,6 +251,16 @@ Update following parameter in `deploy.bicep` file with `subscriptionId` value of
 param subscriptionId string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 ```
 
+### 5. Update `lzTags.json` file
+
+Update `lzTags.json` file with appropriate key/pair tag values. File is lcoated at `./eslz/landingZones/lzTags.json`.
+
+**Important** - One of the tag called "projectID" is being also used in one of the Policy Assigment so keep the value format consistent as shown below. 
+
+```json
+"ProjectID": "LZXX"
+``
+
 
 ## This workflow carries out following tasks.
 
@@ -285,7 +295,7 @@ param subscriptionId string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rgs                    | `./eslz/landingZones/wrapperModule/resourceGroup.bicep`                          |
+| rgs                    | `./eslz/landingZones/wrapperModule/resourceGroup.bicep`                      |
 
 Here's an example of `resoruceGroups` parameter.
 
