@@ -245,7 +245,7 @@ az ad group list --display-name "LZXX SQL Server Admins" --query "[].{ID:id}" -o
 
 ### 4. Update `deploy.bicep` file
 
-Update following parameter in `deploy.bicep` file with `subscriptionId` value of your newly created subscription.
+Update following parameter in `deploy.bicep` file with `subscriptionId` value of your newly created subscription. File is lcoated at `./eslz/landingZones/deploy.bicep`.
 
 ```json
 param subscriptionId string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
