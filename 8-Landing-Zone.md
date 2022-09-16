@@ -256,7 +256,7 @@ param subscriptionId string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
 
 Update `lzTags.json` file with appropriate key/pair tag values. File is lcoated at `./eslz/landingZones/lzTags.json`.
 
-**Important** - One of the tag called "projectID" is being also used in one of the Policy Assigment so keep the value format consistent as shown below. 
+**Important** - One of the tag called "projectID" is being also used in one of the Policy Assigment so keep the value format consistent as shown below. Make sure to replace **XX** with appropriate values before running the commands.
 
 ```json
 "ProjectID": "LZXX"
