@@ -46,8 +46,9 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | `databases`                          | Azure SQL Databases configuration                                       |
 | `virtualMachines`                    | Azure Virtual Machines configuration                                    |
 | `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                      |
-| `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)  |
 | `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                    |
+| `platformProjOwner`                  | Parameter to be used to reference resource names deployed at platform level |
+| `platformOpScope`                    | Parameter to be used to reference resource names deployed at platform level |
 
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
