@@ -14,6 +14,19 @@ Bicep parameters file - `./eslz/landingZones/.parameters/policy.assignment.param
 | :-------------------------------| :--------------------------------------------------------------------------------------------|
 | `deployVMBackup`                | Policy assignment configurations for `Deploy-VM-Backup` policy                               |
 
+## Pre-requistes - You must complete these pre-requisites steps before proceeding further.
+
+1.  [Update `policy.assignment.bicep` file](#1-update-policyassignmentbicep-file)
+
+### 1. Update `policy.assignment.bicep` file
+
+Update following parameter in `policy.assignment.bicep` file with `subscriptionId` value of your newly created subscription. File is lcoated at `./eslz/landingZones/policy.assignment.bicep`.
+
+```json
+param subscriptionId string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+```
+
+
 ## This workflow carries out following tasks
 
 1. [Create Policy Assignment & Remediation for Exisiting Resources](#1-create-policy-assignment--remediation-for-exisiting-resources)
@@ -59,7 +72,7 @@ Here's an example of one of the policy assignment parameter called `deployVMBack
         },
         "inclusionTagValue": {
             "value": [
-                "lz04"
+                "lzxx"
             ]
         },
         "backupPolicyId": {
