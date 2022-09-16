@@ -12,3 +12,4 @@
   * [6 - Platform Policy Assignments](https://github.com/njpatel54/eslz-nilesh/wiki/6-Platform-Policy-Assignments)
   * [7 - Custom Role Assignments](https://github.com/njpatel54/eslz-nilesh/wiki/7-Custom-Role-Assignments)
   * [8 - Landing Zone](https://github.com/njpatel54/eslz-nilesh/wiki/8-Landing-Zone)
+  * [9 - Landing Zone Policy Assignment](https://njpatel54/eslz-nilesh/wiki/9-Landing-Zone-Policy-Assignment)

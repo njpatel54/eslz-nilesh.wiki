@@ -2,7 +2,7 @@
 
 |  Type                  |  Location                                                                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------------------------------------------|
-| GitHub Workflow file   | `.github/workflows/3-platform-vnets.yml`                                                                         |
+| GitHub Workflow file   | `.github/workflows/5-platform-vnets.yml`                                                                         |
 | Bicep template file    | `./eslz/platformVNets/deploy.bicep`                                                                              |
 | Bicep parameters file  | `./eslz/platformVNets/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json`  |
 | json file for Tags     | `./eslz/tags.json`                                                                                               |
@@ -1483,7 +1483,7 @@ Following input parameters are using values from resource/module properties, mod
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **3 - platform vnets**.
+3. In the left sidebar, click on the workflow **5 - platform vnets**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 

@@ -2,7 +2,7 @@
 
 |  Type                  |  Location                                                                    |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| GitHub Workflow file   | `.github/workflows/5-platform-policy-assignments.yml`                        |
+| GitHub Workflow file   | `.github/workflows/6-platform-policy-assignments.yml`                        |
 | Bicep template file    | `./eslz/policy/policy.assignment.bicep`                                      |
 | Bicep parameters file  | `./eslz/policy/.parameters/mg.policy.assignment.parameters.json` <br> `./eslz/policy/.parameters/sub.policy.assignment.parameters.json` <br> `./eslz/policy/.parameters/rg.policy.assignment.parameters.json` | 
 
@@ -320,7 +320,7 @@ Here's an example of `rgPolicyAssignments` parameter to **assign Custom Policy-S
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **5 - platform policy assignments**.
+3. In the left sidebar, click on the workflow **6 - platform policy assignments**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 
