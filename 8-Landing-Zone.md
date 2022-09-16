@@ -177,6 +177,7 @@ Here's an example of `lzTags.json` file:
 1.  [Create Azure Subscription)](#1-create-azure-subscription)
 2.  [Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments](#2-create-aad-security-groups--retrieve-objectid-for-rbac-role-assignments)
 3.  [Create & Update Landing Zone Parameter file](#3-create--update-landing-zone-parameter-file)
+4.  [Update `deploy.bicep` file](#4-update-deploybicep-file)
 
 
 ### 1. Create Azure Subscription
