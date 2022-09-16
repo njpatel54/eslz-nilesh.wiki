@@ -256,49 +256,6 @@ az ad group member add --group "Private Endpoint Creators" --member-id $(az ad g
 
 **Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in earlier step. Key Vault contains several secrets that will be utilized by Azure resources during their creation/configuration.
 
-### 2. Create Subscription
-
-**Module (sub)** - This part of the Bicep code will create **Azure Subscription** using `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId` parameters defined in `parameters.json` file.
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| sub                    | `./eslz/landingZones/wrapperModule/createSub.bicep`                          |
-
-Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`:
-
-**Important** 
-- `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId` must be configured with appropriate values.
-
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-"billingAccount": {
-    "value": "xxxxxxxx"
-},
-"enrollmentAccount": {
-    "value": "xxxxxx"
-},
-"subscriptionAlias": {
-    "value": "mySubscription"
-},
-"subscriptionDisplayName": {
-    "value": "mySubscription"
-},
-"subscriptionWorkload": {
-    "value": "Production"
-},
-"managementGroupId": {
-    "value": "mg-A2g-Landing-Zones"
-},
-"subscriptionOwnerId": {
-    "value": "your@email.com"
-}
-```
-
-</details>
-
 ### 2. Create Resoruce Groups
 
 **Module (rgs)** - This part of the Bicep code will create **Resoruce Groups** using `resoruceGroups` and `rgRoleAssignments` parameters defined in `deploy.bicep` file and `parameters.json` file respectively.
