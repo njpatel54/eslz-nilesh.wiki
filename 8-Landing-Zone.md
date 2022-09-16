@@ -242,7 +242,14 @@ az ad group list --display-name "LZXX SQL Server Admins" --query "[].{ID:id}" -o
 
 3. Now, copy all the updated content from `lzxx.parameters.json` file and then overwrite content into `./eslz/landingZones/.parameters/parameters.json` file.
 
-### 4. 
+### 4. Update `deploy.bicep` file
+
+Update following parameter in `deploy.bicep` file with `subscriptionId` value of your newly created subscription.
+
+```json
+param subscriptionId string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+```
+
 
 ## This workflow carries out following tasks.
 
