@@ -244,7 +244,6 @@ az ad group member add --group "Private Endpoint Creators" --member-id $(az ad g
 8.  [Create SQL Server(s)](#8-create-sql-server)
 9.  [Create Virtual Machine(s)](#9-create-virtual-machines)
 10. [Create Recovery Services Vault](#10-create-recovery-services-vault)
-11. [Create Policy Assignment](#11-create-policy-assignment)
 
 
 ## Steps to Run a GitHub Workflow 
