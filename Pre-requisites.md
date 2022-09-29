@@ -14,7 +14,8 @@ Following steps needs to be carried out.
 1. [Elevate Access to manage Azure resources in the directory](#1-elevate-access-to-manage-azure-resources-in-the-directory)
 2. [`Owner` Role Assignment at tenant Root Scope (if not already configured)](#2-owner-role-assignment-at-tenant-root-scope-if-not-already-configured)
 3. [Configure Azure Active Directory (AAD) Pre-requisites](#3-configure-azure-active-directory-aad-pre-requisites)
-4. [Create GitHub Repository Secrets](#3-create-github-repository-secrets)
+4. [Assign SubscriptionCreator role to Azure AD App SPN](#4-assign-subscriptioncreator-role-to-azure-ad-app-spn)
+5. [Create GitHub Repository Secrets](#5-create-github-repository-secrets)
 
 
 ## 1. Elevate Access to manage Azure resources in the directory
@@ -96,7 +97,13 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 
 
-## 4. Create GitHub Repository Secrets
+## 4. Assign SubscriptionCreator role to Azure AD App SPN
+
+To create Azure Subscription programatically using Service Principal (SPN), you must assign **SubscriptionCreator** role to SPN.
+
+[More info can be found here for **SubscriptionCreator** role.](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/assign-roles-azure-service-principals#permissions-that-can-be-assigned-to-the-spn)
+
+## 5. Create GitHub Repository Secrets
 
 **Note** - You should have at least following subscriptions already manually created as a pre-requisite.
 
