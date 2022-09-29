@@ -234,22 +234,23 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 "ProjectID": "lzxx"
 ```
 
-
 ## This workflow carries out following tasks
 
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 
 
 1.  [Retrieve exisiting Key Vault (From Management Subscription)](#1-retrieve-exisiting-key-vault-from-management-subscription)
-2.  [Create Resoruce Groups](#2-create-resoruce-groups)
-3.  [Create Log Analytics Workspace](#3-create-log-analytics-workspace)
-4.  [Configure Subscription](#4-configure-subscription)
-5.  [Create Virtual Network](#5-create-virtual-network)
-6.  [Create Storage Account](#6-create-storage-account)
-7.  [Create Azure Key Vault](#7-create-azure-key-vault)
-8.  [Create SQL Server(s)](#8-create-sql-servers)
-9.  [Create Virtual Machine(s)](#9-create-virtual-machines)
-10. [Create Recovery Services Vault](#10-create-recovery-services-vault)
+2.  [Create Subscription](#2-create-subscription)
+3.  [Create Resoruce Groups](#3-create-resoruce-groups)
+4.  [Create Log Analytics Workspace](#4-create-log-analytics-workspace)
+5.  [Configure Subscription](#5-configure-subscription)
+6.  [Create Virtual Network](#6-create-virtual-network)
+7.  [Create Storage Account](#7-create-storage-account)
+8.  [Create Azure Key Vault](#8-create-azure-key-vault)
+9.  [Create SQL Server(s)](#9-create-sql-server)
+10. [Create Virtual Machine(s)](#10-create-virtual-machines)
+11. [Create Recovery Services Vault](#11-create-recovery-services-vault)
+12. [Create Policy Assignment](#12-create-policy-assignment)
 
 
 ## Steps to Run a GitHub Workflow 
@@ -262,13 +263,56 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 
 **Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in earlier step. Key Vault contains several secrets that will be utilized by Azure resources during their creation/configuration.
 
-### 2. Create Resoruce Groups
+### 2. Create Subscription
+
+**Module (sub)** - This part of the Bicep code will create **Azure Subscription** using `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId` parameters defined in `parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| sub                    | `./eslz/landingZones/wrapperModule/createSub.bicep`                          |
+
+Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId`:
+
+**Important** 
+- `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId` must be configured with appropriate values.
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"billingAccount": {
+    "value": "xxxxxxxx"
+},
+"enrollmentAccount": {
+    "value": "xxxxxx"
+},
+"subscriptionAlias": {
+    "value": "mySubscription"
+},
+"subscriptionDisplayName": {
+    "value": "mySubscription"
+},
+"subscriptionWorkload": {
+    "value": "Production"
+},
+"managementGroupId": {
+    "value": "mg-A2g-Landing-Zones"
+},
+"subscriptionOwnerId": {
+    "value": "your@email.com"
+}
+```
+
+</details>
+
+### 3. Create Resoruce Groups
 
 **Module (rgs)** - This part of the Bicep code will create **Resoruce Groups** using `resoruceGroups` and `rgRoleAssignments` parameters defined in `deploy.bicep` file and `parameters.json` file respectively.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rgs                    | `./eslz/landingZones/wrapperModule/resourceGroup.bicep`                      |
+| rgs                    | `./eslz/landingZones/wrapperModule/resourceGroup.bicep`                          |
 
 Here's an example of `resoruceGroups` parameter.
 
@@ -316,8 +360,13 @@ Here's an example of `rgRoleAssignments` parameter.
 
 </details>
 
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
-### 3. Create Log Analytics Workspace
+| Parameter(s)                | Value                            | Description                            |
+| :---------------------------| :------------------------------- |:-------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
+
+### 4. Create Log Analytics Workspace
 
 **Module (lzLoga)** - This part of the Bicep code will create **Log Analytics Workspace** using `publicNetworkAccessForIngestion` and `publicNetworkAccessForQuery` parameters defined in `parameters.json` file.
 
@@ -342,8 +391,13 @@ Here's an example of specifying `publicNetworkAccessForIngestion` and `publicNet
 
 </details>
 
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
-### 4. Configure Subscription
+| Parameter(s)                | Value                            | Description                            |
+| :---------------------------| :------------------------------- |:-------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
+
+### 5. Configure Subscription
 
 **Module (subConfig)** - This part of the Bicep code will create **Log Analytics Workspace** using `subRoleAssignments` and `diagSettingName` parameters defined in `parameters.json` file.
 
@@ -389,9 +443,10 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 5. Create Virtual Network
+### 6. Create Virtual Network
 
 **Module (lzVnet)** - This part of the Bicep code will create **Virtual Network** using `vnetName`, `vnetAddressPrefixes`, `subnets`, `virtualNetworkPeerings`, `networkSecurityGroups` and `diagSettingName` parameters defined in `parameters.json` file.
 
@@ -567,9 +622,10 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 6. Create Storage Account
+### 7. Create Storage Account
 
 **Module (lzSa)** - This part of the Bicep code will create **Storage Account** using `storageaccount_sku`, `stgGroupIds` and `diagSettingName` parameters defined in `parameters.json` file.
 
@@ -605,10 +661,11 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 
-### 7. Create Azure Key Vault
+### 8. Create Azure Key Vault
 
 **Module (lzAkv)** - This part of the Bicep code will create **Key Vault** using `networkAcls`parameters defined in `parameters.json` file.
 
@@ -639,9 +696,10 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 8. Create SQL Server(s)
+### 9. Create SQL Server
 
 **Module (lzSql)** - This part of the Bicep code will create **Key Vault** using `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` parameters defined in `parameters.json` file.
 
@@ -702,11 +760,12 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                                         | Description                                                 |
 | :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
 | `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource |
 | `administratorLoginPassword`| `akv.getSecret(sqlAdministratorLoginPassword)`| Fetching `sqlAdministratorLoginPassword` secret from `akv` resource | 
 
-### 9. Create Virtual Machine(s)
+### 10. Create Virtual Machine(s)
 
 **Module (lzVms)** - This part of the Bicep code will create **Virtual Machine** using `virtualMachines` parameters defined in `parameters.json` file.
 
@@ -812,11 +871,12 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                                          | Description                                                 |
 | :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
-| `subnetResourceId`     | `resourceId(subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', vnetName, lzVMsSubnetName)`                | `resourceId` of `lzVMsSubnetName` subnet                  |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
+| `subnetResourceId`     | `resourceId(sub.outputs.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', vnetName, lzVMsSubnetName)`                | `resourceId` of `lzVMsSubnetName` subnet                  |
 | `vmAdmin`                   | `akv.getSecret(virtualMachine.vmAdmin)`        | Fetching `vmAdmin` secret from `akv` resource              |
 | `vmAdminPassword`           | `akv.getSecret(virtualMachine.vmAdminPassword)`| Fetching `vmAdminPassword` secret from `akv` resource      | 
 
-### 10. Create Recovery Services Vault
+### 11. Create Recovery Services Vault
 
 **Module (rsv)** - This part of the Bicep code will create **Recovery Services Vault**.
 
@@ -828,9 +888,72 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                | Value                                         | Description                                                 |
 | :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
 
+### 12. Create Policy Assignment
 
+**Module (policyAssignment)** - This part of the Bicep code will create **Policy Assignment** at Subscription level using `subPolicyAssignments` defined in `policy.assignment.parameters.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| policyAssignment       | `./eslz/landingZones/wrapperModule/policyAssignment.bicep`                   |
+
+Here's an example of `mgPolicyAssignments` parameter to **assign Custom Policy Definition(s)**:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"subPolicyAssignments": {
+    "value": [
+        {                    
+            "name": "Deploy-VM-Backup",
+            "description": "Enforce backup for all virtual machines by backing them up to an existing central recovery services vault in the same location and subscription as the virtual machine. Doing this is useful when there is a central team in your organization managing backups for all resources in a subscription. You can optionally include virtual machines containing a specified tag to control the scope of assignment. See https://aka.ms/AzureVMCentralBackupIncludeTag.",
+            "displayName": "Configure backup on virtual machines with a given tag to an existing recovery services vault in the same location",
+            "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/mg-A2g/providers/Microsoft.Authorization/policyDefinitions/Deploy-VM-Backup",
+            "parameters": {
+                "effect": {
+                    "value": "DeployIfNotExists"
+                },
+                "vaultLocation": {
+                    "value": "usgovvirginia"
+                },
+                "inclusionTagName": {
+                    "value": "ProjectID"
+                },
+                "inclusionTagValue": {
+                    "value": [
+                        "LZ01"
+                    ]
+                },
+                "backupPolicyId": {
+                    "value": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourcegroups/rg-ccs-sand-usva-wl01/providers/microsoft.recoveryservices/vaults/rsv-ccs-sand-usva-lz01/backuppolicies/lz01vmbackuppolicy"
+                }
+            },
+            "nonComplianceMessage": "Virutal Machines must be backed up to Recovery Services Vault in the same location.",                    
+            "enforcementMode": "Default",
+            "metadata": {},                    
+            "scope": null,
+            "notScopes": [],
+            "location": "usgovvirginia",
+            "identity": "SystemAssigned",                    
+            "roleDefinitionIds": [
+                "/providers/microsoft.authorization/roleDefinitions/9980e02c-c2be-4d73-94e8-173b1dc7cf3c",
+                "/providers/microsoft.authorization/roleDefinitions/5e467623-bb1f-42f4-a55d-6e525e11384b"
+                ]
+        }    
+    ]      
+}
+```
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                         | Description                                                 |
+| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
 
 ### Steps to Run a GitHub Workflow 
 
