@@ -174,39 +174,11 @@ Here's an example of `lzTags.json` file:
 
 ## Pre-requistes - You must complete these pre-requisites steps before proceeding further.
 
-1.  [Create Azure Subscription](#1-create-azure-subscription)
-2.  [Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments](#2-create-aad-security-groups--retrieve-objectid-for-rbac-role-assignments)
-3.  [Create & Update Landing Zone Parameter file](#3-create--update-landing-zone-parameter-file)
-4.  [Update `deploy.bicep` file](#4-update-deploybicep-file)
-5.  [Update `lzTags.json` file](#5-update-lztagsjson-file)
+1.  [Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments](#1-create-aad-security-groups--retrieve-objectid-for-rbac-role-assignments)
+2.  [Create & Update Landing Zone Parameter file](#2-create--update-landing-zone-parameter-file)
+3.  [Update `lzTags.json` file](#3-update-lztagsjson-file)
 
-
-### 1. Create Azure Subscription
-
-**Important** - To create Azure Subscription manually, update the values for variables listed below and then run the commands.
-
-- `billingAccountName` must be configured with Billing Account ID.
-- `enrollmentAccountName` must be configured with Enrollment Account ID. 
-- `subAlias` must be configured with Subscription Alias value.
-- `subDisplayName` must be configured with Subscription Dispaly Name value.
-
-```powershell
-billingAccountName="xxxxxxx"
-enrollmentAccountName="xxxxxx"
-subAlias="lzxx"
-subDisplayName="lxx"
-subWorkload="Production"
-az account alias create --name $subAlias --billing-scope "/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName" --display-name $subDisplayName --workload $subWorkload
-```
-
-1. Log in to Azure Portal at https://portal.azure.us
-
-2. Launch Cloud Shell (Make sure it is Bash)
-
-3. Copy and paste above code then paste into cloud shell and run it.
-
-
-### 2. Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments
+### 1. Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments
 
 If you are deploying Landing Zone called **lzxx** then create following AAD Security Groups for Role Assignments purpose.
 
@@ -232,7 +204,7 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 ```
 
 
-### 3. Create & Update Landing Zone Parameter file
+### 2. Create & Update Landing Zone Parameter file
 
 **Important** - You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
 
@@ -242,19 +214,19 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 
 3. Make necessary parameters updates in `lzxx.parameters.json` and save the file. 
 
-3. Now, copy all the updated content from `lzxx.parameters.json` file and then overwrite content into `./eslz/landingZones/.parameters/parameters.json` file.
+4. Now, copy all the updated content from `lzxx.parameters.json` file and then overwrite content into `./eslz/landingZones/.parameters/parameters.json` file.
 
-### 4. Update `deploy.bicep` file
+### 3. Update `lzTags.json` file
 
-Update following parameter in `deploy.bicep` file with `subscriptionId` value of your newly created subscription. File is lcoated at `./eslz/landingZones/deploy.bicep`.
+**Important** - You must create and update Landing Zone tags file in `./eslz/landingZones/lzParameterFiles` folder. 
 
-```json
-param subscriptionId string = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
-```
+1. Create Landing Zone tags file. (Note - If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.lzTags.json`.)
 
-### 5. Update `lzTags.json` file
+2. Once `lzxx.lzTags.json` file is created, copy all the content from `./eslz/landingZones/lzTags.json` file into your newly created file.
 
-Update `lzTags.json` file with appropriate key/pair tag values. File is lcoated at `./eslz/landingZones/lzTags.json`.
+3. Make necessary updates in `lzxx.lzTags.json` file with appropriate key/pair tag values and save the file.
+
+4. Now, copy all the updated content from `lzxx.lzTags.json` file and then overwrite content into `./eslz/landingZones/lzTags.json` file.
 
 **Important** - One of the tag called "projectID" is being also used in one of the Policy Assigment so keep the value format consistent as shown below. Make sure to replace **XX** with appropriate values before running the commands.
 
