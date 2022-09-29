@@ -210,25 +210,25 @@ az account alias create --name $subAlias --billing-scope "/providers/Microsoft.B
 
 If you are deploying Landing Zone called **lzxx** then create following AAD Security Groups for Role Assignments purpose.
 
-**Important** - Make sure to replace **XX** with appropriate values before running the commands.
+**Important** - Make sure to replace **xx** with appropriate values before running the commands.
 
 ```powershell
-az ad group create --display-name "LZXX Sub Contributor" --mail-nickname "LZXXSubContributor"
-az ad group create --display-name "LZXX Sub Owner" --mail-nickname "LZXXSubOwner"
-az ad group create --display-name "LZXX Backup Contributor" --mail-nickname "LZXXBackupContributor"
-az ad group create --display-name "LZXX Private Endpoint Creators" --mail-nickname "LZXXPrivateEndpointCreators"
-az ad group create --display-name "LZXX SQL Server Admins" --mail-nickname "LZXXSQLServerAdmins"
-az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZXX Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group create --display-name "lzxx Sub Contributor" --mail-nickname "lzxxSubContributor"
+az ad group create --display-name "lzxx Sub Owner" --mail-nickname "lzxxSubOwner"
+az ad group create --display-name "lzxx Backup Contributor" --mail-nickname "lzxxBackupContributor"
+az ad group create --display-name "lzxx Private Endpoint Creators" --mail-nickname "lzxxPrivateEndpointCreators"
+az ad group create --display-name "lzxx SQL Server Admins" --mail-nickname "lzxxSQLServerAdmins"
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "lzxx Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
 
 Once above groups are created then retrieve their `objectId` by running following commands. 
 
 ```powerhell 
-az ad group list --display-name "LZXX Sub Contributor" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZXX Sub Owner" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZXX Backup Contributor" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZXX Private Endpoint Creators" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZXX SQL Server Admins" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lzxx Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lzxx Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lzxx Backup Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lzxx Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o tsv
 ```
 
 
@@ -259,7 +259,7 @@ Update `lzTags.json` file with appropriate key/pair tag values. File is lcoated 
 **Important** - One of the tag called "projectID" is being also used in one of the Policy Assigment so keep the value format consistent as shown below. Make sure to replace **XX** with appropriate values before running the commands.
 
 ```json
-"ProjectID": "LZXX"
+"ProjectID": "lzxx"
 ```
 
 
