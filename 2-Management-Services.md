@@ -750,7 +750,7 @@ Create following GitHub repository secrets using values retrieved in previouse s
 | `AZURE_DIAGEHAUTHRULEID`  | Value retrieved from step 5 above   | `resourceId` of Event Hub Namespace Authorization Rule |
 
 
-To create GitHub Repository Secrets, refer to [Steps to create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites#steps-to-create-github-repository-secrets)
+To create GitHub Repository Secrets, refer to [Steps to create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites#5-create-github-repository-secrets)
 
 ### 2. Post Deplpoyment Task - Create Key Vault Secrets
 

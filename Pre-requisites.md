@@ -15,7 +15,7 @@ Following steps needs to be carried out.
 2. [`Owner` Role Assignment at tenant Root Scope (if not already configured)](#2-owner-role-assignment-at-tenant-root-scope-if-not-already-configured)
 3. [Configure Azure Active Directory (AAD) Pre-requisites](#3-configure-azure-active-directory-aad-pre-requisites)
 4. [Assign `SubscriptionCreator` role to Azure AD App SPN](#4-assign-subscriptioncreator-role-to-azure-ad-app-spn)
-5. [Create GitHub Repository Secrets](#5-create-github-repository-secrets)
+5. [Create GitHub Repository Secrets](#5-create-github-repository-secrets) 
 
 
 ## 1. Elevate Access to manage Azure resources in the directory
