@@ -144,46 +144,46 @@ az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 
 | Group Name                               | Role Assignment Scope            | Role Name                                       |
 | :--------------------------------------- |:-------------------------------- |:----------------------------------------------- |
-| LZ01 Sub Owner                           | LZ01 Subscription                | Subscription owner                              |
-| LZ01 Sub Contributor                     | LZ01 Subscription                | Contributor                                     |
-| LZ01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator                    |
-| LZ01 Backup Contributor                  | rg-ccs-sand-usva-mgmt            | Backup Contributor                              |
+| lz01 Sub Owner                           | lz01 Subscription                | Subscription owner                              |
+| lz01 Sub Contributor                     | lz01 Subscription                | Contributor                                     |
+| lz01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator                    |
+| lz01 Backup Contributor                  | rg-ccs-sand-usva-mgmt            | Backup Contributor                              |
 
 ```powershell
-az ad group create --display-name "LZ01 Sub Owner" --mail-nickname "LZ01SubOwner"
-az ad group create --display-name "LZ01 Sub Contributor" --mail-nickname "LZ01SubContributor"
-az ad group create --display-name "LZ01 SQL Server Admins" --mail-nickname "LZ01SQLServerAdmins"
-az ad group create --display-name "LZ01 Backup Contributor" --mail-nickname "LZ01BackupContributor"
+az ad group create --display-name "lz01 Sub Owner" --mail-nickname "lz01SubOwner"
+az ad group create --display-name "lz01 Sub Contributor" --mail-nickname "lz01SubContributor"
+az ad group create --display-name "lz01 SQL Server Admins" --mail-nickname "lz01SQLServerAdmins"
+az ad group create --display-name "lz01 Backup Contributor" --mail-nickname "lz01BackupContributor"
 ```
 ## Landing Zone - Role Assignments related to Privated Endpoint configuration
 
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)                                   |
 | :---------------------------------------- |:-------------------------------- |:------------------------ |:---------------------------------------------------- |
-| LZ01 Private Endpoint Creators            | LZ01 Subscription                | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
+| lz01 Private Endpoint Creators            | lz01 Subscription                | rg-ccs-prod-usva-vnet    | Deploy Private Endpoint - Networking Permissions     |
 
 ```powershell
-az ad group create --display-name "LZ01 Private Endpoint Creators" --mail-nickname "LZ01PrivateEndpointCreators"
+az ad group create --display-name "lz01 Private Endpoint Creators" --mail-nickname "lz01PrivateEndpointCreators"
 ```
 
 | Group Name                  | Group Members                    | 
 | :---------------------------|:-------------------------------- |
-| Private Endpoint Creators   | LZ01 Private Endpoint Creators   | 
+| Private Endpoint Creators   | lz01 Private Endpoint Creators   | 
 
 ```powershell
-az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ01 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "lz01 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
 
 <!-- 
-az ad group list --display-name "LZ03 Sub Contributor" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZ03 Sub Owner" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZ03 Backup Contributor" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZ03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv
-az ad group list --display-name "LZ03 SQL Server Admins" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lz03 Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lz03 Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lz03 Backup Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lz03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lz03 SQL Server Admins" --query "[].{ID:id}" -o tsv
 
-az ad group create --display-name "LZ03 Sub Owner" --mail-nickname "LZ03SubOwner"
-az ad group create --display-name "LZ03 Sub Contributor" --mail-nickname "LZ03SubContributor"
-az ad group create --display-name "LZ03 SQL Server Admins" --mail-nickname "LZ03SQLServerAdmins"
-az ad group create --display-name "LZ03 Backup Contributor" --mail-nickname "LZ03BackupContributor"
-az ad group create --display-name "LZ03 Private Endpoint Creators" --mail-nickname "LZ03PrivateEndpointCreators"
-az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "LZ03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group create --display-name "lz03 Sub Owner" --mail-nickname "lz03SubOwner"
+az ad group create --display-name "lz03 Sub Contributor" --mail-nickname "lz03SubContributor"
+az ad group create --display-name "lz03 SQL Server Admins" --mail-nickname "lz03SQLServerAdmins"
+az ad group create --display-name "lz03 Backup Contributor" --mail-nickname "lz03BackupContributor"
+az ad group create --display-name "lz03 Private Endpoint Creators" --mail-nickname "lz03PrivateEndpointCreators"
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "lz03 Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 -->
