@@ -97,7 +97,7 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 
 
-## 4. Assign SubscriptionCreator role to Azure AD App SPN
+## 4. Assign `SubscriptionCreator` role to Azure AD App SPN
 
 To create Azure Subscription programatically using Service Principal (SPN), you must assign **SubscriptionCreator** role to SPN.
 
