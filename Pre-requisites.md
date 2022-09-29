@@ -103,6 +103,26 @@ To create Azure Subscription programatically using Service Principal (SPN), you 
 
 [More info can be found here for **SubscriptionCreator** role.](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/assign-roles-azure-service-principals#permissions-that-can-be-assigned-to-the-spn)
 
+To achieve this you need following information.
+
+|  Name              |  Value                                                 | Notes                                         |
+|:-----------------------------|:--------------------------------------------------------------| :---------------------------------------------|
+| `billingAccountName`         | Billing Account number                                        | Run `az billing account list` to retrieve this info |
+| `enrollmentAccountName`      | Enrollment Account Number                                     | Run `az billing account list` to retrieve this info                 |
+| `billingRoleAssignmentName`  | Unique GUID value to be used as Role Assignment Name          | You can generate a GUID using the``New-Guid` PowerShell command. You can also use the [Online GUID / UUID Generator website](https://guidgenerator.com/) to generate a unique GUID. |
+| `principalId`                | `objectId` of the Azure AD App Service Principal              | Go to **Azure Active Directory --> Enterprise Applications --> azure-eslz-deployer** to find out `objectId` of SPN called `azure-eslz-deployer` |
+| `principalTenantId`          | Azure AD Tenant ID                                            | Go to **Azure Active Directory** in portal to find this info          |
+
+```powershell
+billingAccountName="xxxxxxx"
+enrollmentAccountName="xxxxxx"
+billingRoleAssignmentName="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
+principalId="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
+principalTenantId="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
+az rest --method put -u "https://management.usgovcloudapi.net/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName/billingRoleAssignments/$billingRoleAssignmentName?api-version=2019-10-01-preview" --headers "{​​​​​\"content-type\":\"application/json\"}​​​​​" --body "{​​​​​\"properties\": {​​​​​\"principalId\": \"$principalId\",\"principalTenantId\": \"$principalTenantId\",\"roleDefinitionId\": \"/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName/billingRoleDefinitions/a0bcee42-bf30-4d1b-926a-48d21664ef71\"}​​​​​}​​​​​"
+```
+
+
 ## 5. Create GitHub Repository Secrets
 
 **Note** - You should have at least following subscriptions already manually created as a pre-requisite.
