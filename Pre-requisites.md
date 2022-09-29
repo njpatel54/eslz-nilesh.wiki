@@ -101,7 +101,15 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 To create Azure Subscription programatically using Service Principal (SPN), you must assign **SubscriptionCreator** role to SPN.
 
+Following links provides more details.
+
+[Programmatically create Azure Enterprise Agreement subscriptions with the latest APIs](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/programmatically-create-subscription-enterprise-agreement?tabs=rest)
+
+[Assign roles to Azure Enterprise Agreement service principal names](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/assign-roles-azure-service-principals#find-your-spn-and-tenant-id)
+
 [More info can be found here for **SubscriptionCreator** role.](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/assign-roles-azure-service-principals#permissions-that-can-be-assigned-to-the-spn)
+
+[Enrollment Account Role Assignments - Put](https://learn.microsoft.com/en-us/rest/api/billing/2019-10-01-preview/enrollment-account-role-assignments/put?tabs=HTTP)
 
 To achieve this you need following information.
 
