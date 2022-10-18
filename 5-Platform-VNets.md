@@ -182,6 +182,18 @@ Here's an example of `tags.json` file:
 17. [Create Private Endpoint for Automation Account](#17-create-private-endpoint-for-automation-account)
 18. [Retrieve an existing Key Vault resource](#18-retrieve-an-existing-key-vault-resource)
 19. [Create Private Endpoint for Key Vault](#19-create-private-endpoint-for-key-vault)
+20. [Retrieve an existing Recovery Services Vault Resource (Management Subscription)](#20-retrieve-an-existing-recovery-services-vault-resource-management-subscription)
+21. [Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)](#21-create-role-assignment-for-recovery-services-vaults-system-managed-identity-privatednszones-rg)
+22. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - VNet RG)](#22-create-role-assignment-for-recovery-services-vaults-system-managed-identity-management---vnet-rg)
+23. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - MGMT RG)](#23-create-role-assignment-for-recovery-services-vaults-system-managed-identity-management---mgmt-rg)
+24. [Create Private Endpoint for Recovery Services Vault (Management Subscription)](#24-create-private-endpoint-for-recovery-services-vault-management-subscription)
+25. [Retrieve an existing Recovery Services Vault Resource (Shared Services Subscription)](#25-retrieve-an-existing-recovery-services-vault-resource-shared-services-subscription)
+26. [Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)](#26-create-role-assignment-for-recovery-services-vaults-system-managed-identity-privatednszones-rg)
+27. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - VNet RG)](#27-create-role-assignment-for-recovery-services-vaults-system-managed-identity-shared-services---vnet-rg)
+28. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - MGMT RG)](#28-create-role-assignment-for-recovery-services-vaults-system-managed-identity-shared-services---mgmt-rg)
+29. [Create Private Endpoint for Recovery Services Vault (Shared Services Subscription)](#29-create-private-endpoint-for-recovery-services-vault-shared-services-subscription)
+
+
 <!--20. [Create Azure Monitor Private Link Scope](#20-create-azure-monitor-private-link-scope)
 21. [Create Private Endpoint for Azure Monitor Private Link Scope](#21-create-private-endpoint-for-azure-monitor-private-link-scope)-->
 
@@ -1351,8 +1363,6 @@ The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS 
 
 ### 14. Retrieve an existing Storage Account resource
 
-**var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)**
-
 **Resource (sa)** - This part of the code retrieves existing **Storage Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
 ### 15. Create Private Endpoint for Storage Account
@@ -1435,6 +1445,170 @@ Following input parameters are using values from resource/module properties, mod
 | Parameter(s)                    | Value          | Description                           |
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `akv.id`       | `resourceId` of `akv` resoruce        |
+
+
+### 20. Retrieve an existing Recovery Services Vault Resource (Management Subscription)
+
+**Resource (rsv_mgmt)** - This part of the code an existing **Recovery Services Vault** resource **Management Subscription** in previous step. This will be used later on to create private endpoint.
+
+
+### 21. Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)
+
+**Module (roleAssignmentPriDNSAContributor_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
+
+| Module Symbolic Name                                 |  Module Template File                                                        |
+|:-----------------------------------------------------|:-----------------------------------------------------------------------------|
+| roleAssignmentPriDNSAContributor_mgmt                | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+
+The parameters used for this role assignment are as listed below.
+
+| Name                      | Description                                                                           |
+| :-------------------------| :------------------------------------------------------------------------------------ |
+| `scope`                   | Resource Group `rg-ccs-prod-usva-dnsz` in **Management Subscription**                 |
+| `roleDefinitionIdOrName`  | Custom role - `Deploy Private Endpoint - Private DNS A Contributor`                   |
+| `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Management Subscription**    |
+
+
+### 22. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - VNet RG)
+
+**Module (roleAssignmentNetworkingPerms_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
+
+| Module Symbolic Name                                 |  Module Template File                                                        |
+|:-----------------------------------------------------|:-----------------------------------------------------------------------------|
+| roleAssignmentNetworkingPerms_mgmt                   | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+
+The parameters used for this role assignment are as listed below.
+
+| Name                      | Description                                                                           |
+| :-------------------------| :------------------------------------------------------------------------------------ |
+| `scope`                   | Resource Group `rg-ccs-prod-usva-vnet` in **Management Subscription**                 |
+| `roleDefinitionIdOrName`  | Custom role - `Deploy Private Endpoint - Networking Permissions`                      |
+| `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Management Subscription**    |
+
+### 23. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - MGMT RG)
+
+**Module (roleAssignmentContributor_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
+
+| Module Symbolic Name                                 |  Module Template File                                                        |
+|:-----------------------------------------------------|:-----------------------------------------------------------------------------|
+| roleAssignmentContributor_mgmt                       | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+
+The parameters used for this role assignment are as listed below.
+
+| Name                      | Description                                                                           |
+| :-------------------------| :------------------------------------------------------------------------------------ |
+| `scope`                   | Resource Group `rg-ccs-prod-usva-mgmt` in **Management Subscription**                 |
+| `roleDefinitionIdOrName`  | Builtin role - `Contributor`                                                          |
+| `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Management Subscription**    |
+
+
+
+### 24. Create Private Endpoint for Recovery Services Vault (Management Subscription)
+
+**Module (rsvPe_mgmt)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Management Subscription (groupIds = `AzureBackup`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| rsvPe_mgmt             | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+#### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `AzureBackup`                                                                                                                          |
+| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, mgmtSubnetName)`                         |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', privatelinkBackup)` <br> 
+                            `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.queue.core.usgovcloudapi.net')` <br> 
+                            `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')` |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value          | Description                           |
+| :-------------------------------| :--------------|:------------------------------------- |
+| `serviceResourceId`             | `rsv_mgmt.id`  | `resourceId` of `rsv_mgmt` resoruce   |
+
+### 25. Retrieve an existing Recovery Services Vault Resource (Shared Services Subscription)
+
+**Resource (rsv_ssvc)** - This part of the code an existing **Recovery Services Vault** resource **Shared Services Subscription** in previous step. This will be used later on to create private endpoint.
+
+### 26. Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)
+
+**Module (roleAssignmentPriDNSAContributor_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
+
+| Module Symbolic Name                                 |  Module Template File                                                        |
+|:-----------------------------------------------------|:-----------------------------------------------------------------------------|
+| roleAssignmentPriDNSAContributor_ssvc                | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+
+The parameters used for this role assignment are as listed below.
+
+| Name                      | Description                                                                             |
+| :-------------------------| :-------------------------------------------------------------------------------------- |
+| `scope`                   | Resource Group `rg-ccs-prod-usva-dnsz` in **Shared Services Subscription**              |
+| `roleDefinitionIdOrName`  | Custom role - `Deploy Private Endpoint - Private DNS A Contributor`                     |
+| `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Shared Services Subscription** |
+
+### 27. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - VNet RG)
+
+**Module (roleAssignmentNetworkingPerms_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
+
+| Module Symbolic Name                                 |  Module Template File                                                        |
+|:-----------------------------------------------------|:-----------------------------------------------------------------------------|
+| roleAssignmentNetworkingPerms_ssvc                   | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+
+The parameters used for this role assignment are as listed below.
+
+| Name                      | Description                                                                             |
+| :-------------------------| :-------------------------------------------------------------------------------------- |
+| `scope`                   | Resource Group `rg-ccs-prod-usva-vnet` in **Shared Services Subscription**              |
+| `roleDefinitionIdOrName`  | Custom role - `Deploy Private Endpoint - Networking Permissions`                        |
+| `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Shared Services Subscription** |
+
+### 28. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - MGMT RG)
+
+**Module (roleAssignmentContributor_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
+
+| Module Symbolic Name                                 |  Module Template File                                                        |
+|:-----------------------------------------------------|:-----------------------------------------------------------------------------|
+| roleAssignmentContributor_ssvc                       | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+
+The parameters used for this role assignment are as listed below.
+
+| Name                      | Description                                                                             |
+| :-------------------------| :-------------------------------------------------------------------------------------- |
+| `scope`                   | Resource Group `rg-ccs-prod-usva-mgmt` in **Shared Services Subscription**              |
+| `roleDefinitionIdOrName`  | Builtin role - `Contributor`                                                            |
+| `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Shared Services Subscription** |
+
+### 29. Create Private Endpoint for Recovery Services Vault (Shared Services Subscription)
+
+**Module (rsvPe_ssvc)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Shared Services Subscription (groupIds = `AzureBackup`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| rsvPe_ssvc             | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+#### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Shared Services Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `AzureBackup`                                                                                                                          |
+| `subnetResourceId`      | `resourceId(ssvcsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', ssvcVnetName, mgmtSubnetName)`                         |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', privatelinkBackup)` <br> 
+                            `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.queue.core.usgovcloudapi.net')` <br> 
+                            `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')` |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value          | Description                           |
+| :-------------------------------| :--------------|:------------------------------------- |
+| `serviceResourceId`             | `rsv_ssvc.id`  | `resourceId` of `rsv_ssvc` resoruce   |
+
+
+
 
 <!--
 ### 20. Create Azure Monitor Private Link Scope
