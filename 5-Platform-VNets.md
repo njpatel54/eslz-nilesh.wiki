@@ -158,6 +158,83 @@ Here's an example of `tags.json` file:
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
+3. `varAzBackupGeoCodes` variable is create to store geo-codes mapped with the respective regions. Use these geo-codes to create and add custom DNS zones for private endpoint for Recovery Services vault.
+
+<details>
+
+```powershell
+  australiacentral: 'acl'
+  australiacentral2: 'acl2'
+  australiaeast: 'ae'
+  australiasoutheast: 'ase'
+  brazilsouth: 'brs'
+  brazilsoutheast: 'bse'
+  centraluseuap: 'ccy'
+  canadacentral: 'cnc'
+  canadaeast: 'cne'
+  centralus: 'cus'
+  eastasia: 'ea'
+  eastus2euap: 'ecy'
+  eastus: 'eus'
+  eastus2: 'eus2'
+  francecentral: 'frc'
+  francesouth: 'frs'
+  germanynorth: 'gn'
+  germanywestcentral: 'gwc'
+  centralindia: 'inc'
+  southindia: 'ins'
+  westindia: 'inw'
+  japaneast: 'jpe'
+  japanwest: 'jpw'
+  jioindiacentral: 'jic'
+  jioindiawest: 'jiw'
+  koreacentral: 'krc'
+  koreasouth: 'krs'
+  northcentralus: 'ncus'
+  northeurope: 'ne'
+  norwayeast: 'nwe'
+  norwaywest: 'nww'
+  qatarcentral: 'qac'
+  southafricanorth: 'san'
+  southafricawest: 'saw'
+  southcentralus: 'scus'
+  swedencentral: 'sdc'
+  swedensouth: 'sds'
+  southeastasia: 'sea'
+  switzerlandnorth: 'szn'
+  switzerlandwest: 'szw'
+  uaecentral: 'uac'
+  uaenorth: 'uan'
+  uksouth: 'uks'
+  ukwest: 'ukw'
+  westcentralus: 'wcus'
+  westeurope: 'we'
+  westus: 'wus'
+  westus2: 'wus2'
+  westus3: 'wus3'
+  usdodcentral: 'udc'
+  usdodeast: 'ude'
+  usgovarizona: 'uga'
+  usgoviowa: 'ugi'
+  usgovtexas: 'ugt'
+  usgovvirginia: 'ugv'
+  usnateast: 'exe'
+  usnatwest: 'exw'
+  usseceast: 'rxe'
+  ussecwest: 'rxw'
+  chinanorth: 'bjb'
+  chinanorth2: 'bjb2'
+  chinanorth3: 'bjb3'
+  chinaeast: 'sha'
+  chinaeast2: 'sha2'
+  chinaeast3: 'sha3'
+  germanycentral: 'gec'
+  germanynortheast: 'gne'
+```
+</details>
+
+4. `privatelinkBackup`
+
 ## This workflow carries out following tasks
 
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
