@@ -235,9 +235,9 @@ Here's an example of `tags.json` file:
 
 4. `privatelinkBackup` variable is created If region entered in `location` and matches a lookup to `varAzBackupGeoCodes` then insert Azure Backup Private DNS Zone with appropriate geo code inserted alongside zones in parPrivateDnsZones. If not just return parPrivateDnsZones.
 
-    ```powershell
-        var privatelinkBackup = replace('privatelink.<geoCode>.backup.windowsazure.us', '<geoCode>', '${varAzBackupGeoCodes[toLower(location)]}')
-    ```
+```powershell
+    var privatelinkBackup = replace('privatelink.<geoCode>.backup.windowsazure.us', '<geoCode>', '${varAzBackupGeoCodes[toLower(location)]}')
+```
 ## This workflow carries out following tasks
 
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
