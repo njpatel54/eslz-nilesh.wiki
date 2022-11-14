@@ -129,7 +129,7 @@ To achieve this you need following information.
 
 3. Make sure to update values for `billingAccountName`, `enrollmentAccountName`, `billingRoleAssignmentName`, `principalId` and `principalTenantId` before running the following command.
 
-```powershell
+```json
 billingAccountName="xxxxxxx"
 enrollmentAccountName="xxxxxx"
 billingRoleAssignmentName="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
