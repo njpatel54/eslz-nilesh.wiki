@@ -44,7 +44,7 @@ GitHub Workflow file - `.github/workflows/2-management-services.yml`
 
 ### Tags
 
-`tags.json` is located at `./eslz/tags.json` and contains all the tags that will be utilized for different Azure resoruces. Currently, we have tags grouped under parameter called `ccsTags` for all platform resoruces/deployments. Aditional parameter can be created to group tags for additional needs.
+`tags.json` is located at `./eslz/tags.json` and contains all the tags that will be utilized for different Azure resources. Currently, we have tags grouped under parameter called `ccsTags` for all platform resources/deployments. Aditional parameter can be created to group tags for additional needs.
 
 **Important** 
 - `SecurityContactEmail` & `TechContactEmail` must be replaced with appropriate e:mail address.
@@ -76,14 +76,14 @@ Here's an example of `tags.json` file:
 
     **var tags = json(loadTextContent('../tags.json'))**
 
-2. `ccsCombinedTags` variable is created by combining two values (`dynamictags` & `tags.ccsTags.value`) using `union` function. This varibale will be used to assign tags to all Azure Resoruces created in this step.
+2. `ccsCombinedTags` variable is created by combining two values (`dynamictags` & `tags.ccsTags.value`) using `union` function. This varibale will be used to assign tags to all Azure resources created in this step.
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
  
 ## This workflow carries out following tasks
 
-1.  [Create Resoruce Group](#1-create-resource-groups)
+1.  [Create Resource Group](#1-create-resource-groups)
 2.  [Create Log Analytics Workspace for Azure Sentinel](#2-create-log-analytics-workspace-for-azure-sentinel)
 3.  [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#3-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
 4.  [Create Storage Account](#4-create-storage-account)
@@ -109,7 +109,7 @@ Here's an example of `tags.json` file:
 
 ### 1. Create Resource Groups
 
-**Module (siem_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
+**Module (siem_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resources.
 
 - **Log Analytics Workspace** for Azure Sentinel
 - **Log Analytics Workspace** for resource Diagnostics Settings Logs
@@ -122,7 +122,7 @@ Here's an example of `tags.json` file:
 |:-----------------------|:-----------------------------------------------------------------------------|
 | siem_rg                | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
 
-**Module (mgmt_mgmt_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
+**Module (mgmt_mgmt_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resources.
 
 - **Recovery Services Vault** for backup purpose. 
 
@@ -130,7 +130,7 @@ Here's an example of `tags.json` file:
 |:-----------------------|:-----------------------------------------------------------------------------|
 | mgmt_mgmt_rg           | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
 
-**Module (ssvc_mgmt_rg)** - This part of the Bicep code will create **Resrouce Group** in **Shared Services Subscription** to host following resoruces.
+**Module (ssvc_mgmt_rg)** - This part of the Bicep code will create **Resrouce Group** in **Shared Services Subscription** to host following resources.
 
 - **Recovery Services Vault** for backup purpose.
 
@@ -687,7 +687,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 1. Post Deplpoyment Task - Create GitHub Repository Secrets
 
-We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resoruces to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resoruceId` to create GitHub repository secrets.
+We have created several Azure Resources to create foundation for centralized logging purpose. These resources are required for all the other Azure resources to configure their Diagnostics Settings to send logs for centralized logging. Below are the Azure resources for which we need to collect either `name` or `resourceId` to create GitHub repository secrets.
 
 - Log Analytics Workspace
 - Storage Account
@@ -705,13 +705,13 @@ To achieve this, we need to carry out two tasks.
 
 2. Launch **Cloud Shell** (`Bash`).
 
-3. First we need to store `subscriptionId` of **Management Subscription** & Resoruce Group Name into variable. Run following command to achieve that.
+3. First we need to store `subscriptionId` of **Management Subscription** & resource Group Name into variable. Run following command to achieve that.
 
-    **Important** - `rgName` must be configured with **Resoruce Group Name** where are all resoruces are created in this step.
+    **Important** - `rgName` must be configured with **resource Group Name** where are all resources are created in this step.
 
 ```powershell
 mgmtsubid=$(az account list --query "[?name=='Management'].{SubscriptionId:id}" --all -o tsv)
-rgName="<Resoruce_Group_Name>"
+rgName="<resource_Group_Name>"
 ```
 
 4. To retrieve `resourceId` of **Log Analytics Workspace**, run following command.
