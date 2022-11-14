@@ -83,7 +83,7 @@ Here's an example of `tags.json` file:
  
 ## This workflow carries out following tasks
 
-1.  [Create Resoruce Group](#1-create-resoruce-group)
+1.  [Create Resoruce Group](#1-create-resource-groups)
 2.  [Create Log Analytics Workspace for Azure Sentinel](#2-create-log-analytics-workspace-for-azure-sentinel)
 3.  [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#3-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
 4.  [Create Storage Account](#4-create-storage-account)
@@ -107,7 +107,7 @@ Here's an example of `tags.json` file:
 ### Important -If any steps below describes parameter(s) that is/are relevant to that step then you must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
 
 
-### 1. Create Resoruce Groups
+### 1. Create Resource Groups
 
 **Module (siem_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resoruces.
 
