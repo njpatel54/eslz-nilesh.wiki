@@ -129,7 +129,7 @@ To achieve this you need following information.
 
 3. Make sure to update values for `billingAccountName`, `enrollmentAccountName`, `billingRoleAssignmentName`, `principalId` and `principalTenantId` before running the following command.
 
-```yaml
+```powershell
 billingAccountName="xxxxxxx"
 enrollmentAccountName="xxxxxx"
 billingRoleAssignmentName="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
@@ -137,6 +137,13 @@ principalId="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
 principalTenantId="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
 az rest --method put -u "https://management.usgovcloudapi.net/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName/billingRoleAssignments/$billingRoleAssignmentName?api-version=2019-10-01-preview" --headers "{​​​​​\"content-type\":\"application/json\"}​​​​​" --body "{​​​​​\"properties\": {​​​​​\"principalId\": \"$principalId\",\"principalTenantId\": \"$principalTenantId\",\"roleDefinitionId\": \"/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName/billingRoleDefinitions/a0bcee42-bf30-4d1b-926a-48d21664ef71\"}​​​​​}​​​​​"
 ```
+
+billingAccountName="xxxxxxx"
+enrollmentAccountName="xxxxxx"
+billingRoleAssignmentName="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
+principalId="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
+principalTenantId="xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
+az rest --method put -u "https://management.usgovcloudapi.net/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName/billingRoleAssignments/$billingRoleAssignmentName?api-version=2019-10-01-preview" --headers "{​​​​​\"content-type\":\"application/json\"}​​​​​" --body "{​​​​​\"properties\": {​​​​​\"principalId\": \"$principalId\",\"principalTenantId\": \"$principalTenantId\",\"roleDefinitionId\": \"/providers/Microsoft.Billing/billingAccounts/$billingAccountName/enrollmentAccounts/$enrollmentAccountName/billingRoleDefinitions/a0bcee42-bf30-4d1b-926a-48d21664ef71\"}​​​​​}​​​​​"
 
 **Note** You will need to perform this Role Assignment task for each **Enrollment Accounts**.
 
