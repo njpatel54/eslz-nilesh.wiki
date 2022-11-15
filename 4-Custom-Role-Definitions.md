@@ -135,7 +135,7 @@ For example, since our Bastion Hosts will be created in **Conectivity Subscripti
 
 | Custom Role Definition  | Custom Role Assignment Scope                                                                |
 | :-----------------------| :-------------------------------------------------------------------------------------------|
-| Bastion Host Reader     | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-dnsz` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **Connectivity Subscription ID** |
+| Bastion Host Reader     | `/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet` <br> Replace `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` with **Connectivity Subscription ID** |
 
 ### Steps to Run a GitHub Workflow 
 
