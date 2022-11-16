@@ -218,7 +218,7 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 
 ### 3. Update `lzTags.json` file
 
-**Important** - You must create and update Landing Zone tags file in `./eslz/landingZones/lzParameterFiles` folder. 
+**Important** - You must create and update Landing Zone tags file in `./eslz/landingZones/lzTagsFiles` folder. 
 
 1. Create Landing Zone tags file. (Note - If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.lzTags.json`.)
 
