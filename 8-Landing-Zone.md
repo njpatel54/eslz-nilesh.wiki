@@ -176,7 +176,8 @@ Here's an example of `lzTags.json` file:
 
 1.  [Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments](#1-create-aad-security-groups--retrieve-objectid-for-rbac-role-assignments)
 2.  [Create & Update Landing Zone Parameter file](#2-create--update-landing-zone-parameter-file)
-3.  [Update `lzTags.json` file](#3-update-lztagsjson-file)
+3.  [Create & Update `lzTags.json` file](#3-create--update-lztagsjson-file)
+4.  [Create & Update Policy Assignment Parameters file](#4-create--update-policy-assignment-parameters-file)
 
 ### 1. Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments
 
@@ -216,7 +217,7 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 
 4. Now, copy all the updated content from `lzxx.parameters.json` file and then overwrite content into `./eslz/landingZones/.parameters/parameters.json` file.
 
-### 3. Update `lzTags.json` file
+### 3. Create & Update `lzTags.json` file
 
 **Important** - You must create and update Landing Zone tags file in `./eslz/landingZones/lzTagsFiles` folder. 
 
@@ -233,6 +234,18 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 ```json
 "ProjectID": "lzxx"
 ```
+
+### 4. Create & Update Policy Assignment Parameters file
+
+**Important** - You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
+
+1. Create Landing Zone parameters file. (Note - If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.policy.assignment.parameters.json`.)
+
+2. Once `lzxx.policy.assignment.parameters.json` file is created, copy all the content from `./eslz/landingZones/.parameters/policy.assignment.parameters.json` file into your newly created file.
+
+3. Make necessary parameters updates in `lzxx.policy.assignment.parameters.json` and save the file. 
+
+4. Now, copy all the updated content from `lzxx.policy.assignment.parameters.json` file and then overwrite content into `./eslz/landingZones/.parameters/policy.assignment.parameters.json` file.
 
 ## This workflow carries out following tasks
 
