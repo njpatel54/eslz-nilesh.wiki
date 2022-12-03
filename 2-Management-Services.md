@@ -985,6 +985,8 @@ So we will create following secrets manually in our key vault for future use. Th
 | `sqlAdministratorLoginPassword` | Stores the value of Administrator account password for Azure SQL Server   | 
 | `tlsInspection`                 | Stores the PFX file of the Intermediate Certificate Authority             |
 
+**Note** - To properly configure Azure Firewall Premium TLS inspection, you must provide a valid intermediate CA certificate and deposit it in Azure Key vault. For information refer to [Azure Firewall Premium certificates](https://learn.microsoft.com/en-us/azure/firewall/premium-certificates).
+
 az keyvault certificate import --subscription $mgmtsubid --vault-name $kvname --file ./eslz/platformVNets/interCA.pfx --name tlsInspection
 To achieve this, we need to carry out these steps.
 
