@@ -621,7 +621,7 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`    | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`          | `resourceId` output of `saMgmt` module    |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
 ### 8. Create Automation Account and link it to Log Analytics Workspace (LAW - Log Collection)
@@ -726,7 +726,7 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                            | Value                            | Description                           |
 | :-------------------------------------- | :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`            | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticStorageAccountId`            | `saMgmt.outputs.resourceId`      | `resourceId` output of `saMgmt` module|
 | `diagnosticWorkspaceId`                 | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 | `diagnosticEventHubName`                | `eventHubs[0].name`              | First Event Hub name from `eventHubs` object in parameter file  |
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
@@ -756,7 +756,7 @@ Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1
 
 Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
 
-#### Parameter Usage: `logaGallerySolutions`
+#### Parameter Usage: `defenderSecurityContactProperties`
 
 The `defenderSecurityContactProperties` parameter accepts a JSON Array containing the Management Groups (alertNotifications, emails, notificationsByRole, phone).
 
@@ -819,7 +819,7 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`    | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`          | `resourceId` output of `saMgmt` module    |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
 
@@ -835,7 +835,7 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`    | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`          | `resourceId` output of `saMgmt` module    |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
 ### Steps to Run a GitHub Workflow 
