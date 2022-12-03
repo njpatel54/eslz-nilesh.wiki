@@ -86,7 +86,7 @@ Here's an example of `tags.json` file:
 1.  [Create Resoruce Group (siem - Management Subscription)](#1-create-resoruce-group-siem---management-subscription)
 2.  [Create Resoruce Groups (mgmt - All Platform Subscriptions)](#2-create-resoruce-groups-mgmt---all-platform-subscriptions)
 3.  [Create Log Analytics Workspace for Azure Sentinel](#3-create-log-analytics-workspace-for-azure-sentinel)
-4.  [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#3-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
+4.  [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#4-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
 5.  [Create Storage Account (Management Subscription)](#5-create-storage-account-management-subscription)
 6.  [Create Storage Account (Shared Services Subscription)](#6-create-storage-account-shared-services-subscription)
 7.  [Create Event Hub Namespace and Event Hub](#5-create-event-hub-namespace-and-event-hub)
