@@ -89,7 +89,7 @@ Here's an example of `tags.json` file:
 4.  [Create Log Analytics Workspace for resource Diagnostics Settings - Log Collection](#4-create-log-analytics-workspace-for-resource-diagnostics-settings---log-collection)
 5.  [Create Storage Account (Management Subscription)](#5-create-storage-account-management-subscription)
 6.  [Create Storage Account (Shared Services Subscription)](#6-create-storage-account-shared-services-subscription)
-7.  [Create Event Hub Namespace and Event Hub](#5-create-event-hub-namespace-and-event-hub)
+7.  [Create Event Hub Namespace and Event Hub](#7-create-event-hub-namespace-and-event-hub)
 8.  [Create Automation Account and link it to Log Analytics Workspace (LAW - Log Collection)](#8-create-automation-account-and-link-it-to-log-analytics-workspace-law---log-collection)
 9.  [Create Automation Account and link it to Log Analytics Workspace (LAW - Sentinel)](#9-create-automation-account-and-link-it-to-log-analytics-workspace-law---sentinel)
 10. [Create Azure Key Vault (Management Subscription)](#10-create-azure-key-vault-management-subscription)
