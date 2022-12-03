@@ -746,7 +746,7 @@ Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1
 
 ### 13. Configure Defender for Cloud
 
-**Module (defender)** - This part of the Bicep code will configure Microsoft Defender for Cloud for each Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to configure Microsoft Defender for Cloud. It iterates over `defenderSecurityContactProperties` parameter defined in `parameters.json` to create configuration for Microsoft Defender for Cloud.
+**Module (defender)** - This part of the Bicep code will configure Microsoft Defender for Cloud for each Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to configure Microsoft Defender for Cloud. 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -774,25 +774,25 @@ Here's an example of specifying a `defenderSecurityContactProperties`:
 <summary>Parameter JSON format</summary>
 
 ```json
-    "defenderSecurityContactProperties": {
-      "value": {
-        "alertNotifications": {
-          "minimalSeverity": "High",
-          "state": "On"
-        },
-        "emails": "foo@contoso.com",
-        "notificationsByRole": {
-          "roles": [
-            "AccountAdmin",
-            "Contributor",
-            "Owner",
-            "ServiceAdmin"
-          ],
-          "state": "On"
-        },
-        "phone": "+12345678"
-      }
+"defenderSecurityContactProperties": {
+    "value": {
+    "alertNotifications": {
+        "minimalSeverity": "High",
+        "state": "On"
+    },
+    "emails": "foo@contoso.com",
+    "notificationsByRole": {
+        "roles": [
+        "AccountAdmin",
+        "Contributor",
+        "Owner",
+        "ServiceAdmin"
+        ],
+        "state": "On"
+    },
+    "phone": "+12345678"
     }
+}
 ```
 
 </details>
@@ -805,7 +805,57 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 14. Configure Sentinel Data Connectors - Tenent Level
 
+**Module (dataConnectorsTenantScope)** - This part of the Bicep code will configure Sentinel Data Connectors at tenant scope level. It iterates over `dataConnectorsTenant` parameter defined in `parameters.json` to create configuration for Sentinel Data Connectors at tenant scope level.
+
+| Module Symbolic Name       |  Module Template File                                                        |
+|:---------------------------|:-----------------------------------------------------------------------------|
+| dataConnectorsTenantScope  | `./eslz/modules/securityInsights/dataConnectors/tenant.deploy.bicep`         |
+
+#### Parameter Usage: `dataConnectorsTenant`
+
+Here's an example of specifying a `dataConnectorsTenant`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"dataConnectorsTenant": {
+  "value": [
+    "Office365"
+   ]
+}
+```
+
+</details>
+
+
+
 ### 15. Configure Sentinel Data Connectors - Subscription Level
+
+**Module (dataConnectorsSubsScope)** - This part of the Bicep code will configure Sentinel Data Connectors at tenant scope level. It iterates over `subscriptions` parameter defined in `parameters.json` to configure Microsoft Defender for Cloud. 
+
+| Module Symbolic Name       |  Module Template File                                                        |
+|:---------------------------|:-----------------------------------------------------------------------------|
+| dataConnectorsSubsScope    | `./eslz/modules/securityInsights/dataConnectors/subscription.deploy.bicep`   |
+
+#### Parameter Usage: `dataConnectorsSubs`
+
+Here's an example of specifying a `dataConnectorsSubs`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"dataConnectorsSubs": {
+  "value": [
+    "AzureSecurityCenter"
+   ]
+}
+```
+
+</details>
 
 ### 16. Create Recovery Services Vault (Management Subscription)
 
