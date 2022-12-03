@@ -987,10 +987,10 @@ So we will create following secrets manually in our key vault for future use. Th
 
 **Note** - To properly configure Azure Firewall Premium TLS inspection setting ...
 
-    - You must provide a valid intermediate CA certificate and deposit it in Azure Key vault. 
-    - End-user browser and client applications (IaaS, PaaS and other workloads) must trust your organization Root CA certificate or intermediate CA certificate for this TLS Inspection to work. 
+- You must provide a valid intermediate CA certificate and deposit it in Azure Key vault. 
+- End-user browser and client applications (IaaS, PaaS and other workloads) must trust your organization Root CA certificate or intermediate CA certificate for this TLS Inspection to work. 
     
-    For information refer to [Azure Firewall Premium certificates](https://learn.microsoft.com/en-us/azure/firewall/premium-certificates).
+For information refer to [Azure Firewall Premium certificates](https://learn.microsoft.com/en-us/azure/firewall/premium-certificates).
 
 To achieve this, we need to carry out these steps.
 
