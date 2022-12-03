@@ -983,7 +983,8 @@ So we will create following secrets manually in our key vault for future use. Th
 | `vmAdminPassword`               | Stores the value of Administrator account password for Virtual Machine    |
 | `sqlAdministratorLogin`         | Stores the value of Administrator account loginId for Azure SQL Server    |
 | `sqlAdministratorLoginPassword` | Stores the value of Administrator account password for Azure SQL Server   | 
-| `tlsInspection`                 | Stores the PFX file of the Intermediate Certificate Authorities (Requires for TLS Configuration in Azure Firewall)           |
+| `tlsInspection`                 | Stores the PFX file of the Intermediate Certificate Authority             |
+
 az keyvault certificate import --subscription $mgmtsubid --vault-name $kvname --file ./eslz/platformVNets/interCA.pfx --name tlsInspection
 To achieve this, we need to carry out these steps.
 
