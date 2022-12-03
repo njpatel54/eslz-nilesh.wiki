@@ -14,6 +14,10 @@ Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 | :---------------------------------| :------------------------------------------------------------------------------------------|
 | `logaSentinelGallerySolution`     | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
 | `logaGallerySolutions`            | Array of Gallery Solutions for LAW (For resource Diagnostics Settings Logs)                |
+| `dataSources`                     |         |
+| `dataConnectorsTenant`            |         |
+| `dataConnectorsSubs`              |         |
+| `softwareUpdateConfigurations`    |         |
 | `publicNetworkAccessForIngestion` | The network access type for accessing Log Analytics ingestion.                             |
 | `publicNetworkAccessForQuery`     | The network access type for accessing Log Analytics query.                                 |
 | `storageaccount_sku`              | Storage Account SKU                                                                        |
@@ -143,7 +147,7 @@ Here's an example of `tags.json` file:
 
 ### 3. Create Log Analytics Workspace for Azure Sentinel
 
-**Module (logaSentinel)** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` parameter defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
+**Module (logaSentinel)** - This part of the Bicep code will create Log Analytics Workspace for Azure Sentinel. It iterates over `logaSentinelGallerySolution` and `dataSources` parameters defined in `parameters.json` to create Gallery Solution for this Log Analytics Workspace.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -244,6 +248,108 @@ Here's an example of specifying a `logaSentinelGallerySolution`:
         "publisher": "Microsoft"
     }
     ]
+}
+```
+
+</details>
+
+#### Parameter Usage: `dataSources`
+
+The `dataSources` parameter accepts a JSON Array containing the Windows/Linux OS logs and Performace Counters configuration.
+Here's an example of specifying a `dataSources`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"dataSources": {
+    "value": [
+
+    // Sample of Windows Appliction Event Log Config
+    {
+        "name": "applicationEvent",
+        "kind": "WindowsEvent",
+        "eventLogName": "Application",
+        "eventTypes": [
+        {
+            "eventType": "Error"
+        },
+        {
+            "eventType": "Warning"
+        },
+        {
+            "eventType": "Information"
+        }
+        ]
+    },
+    // Sample of Windows Perf Counter Config
+    {
+        "name": "windowsPerfCounter11",
+        "kind": "WindowsPerformanceCounter",
+        "objectName": "Memory",
+        "instanceName": "*",
+        "intervalSeconds": 60,
+        "counterName": "% Committed Bytes In Use"
+    },
+    // Sample of Linux Syslog (daemon) config
+    {
+        "name": "sampleSyslog5",
+        "kind": "LinuxSyslog",
+        "syslogName": "daemon",
+        "syslogSeverities": [
+        {
+            "severity": "emerg"
+        },
+        {
+            "severity": "alert"
+        },
+        {
+            "severity": "crit"
+        },
+        {
+            "severity": "err"
+        },
+        {
+            "severity": "warning"
+        }
+        ]
+    },
+    // Sample of Linux Perf Counter Config
+    {
+        "name": "sampleLinuxPerf4",
+        "kind": "LinuxPerformanceObject",
+        "performanceCounters": [
+        {
+            "counterName": "Total Bytes Transmitted"
+        },
+        {
+            "counterName": "Total Bytes Received"
+        },
+        {
+            "counterName": "Total Bytes"
+        },
+        {
+            "counterName": "Total Packets Transmitted"
+        },
+        {
+            "counterName": "Total Packets Received"
+        },
+        {
+            "counterName": "Total Rx Errors"
+        },
+        {
+            "counterName": "Total Tx Errors"
+        },
+        {
+            "counterName": "Total Collisions"
+        }
+        ],
+        "objectName": "Network",
+        "instanceName": "*",
+        "intervalSeconds": 60
+    }
+  ]
 }
 ```
 
