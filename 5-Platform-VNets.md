@@ -173,10 +173,12 @@ Here's an example of `tags.json` file:
 
 3. `varAzBackupGeoCodes` variable is created to store geo-codes mapped with the respective regions. Use these geo-codes to create private DNS zones (region specific) for Azure Backup private endpoints.
 
-**Note** - For more information about Azure Backup Geo-Codes, refer to [Geo-code mapping](https://learn.microsoft.com/en-us/azure/backup/scripts/geo-code-list).
+    **Note** - For more information about Azure Backup Geo-Codes, refer to [Geo-code mapping](https://learn.microsoft.com/en-us/azure/backup/scripts/geo-code-list).
 
 
     <details>
+
+    <summary>Parameter JSON format</summary>
 
     ```powershell
     australiacentral: 'acl'
@@ -247,6 +249,7 @@ Here's an example of `tags.json` file:
     germanycentral: 'gec'
     germanynortheast: 'gne'
     ```
+    
     </details>
 
 
