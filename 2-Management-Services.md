@@ -14,10 +14,10 @@ Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 | :---------------------------------| :------------------------------------------------------------------------------------------|
 | `logaSentinelGallerySolution`     | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
 | `logaGallerySolutions`            | Array of Gallery Solutions for LAW (For resource Diagnostics Settings Logs)                |
-| `dataSources`                     |         |
-| `dataConnectorsTenant`            |         |
-| `dataConnectorsSubs`              |         |
-| `softwareUpdateConfigurations`    |         |
+| `dataSources`                     | Array of Datasources & its configuration for Log Analytics to collect data                 |
+| `dataConnectorsTenant`            | Sentinel Data Connectors to be configred at Tenant scope level                             |
+| `dataConnectorsSubs`              | Sentinel Data Connectors to be configred at Subscription scope level                       |
+| `softwareUpdateConfigurations`    | Deployment Schedules for Update Management                                                 |
 | `publicNetworkAccessForIngestion` | The network access type for accessing Log Analytics ingestion.                             |
 | `publicNetworkAccessForQuery`     | The network access type for accessing Log Analytics query.                                 |
 | `storageaccount_sku`              | Storage Account SKU                                                                        |
@@ -443,6 +443,107 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 </details>
 
+#### Parameter Usage: `dataSources`
+
+The `dataSources` parameter accepts a JSON Array containing the Windows/Linux OS logs and Performace Counters configuration.
+Here's an example of specifying a `dataSources`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"dataSources": {
+    "value": [
+
+    // Sample of Windows Appliction Event Log Config
+    {
+        "name": "applicationEvent",
+        "kind": "WindowsEvent",
+        "eventLogName": "Application",
+        "eventTypes": [
+        {
+            "eventType": "Error"
+        },
+        {
+            "eventType": "Warning"
+        },
+        {
+            "eventType": "Information"
+        }
+        ]
+    },
+    // Sample of Windows Perf Counter Config
+    {
+        "name": "windowsPerfCounter11",
+        "kind": "WindowsPerformanceCounter",
+        "objectName": "Memory",
+        "instanceName": "*",
+        "intervalSeconds": 60,
+        "counterName": "% Committed Bytes In Use"
+    },
+    // Sample of Linux Syslog (daemon) config
+    {
+        "name": "sampleSyslog5",
+        "kind": "LinuxSyslog",
+        "syslogName": "daemon",
+        "syslogSeverities": [
+        {
+            "severity": "emerg"
+        },
+        {
+            "severity": "alert"
+        },
+        {
+            "severity": "crit"
+        },
+        {
+            "severity": "err"
+        },
+        {
+            "severity": "warning"
+        }
+        ]
+    },
+    // Sample of Linux Perf Counter Config
+    {
+        "name": "sampleLinuxPerf4",
+        "kind": "LinuxPerformanceObject",
+        "performanceCounters": [
+        {
+            "counterName": "Total Bytes Transmitted"
+        },
+        {
+            "counterName": "Total Bytes Received"
+        },
+        {
+            "counterName": "Total Bytes"
+        },
+        {
+            "counterName": "Total Packets Transmitted"
+        },
+        {
+            "counterName": "Total Packets Received"
+        },
+        {
+            "counterName": "Total Rx Errors"
+        },
+        {
+            "counterName": "Total Tx Errors"
+        },
+        {
+            "counterName": "Total Collisions"
+        }
+        ],
+        "objectName": "Network",
+        "instanceName": "*",
+        "intervalSeconds": 60
+    }
+  ]
+}
+```
+</details>
+
 ### 5. Create Storage Account (Management Subscription)
 
 **Module (saMgmt)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices` and `queueServices` parameter defined in `parameters.json` to create Storage Account.
@@ -757,7 +858,97 @@ Following input parameters are using values from resource/module properties, mod
 |:-----------------------|:-----------------------------------------------------------------------------|
 | aaLogaSentinel         | `./eslz/modules/automation/automationAccounts/deploy.bicep`                  |
 
-This module uses the same parameter values as defined in step 8.
+This module uses the same parameter values as defined in step 8 except below.
+
+#### Parameter Usage: `softwareUpdateConfigurations`
+
+The `softwareUpdateConfigurations` parameter accepts values for **Deployment Schedules** for **Update Management**.
+
+Here's an example of specifying a `softwareUpdateConfigurations`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"softwareUpdateConfigurations": {
+    "value": [
+    {
+        "name": "Windows",
+        "operatingSystem": "Windows",
+        "rebootSetting": "IfRequired",
+        "scopeByTags": {
+        "ProjectID": [
+            "A2g-0"
+        ]
+        },
+        "interval": 1,
+        "maintenanceWindow": "PT4H",
+        "frequency": "Month",
+        "monthlyOccurrences": [
+        {
+            "day": "Friday",
+            "occurrence": 3
+        }
+        ],
+        "startTime": "23:00",
+        "timeZone": "EST",
+        "updateClassifications": [
+        "Critical",
+        "Definition",
+        "FeaturePack",
+        "Security",
+        "ServicePack",
+        "Tools",
+        "UpdateRollup",
+        "Updates"
+        ],
+        "excludeUpdates": [
+        "123456"
+        ],
+        "includeUpdates": [
+        "654321"
+        ]
+    },
+    {
+        "name": "Linux",
+        "operatingSystem": "Linux",
+        "rebootSetting": "IfRequired",
+        "scopeByTags": {
+        "ProjectID": [
+            "A2g-0"
+        ]
+        },
+        "interval": 1,
+        "maintenanceWindow": "PT4H",
+        "frequency": "Month",
+        "monthlyOccurrences": [
+        {
+            "day": "Friday",
+            "occurrence": 3
+        }
+        ],
+        "startTime": "23:00",
+        "timeZone": "EST",
+        "updateClassifications": [
+        "Critical",
+        "Other",
+        "Security"
+        ],
+        "excludeUpdates": [
+        "icacls"
+        ],
+
+        "includeUpdates": [
+        "kernel"
+        ]
+    }
+    ]
+}
+```
+
+</details>
+
 
 ### 10. Create Azure Key Vault (Management Subscription)
 
