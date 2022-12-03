@@ -269,11 +269,11 @@ Here's an example of specifying a `logaGallerySolutions`:
 
 ### 5. Create Storage Account (Management Subscription)
 
-**Module (sa)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices` and `queueServices` parameter defined in `parameters.json` to create Storage Account.
+**Module (saMgmt)** - This part of the Bicep code will create Storage Account for resource Diagnostics Settings Logs. It iterates over `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices` and `queueServices` parameter defined in `parameters.json` to create Storage Account.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| sa                     | `./eslz/modules/storageAccounts/deploy.bicep`                                |
+| saMgmt                 | `./eslz/modules/storageAccounts/deploy.bicep`                                |
 
 #### Parameter Usage: `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices` & `queueServices`
 
@@ -445,6 +445,14 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 6. Create Storage Account (Shared Services Subscription)
 
+**Module (saSsvc)** - This part of the Bicep code will create Storage Account for centralized fileshares. It iterates over `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices` and `queueServices` parameter defined in `parameters.json` to create Storage Account.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| saSsvc                 | `./eslz/modules/storageAccounts/deploy.bicep`                                |
+
+This module uses the same parameter values as defined in step 5.
+
 ### 7. Create Event Hub Namespace and Event Hub
 
 **Module (eh)** - This part of the Bicep code will create Event Hub Namespace and Event Hub to stream resource Diagnostics Settings Logs. It iterates over `authorizationRules` & `eventHubs` parameters defined in `parameters.json` to create Event Hub Namespace and Event Hub.
@@ -548,18 +556,18 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 8. Create Automation Account and link it to Log Analytics Workspace (LAW - Log Collection)
 
-**Module (aa)** - This part of the Bicep code will create Automation Account and link it to link it to Log Analytics Workspace. 
+**Module (aaLoga)** - This part of the Bicep code will create Automation Account and link it to link it to Log Analytics Workspace (Log Collection)
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| aa                     | `./eslz/modules/automation/automationAccounts/deploy.bicep`                  |
+| aaLoga                 | `./eslz/modules/automation/automationAccounts/deploy.bicep`                  |
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                            | Value                            | Description                           |
 | :-------------------------------------- | :------------------------------- |:------------------------------------- |
 | `linkedWorkspaceResourceId`             | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
-| `diagnosticStorageAccountId`            | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticStorageAccountId`            | `saMgmt.outputs.resourceId`      | `resourceId` output of `saMgmt` module|
 | `diagnosticWorkspaceId`                 | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 | `diagnosticEventHubName`                | `eventHubs[0].name`              | First Event Hub name from `eventHubs` object in parameter file  |
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')` | Retrieving resourceId using `resourceId` function    |
@@ -567,13 +575,21 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 9. Create Automation Account and link it to Log Analytics Workspace (LAW - Sentinel)
 
-### 10. Create Azure Key Vault (Management Subscription)
-
-**Module (akv)** - This part of the Bicep code will create Key Vault to store secrets to be used by differernt Azure Services. It iterates over `kvRoleAssignments` parameter defined in `parameters.json` to create Key Vault.
+**Module (aaLogaSentinel)** - This part of the Bicep code will create Automation Account and link it to link it to Log Analytics Workspace (Sentinel). 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| akv                    | `./eslz/modules/keyVault/vaults/deploy.bicep`                                |
+| aaLogaSentinel         | `./eslz/modules/automation/automationAccounts/deploy.bicep`                  |
+
+This module uses the same parameter values as defined in step 8.
+
+### 10. Create Azure Key Vault (Management Subscription)
+
+**Module (akvManagement)** - This part of the Bicep code will create Key Vault to store secrets to be used by differernt Azure Services. It iterates over `kvRoleAssignments` parameter defined in `parameters.json` to create Key Vault.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| akvManagement          | `./eslz/modules/keyVault/vaults/deploy.bicep`                                |
 
 #### Parameter Usage: `kvRoleAssignments`
 
@@ -619,7 +635,7 @@ Following input parameters are using values from resource/module properties, mod
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`    | `sa.outputs.resourceId`          | `resourceId` output of `sa` module    |
+| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`      | `resourceId` output of `saMgmt` module|
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
 
@@ -648,7 +664,74 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 12. Configure Tags for Subscriptions
 
+**Module (subTags)** - This part of the Bicep code will create Tags for Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to create Tags.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| subTags                | `./eslz/modules/resources/tags/subscriptions/deploy.bicep`                   |
+
+**Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
+
+Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
+
 ### 13. Configure Defender for Cloud
+
+**Module (defender)** - This part of the Bicep code will configure Microsoft Defender for Cloud for each Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to configure Microsoft Defender for Cloud. It iterates over `defenderSecurityContactProperties` parameter defined in `parameters.json` to create configuration for Microsoft Defender for Cloud.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| defender               | `./eslz/modules/security/azureSecurityCenter/deploy.bicep`                   |
+
+**Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
+
+Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
+
+#### Parameter Usage: `logaGallerySolutions`
+
+The `defenderSecurityContactProperties` parameter accepts a JSON Array containing the Management Groups (alertNotifications, emails, notificationsByRole, phone).
+
+| Name                  | Description                                         |
+| :---------------------| :-------------------------------------------------- |
+| `alertNotifications`  | Configuration for alert notifications               |
+| `emails`              | Email address for notifications                     |
+| `notificationsByRole` | Roles to be notified                                |
+| `phone`               | Phone mnumber for notifications                     |
+
+Here's an example of specifying a `defenderSecurityContactProperties`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+    "defenderSecurityContactProperties": {
+      "value": {
+        "alertNotifications": {
+          "minimalSeverity": "High",
+          "state": "On"
+        },
+        "emails": "foo@contoso.com",
+        "notificationsByRole": {
+          "roles": [
+            "AccountAdmin",
+            "Contributor",
+            "Owner",
+            "ServiceAdmin"
+          ],
+          "state": "On"
+        },
+        "phone": "+12345678"
+      }
+    }
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                            | Value                            | Description                                   |
+| :-------------------------------------- | :------------------------------- |:--------------------------------------------- |
+| `workspaceId`                           | `logaSentinel.outputs.resourceId`| `resourceId` output of `logaSentinel` module  |
 
 ### 14. Configure Sentinel Data Connectors - Tenent Level
 
