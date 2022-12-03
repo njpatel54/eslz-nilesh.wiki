@@ -125,12 +125,12 @@ GitHub Workflow file - `.github/workflows/3-platform-vnets.yml`
 | `location`                              | `AZURE_LOCATION`                  |
 | `hubVnetSubscriptionId`                 | `AZURE_CONNSUBSCRIPTIONID`        |
 | `mgmtsubid`                             | `AZURE_MGMTSUBSCRIPTIONID`        |
+| `ssvcsubid`                             | `AZURE_SSVCSUBSCRIPTIONID`        |
 | `diagnosticWorkspaceId`                 | `AZURE_LAWORKSPACEID`             |
 | `diagnosticStorageAccountId`            | `AZURE_DIAGSTORAGEACCTID`         |
 | `diagnosticEventHubName`                | `AZURE_DIAGEHNAME`                |
 | `diagnosticEventHubAuthorizationRuleId` | `AZURE_DIAGEHAUTHRULEID`          |
 | `enrollmentID`                          | `AZURE_ENROLLMENTID`              |
-
 
 
 ### Tags
@@ -255,9 +255,9 @@ Here's an example of `tags.json` file:
 
 4. `privatelinkBackup` variable is created to replatce region entered in `location` and if it matches a lookup to `varAzBackupGeoCodes` then it inserts Azure Backup Private DNS Zone with appropriate geo code alongside zones in parPrivateDnsZones. If not just return parPrivateDnsZones.
 
-```powershell
-    var privatelinkBackup = replace('privatelink.<geoCode>.backup.windowsazure.us', '<geoCode>', '${varAzBackupGeoCodes[toLower(location)]}')
-```
+    ```powershell
+        var privatelinkBackup = replace('privatelink.<geoCode>.backup.windowsazure.us', '<geoCode>', '${varAzBackupGeoCodes[toLower(location)]}')
+    ```
 ## This workflow carries out following tasks
 
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
