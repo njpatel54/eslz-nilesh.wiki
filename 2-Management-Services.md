@@ -116,7 +116,7 @@ Here's an example of `tags.json` file:
 
 ### 1. Create Resoruce Group (siem - Management Subscription)
 
-**Module (siem_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resources.
+**Module (siemRg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resources.
 
 - **Log Analytics Workspace** for Azure Sentinel
 - **Log Analytics Workspace** for resource Diagnostics Settings Logs
@@ -127,26 +127,19 @@ Here's an example of `tags.json` file:
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| siem_rg                | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
+| siemRg                 | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
 
-**Module (mgmt_mgmt_rg)** - This part of the Bicep code will create **Resrouce Group** in **Management Subscription** to host following resources.
+
+### 2. Create Resoruce Groups (mgmt - All Platform Subscriptions)
+
+**Module (mgmtRg)** - This part of the Bicep code will create **Resrouce Group** in **all platform Subscriptions** to host following resources.
 
 - **Recovery Services Vault** for backup purpose. 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| mgmt_mgmt_rg           | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
+| mgmtRg                 | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
 
-**Module (ssvc_mgmt_rg)** - This part of the Bicep code will create **Resrouce Group** in **Shared Services Subscription** to host following resources.
-
-- **Recovery Services Vault** for backup purpose.
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| ssvc_mgmt_rg           | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
-
-
-### 2. Create Resoruce Groups (mgmt - All Platform Subscriptions)
 
 ### 3. Create Log Analytics Workspace for Azure Sentinel
 
