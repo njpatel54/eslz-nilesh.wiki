@@ -4,7 +4,7 @@
 |:-----------------------|:-----------------------------------------------------------------------------------------------------------------|
 | GitHub Workflow file   | `.github/workflows/5-platform-vnets.yml`                                                                         |
 | Bicep template file    | `./eslz/platformVNets/deploy.bicep`                                                                              |
-| Bicep parameters file  | `./eslz/platformVNets/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json`  |
+| Bicep parameters file  | `./eslz/platformVNets/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json` <br> `./eslz/platformVNets/.parameters/fwpolicyRuleCollectionGroups.json` |
 | json file for Tags     | `./eslz/tags.json`                                                                                               |
 
 ### The Bicep parameters file contains following parameters 
@@ -12,29 +12,42 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 
 | Parameter Name                       | Description                                                                                  |
 | :------------------------------------| :--------------------------------------------------------------------------------------------|
-| `hubNetworkSecurityGroups`           | Array of NSGs for Hub Virtual Network                                                        |
+| `hubNetworkSecurityGroups`           | Array of NSGs for Hub Virtual Network Subnets                                                |
+| `routes`                             | Routes for Route Table                                                                       |
 | `hubVnetName`                        | Hub Virtual Network Name                                                                     |
 | `hubVnetAddressPrefixes`             | Array of Hub Virtual Network Address Prefixes                                                |
 | `hubVnetSubnets`                     | Array of Hub Virtual Network Subnets                                                         |
+| `spokeNetworkSecurityGroups`         | Array of NSGs for Spoke Virtual Network Subnets                                              |
 | `spokeVnets`                         | Array of Spoke Virtual Network(s)                                                            |
 | `publicIPSkuName`                    | Public IP SKU Name                                                                           |
 | `publicIPAllocationMethod`           | Public IP allocation method                                                                  |
 | `publicIPzones`                      | Public IP availability zone(s)                                                               |
-| `firewallPolicyTier`                 | Azure Firewall Policy Tier                                                                   |
-| `firewallPolicyRuleCollectionGroups` | Array of Azure Firewall Policy Rule Collection Groups                                        |
+| `firewallPolicies`                   | Azure Firewall Policy Configuration except Rule Collection Groups                            |
 | `firewallSkuTier`                    | Azure Firewall SKU                                                                           |
 | `firewallZones`                      | Azure Firewall availability zone(s)                                                          |
 | `firewallRoleAssignments`            | Array of Azure Firewall Role Assignments                                                     |
 | `bastionHostSkuType`                 | Bastion Host SKU                                                                             |
 | `bastionHostScaleUnits`              | Bastion Host Scale Units                                                                     |
 | `bastionHostRoleAssignments`         | Array of Bastion Host Role Assignments                                                       |
+| `stgGroupIds`                        | Array of Storage Account Subresoruces to be configured in Private Endpoint                   |
 | `diagSettingName`                    | Diagnostics Settings Name                                                                    |
 | `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                                           |
 | `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                       |
 | `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                                         |
 
+
+### The Bicep parameters file contains following parameters 
+Bicep parameters file - `./eslz/platformVNets/.parameters/fwpolicyRuleCollectionGroups.json`
+
+| Parameter Name                       | Description                                                                                  |
+| :------------------------------------| :--------------------------------------------------------------------------------------------|
+| `firewallPolicyRuleCollectionGroups` | Array of Azure Firewall Policy Rule Collection Groups                                        |
+
+
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
+
+This file contains list of Private DNS Zones to be used when Private Endpoint is configured for several Azure PaaS Services.
 
 <details>
 
