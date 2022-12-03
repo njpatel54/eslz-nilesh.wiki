@@ -171,7 +171,10 @@ Here's an example of `tags.json` file:
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
-3. `varAzBackupGeoCodes` variable is create to store geo-codes mapped with the respective regions. Use these geo-codes to create and add custom DNS zones for private endpoint for Recovery Services vault.
+3. `varAzBackupGeoCodes` variable is created to store geo-codes mapped with the respective regions. Use these geo-codes to create private DNS zones (region specific) for Azure Backup private endpoints.
+
+**Note** - For more information about Azure Backup Geo-Codes, refer to [Geo-code mapping](https://learn.microsoft.com/en-us/azure/backup/scripts/geo-code-list).
+
 
     <details>
 
@@ -245,6 +248,7 @@ Here's an example of `tags.json` file:
     germanynortheast: 'gne'
     ```
     </details>
+
 
 4. `privatelinkBackup` variable is created to replatce region entered in `location` and if it matches a lookup to `varAzBackupGeoCodes` then it inserts Azure Backup Private DNS Zone with appropriate geo code alongside zones in parPrivateDnsZones. If not just return parPrivateDnsZones.
 
