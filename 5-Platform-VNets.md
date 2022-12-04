@@ -192,6 +192,7 @@ Here's an example of `tags.json` file:
       dfs_secondary: 'privatelink.dfs.core.usgovcloudapi.net'
     }
     ```
+    
     </details>
 4. `varAzBackupGeoCodes` variable is created to store geo-codes mapped with the respective regions. Use these geo-codes to create private DNS zones (region specific) for Azure Backup private endpoints.
 
@@ -202,7 +203,7 @@ Here's an example of `tags.json` file:
 
     <summary>Parameter JSON format</summary>
 
-    ```powershell
+    ```s
     australiacentral: 'acl'
     australiacentral2: 'acl2'
     australiaeast: 'ae'
