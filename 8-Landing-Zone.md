@@ -198,6 +198,8 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 2.  [Retrieve an existing Log Analytics Workspace (Sentinel - From Management Subscription)](#2-retrieve-an-existing-log-analytics-workspace-sentinel---from-management-subscription)
 3.  [Create Subscription](#3-create-subscription)
 4.  [Create Resoruce Groups](#4-create-resoruce-groups)
+    - 4.1 [Create Resoruce Groups]()
+    - 4.2 [Create Role Assignments for Resoruce Group]()
 5.  [Create Log Analytics Workspace](#5-create-log-analytics-workspace)
 6.  [Configure Subscription](#6-configure-subscription)
 7.  [Create Virtual Network](#7-create-virtual-network)

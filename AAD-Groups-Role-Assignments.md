@@ -148,8 +148,8 @@ az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 
 | Group Name                               | Role Assignment Scope            | Role Name                                       |
 | :--------------------------------------- |:-------------------------------- |:----------------------------------------------- |
-| lz01 Sub Owner                           | lz01 Subscription                | Subscription owner                              |
-| lz01 Sub Contributor                     | lz01 Subscription                | Contributor                                     |
+| lz01 Sub Owner                           | lz01 Subscription                | Subscription owner (Custom)                     |
+| lz01 Sub Contributor                     | lz01 Subscription                | Subscription contributor (Custom)               |
 | lz01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator                    |
 | lz01 Backup Contributor                  | rg-ccs-sand-usva-mgmt            | Backup Contributor                              |
 | lz01 Cost Management Reader              | lz01 Subscription                | Cost Management Reader                          |
