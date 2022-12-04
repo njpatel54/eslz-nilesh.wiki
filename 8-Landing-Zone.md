@@ -197,6 +197,8 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 1.  [Retrieve an exisiting Key Vault (From Management Subscription)](#1-retrieve-an-exisiting-key-vault-from-management-subscription)
 2.  [Retrieve an existing Log Analytics Workspace (Sentinel - From Management Subscription)](#2-retrieve-an-existing-log-analytics-workspace-sentinel---from-management-subscription)
 3.  [Create Subscription](#3-create-subscription)
+    - 3.1 [Create Subscription]()
+    - 3.1 [Move Subscription to Management Group]()
 4.  [Create Resoruce Groups](#4-create-resoruce-groups)
     - 4.1 [Create Resoruce Groups]()
     - 4.2 [Create Role Assignments for Resoruce Group]()
