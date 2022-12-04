@@ -746,9 +746,84 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 ### 7. Create Network Security Group(s) (Spoke Subscriptions)
 
+**Module (spokeNsg)** - This part of the Bicep code will create **Network Security Group(s)** for Spoke Virtual Network Subnets. It iterates over `spokeNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| spokeNsg               | `./eslz/modules/network/networkSecurityGroups/deploy.bicep`                  |
+
+#### Parameter Usage: `spokeNetworkSecurityGroups`
+
+The `spokeNetworkSecurityGroups` parameter accepts a JSON Array containing the Network Security Groups (name, securityRules, roleAssignments).
+
+| Name                                                            | Description                                      |
+| :---------------------------------------------------------------| :------------------------------------------------|
+| `name`                                                          | Name of Network Security Group                   |
+| `securityRules` --> `name`                                      | Name of Network Security Rule                    |
+| `securityRules` --> `properties` --> `access`                   | Access type                                      |
+| `securityRules` --> `properties` --> `direction`                | Direction                                        |
+| `securityRules` --> `properties` --> `priority`                 | Priority                                         |
+| `securityRules` --> `properties` --> `sourceAddressPrefix`      | Source Address Prefix                            |
+| `securityRules` --> `properties` --> `destinationAddressPrefix` | Destination Address Prefix                       |
+| `securityRules` --> `properties` --> `protocol`                 | Protocol                                         |
+| `securityRules` --> `properties` --> `sourcePortRange`          | Source Port Range                                |
+| `securityRules` --> `properties` --> `destinationPortRange`     | Destination Port Range                           |
+| `securityRules` --> `properties` --> `destinationPortRanges`    | Destination Port Ranges                          |
+| `roleAssignments`                                               | Array of Role Assignments                        |
+| `roleAssignments` --> `roleDefinitionIdOrName`                  | Azure Role Definition Name                       |
+| `roleAssignments` --> `principalIds`                            | `objectId`'s of user, group or service principal |
+
+**Important** 
+- `principalIds` must be configured with `objectId` value of the appropriate user, group or service principal to be assigned the defiend role.
+
+Here's an example of specifying a `spokeNetworkSecurityGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"spokeNetworkSecurityGroups": {
+    "value": [
+        {
+            "name": "nsg-ccs-test-usva-vms",
+            "securityRules": [
+                {
+                    "name": "AllowInboundBastionHostTraffic",
+                    "description": "Controls inboud traffic from Bastion Host",
+                    "properties": {
+                        "access": "Allow",
+                        "direction": "Inbound",
+                        "priority": 120,
+                        "sourceAddressPrefix": "xx.xx.xx.xx/xx",
+                        "destinationAddressPrefix": "*",
+                        "protocol": "Tcp",
+                        "sourcePortRange": "*",
+                        "destinationPortRanges": [
+                            "3389",
+                            "22"
+                        ]
+                    }
+                }
+            ],
+            "roleAssignments": []
+        }
+    ]
+}
+```
+
+</details>
+
 
 ### 8. Create Route Table (Spoke Subscriptions)
 
+**Module (spokeRouteTables)** - This part of the Bicep code will create **Route Table** for Spoke Virtual Network Subnets. It iterates over `routes` parameter defined in `parameters.json` to create Route Table.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| spokeRouteTables       | `./eslz/modules/network/routeTables/deploy.bicep`                           |
+
+This steps uses the same parameter values as step 3.
 
 ### 9. Create Spoke Virtual Network(s)
 
@@ -1022,7 +1097,7 @@ The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS 
 
     `var spokeVNetsResourceIds = [for vNet in params.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]`
 
-3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
+3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Network using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
 
     `var hubVNetResourceId = [ resourceId(hubVnetSubscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', params.parameters.hubVnetName.value) ]`
 
