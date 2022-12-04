@@ -264,34 +264,44 @@ Here's an example of `tags.json` file:
 
 
 1.  [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
-2.  [Create Hub Network Security Group(s)](#2-create-hub-network-security-groups)
-3.  [Create Hub Virtual Network](#3-create-hub-virtual-network)
-4.  [Attach NSG to AzureBastionSubnet](#4-attach-nsg-to-azurebastionsubnet)
-5.  [Create Spoke Resoruce Group(s)](#5-create-spoke-resoruce-groups)
-6.  [Create Spoke Virtual Network(s)](#6-create-spoke-virtual-networks)
-7.  [Create Public IP Address for Azure Firewall](#7-create-public-ip-address-for-azure-firewall)
-8.  [Create Fireall Policy and Firewall Policy Rule Collection Groups](#8-create-fireall-policy-and-firewall-policy-rule-collection-groups)
-9.  [Create Firewall](#9-create-firewall)
-10. [Create Public IP Address for Azure Bastion Host](#10-create-public-ip-address-for-azure-bastion-host)
-11. [Create Azure Bastion Host](#11-create-azure-bastion-host)
-12. [Create Resource Group for Private DNS Zones](#12-create-resource-group-for-private-dns-zones)
-13. [Create Private DNS Zones](#13-create-private-dns-zones)
-14. [Retrieve an existing Storage Account resource](#14-retrieve-an-existing-storage-account-resource)
-15. [Create Private Endpoint for Storage Account](#15-create-private-endpoint-for-storage-account)
-16. [Retrieve an existing Automation Account resource](#16-retrieve-an-existing-automation-account-resource)
-17. [Create Private Endpoint for Automation Account](#17-create-private-endpoint-for-automation-account)
-18. [Retrieve an existing Key Vault resource](#18-retrieve-an-existing-key-vault-resource)
-19. [Create Private Endpoint for Key Vault](#19-create-private-endpoint-for-key-vault)
-20. [Retrieve an existing Recovery Services Vault Resource (Management Subscription)](#20-retrieve-an-existing-recovery-services-vault-resource-management-subscription)
-21. [Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)](#21-create-role-assignment-for-recovery-services-vaults-system-managed-identity-privatednszones-rg)
-22. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - VNet RG)](#22-create-role-assignment-for-recovery-services-vaults-system-managed-identity-management---vnet-rg)
-23. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - MGMT RG)](#23-create-role-assignment-for-recovery-services-vaults-system-managed-identity-management---mgmt-rg)
-24. [Create Private Endpoint for Recovery Services Vault (Management Subscription)](#24-create-private-endpoint-for-recovery-services-vault-management-subscription)
-25. [Retrieve an existing Recovery Services Vault Resource (Shared Services Subscription)](#25-retrieve-an-existing-recovery-services-vault-resource-shared-services-subscription)
-26. [Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)](#26-create-role-assignment-for-recovery-services-vaults-system-managed-identity-privatednszones-rg)
-27. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - VNet RG)](#27-create-role-assignment-for-recovery-services-vaults-system-managed-identity-shared-services---vnet-rg)
-28. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - MGMT RG)](#28-create-role-assignment-for-recovery-services-vaults-system-managed-identity-shared-services---mgmt-rg)
-29. [Create Private Endpoint for Recovery Services Vault (Shared Services Subscription)](#29-create-private-endpoint-for-recovery-services-vault-shared-services-subscription)
+2.  [Create Network Security Group(s) (Connectivity Subscription)](#2-create-network-security-groups-connectivity-subscription)
+3.  [Create Route Table (Connectivity Subscription)](#3-create-route-table-connectivity-subscription)
+4.  [Create Hub Virtual Network](#4-create-hub-virtual-network)
+5.  [Attach NSG to AzureBastionSubnet](#5-attach-nsg-to-azurebastionsubnet)
+6.  [Create Spoke Resoruce Group(s)](#6-create-spoke-resoruce-groups)
+7.  [Create Network Security Group(s) (Spoke Subscriptions)](#7-create-network-security-groups-spoke-subscriptions)
+8.  [Create Route Table (Spoke Subscriptions)](#8-create-route-table-spoke-subscriptions)
+9.  [Create Spoke Virtual Network(s)](#9-create-spoke-virtual-networks)
+10. [Create Resource Group for Private DNS Zones](#10-create-resource-group-for-private-dns-zones)
+11. [Create Private DNS Zones](#11-create-private-dns-zones)
+12. [Create Public IP Address for Azure Firewall](#12-create-public-ip-address-for-azure-firewall)
+13. [Create User Assigned Managed Identity (Firewall Policy - TLS Inspection/KeyVault Secret)](#13-create-user-assigned-managed-identity-firewall-policy---tls-inspectionkeyvault-secret)
+14. [Retrieve an existing Key Vault resource (Management Subscription)](#14-retrieve-an-existing-key-vault-resource-management-subscription)
+15. [Create Private Endpoint for Key Vault (Management Subscription)](#15-create-private-endpoint-for-key-vault-management-subscription)
+16. [Create Role Assignment for User Assignment Managed Identity to Key Vault (Management Subscription)](#16-create-role-assignment-for-user-assignment-managed-identity-to-key-vault-management-subscription)
+17. [Create Fireall Policy](#17-create-fireall-policy)
+18. [Create Firewall Policy Rule Collection Groups](#18-create-firewall-policy-rule-collection-groups)
+19. [Create Firewall](#19-create-firewall)
+20. [Create Public IP Address for Azure Bastion Host](#20-create-public-ip-address-for-azure-bastion-host)
+21. [Create Azure Bastion Host](#21-create-azure-bastion-host)
+22. [Retrieve an existing Storage Account resource (Management Subscription)](#22-retrieve-an-existing-storage-account-resource-management-subscription)
+23. [Create Private Endpoint for Storage Account (Management Subscription)](#23-create-private-endpoint-for-storage-account-management-subscription)
+24. [Retrieve an existing Storage Account resource (Shared Services Subscription))](#24-retrieve-an-existing-storage-account-resource-shared-services-subscription)
+25. [Create Private Endpoint for Storage Account (Shared Services Subscription)](#25-create-private-endpoint-for-storage-account-shared-services-subscription)
+26. [Retrieve an existing Automation Account resource (LAW - Logs Collection)](#26-retrieve-an-existing-automation-account-resource-law---logs-collection)
+27. [Create Private Endpoint for Automation Account (LAW - Logs Collection)](#27-create-private-endpoint-for-automation-account-law---logs-collection)
+28. [Retrieve an existing Automation Account resource (LAW - Sentinel)](#28-retrieve-an-existing-automation-account-resource-law---sentinel)
+29. [Create Private Endpoint for Automation Account (LAW - Sentinel)](#29-create-private-endpoint-for-automation-account-law---sentinel)
+30. [Retrieve an existing Recovery Services Vault Resource (Management Subscription)](#30-retrieve-an-existing-recovery-services-vault-resource-management-subscription)
+31. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Connectivity - PrivateDNSZones RG)](#31-create-role-assignment-for-recovery-services-vaults-system-managed-identity-connectivity---privatednszones-rg)
+32. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - VNet RG)](#32-create-role-assignment-for-recovery-services-vaults-system-managed-identity-management---vnet-rg)
+33. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - MGMT RG)](#33-create-role-assignment-for-recovery-services-vaults-system-managed-identity-management---mgmt-rg)
+34. [Create Private Endpoint for Recovery Services Vault (Management Subscription)](#34-create-private-endpoint-for-recovery-services-vault-management-subscription)
+35. [Retrieve an existing Recovery Services Vault Resource (Shared Services Subscription)](#35-retrieve-an-existing-recovery-services-vault-resource-shared-services-subscription)
+36. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Connectivity - PrivateDNSZones RG)](#36-create-role-assignment-for-recovery-services-vaults-system-managed-identity-connectivity---privatednszones-rg)
+37. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - VNet RG)](#37-create-role-assignment-for-recovery-services-vaults-system-managed-identity-shared-services---vnet-rg)
+38. [Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - MGMT RG)](#38-create-role-assignment-for-recovery-services-vaults-system-managed-identity-shared-services---mgmt-rg)
+39. [Create Private Endpoint for Recovery Services Vault (Shared Services Subscription)](#39-create-private-endpoint-for-recovery-services-vault-shared-services-subscription)
 
 
 <!--20. [Create Azure Monitor Private Link Scope](#20-create-azure-monitor-private-link-scope)
@@ -320,7 +330,7 @@ Here's an example of `tags.json` file:
 |:-----------------------|:-----------------------------------------------------------------------------|
 | hubRg                  | `./eslz/modules/resourceGroups/deploy.bicep`                                 |
 
-### 2. Create Hub Network Security Group(s)
+### 2. Create Network Security Group(s) (Connectivity Subscription)
 
 **Module (hubNsgs)** - This part of the Bicep code will create **Network Security Group(s)** for Hub Virtual Network Subnets. It iterates over `hubNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
 
@@ -493,7 +503,9 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
 
 </details>
 
-### 3. Create Hub Virtual Network
+### 3. Create Route Table (Connectivity Subscription)
+
+### 4. Create Hub Virtual Network
 
 **Module (hubVnet)** - This part of the Bicep code will create **Hub Virtual Network**. It iterates over `hubVnetName`, `hubVnetAddressPrefixes`, and `hubVnetSubnets` parameters defined in `parameters.json` to create Hub Virtual Network.
 
@@ -651,7 +663,7 @@ Here's an example of specifying a `hubVnetSubnets`:
 
 </details>
 
-### 4. Attach NSG to AzureBastionSubnet
+### 5. Attach NSG to AzureBastionSubnet
 
 **Module (attachNsgToAzureBastionSubnet)** - This part of the Bicep code will attach **Network Security Group** to **AzureBastionSubnet** subnet. 
 
@@ -673,7 +685,7 @@ Here's an example of specifying a `hubVnetSubnets`:
 
     `var bastionNsg = params.parameters.hubNetworkSecurityGroups.value[0].name`
 
-### 5. Create Spoke Resoruce Group(s)
+### 6. Create Spoke Resoruce Group(s)
 
 **Module (spokeRg)** - This part of the Bicep code will create **Resrouce Group** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
 
@@ -690,7 +702,13 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 | :----------------| :------------------------------------------|
 | `subscriptionId` | `subscriptionId` of the spoke subscription |
 
-### 6. Create Spoke Virtual Network(s)
+### 7. Create Network Security Group(s) (Spoke Subscriptions)
+
+
+### 8. Create Route Table (Spoke Subscriptions)
+
+
+### 9. Create Spoke Virtual Network(s)
 
 **Module (spokeVnet)** - This part of the Bicep code will create **Spoke Virtual Networks** in each of the spoke Subscription (`subscriptionId`) provided as part of `spokeVnets` parameter defined in `parameters.json` file.
 
@@ -930,7 +948,49 @@ Here's an example of specifying a `spokeVnets`:
 </details>
 
 
-### 7. Create Public IP Address for Azure Firewall
+### 10. Create Resource Group for Private DNS Zones
+
+**Module (priDNSZonesRg)** - This part of the Bicep code will create **Resrouce Group** in **Connectivity Subscription** to host following resoruces.
+
+- **Private DNS Zones**
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| priDNSZonesRg          | `./eslz//modules/resourceGroups/deploy.bicep`                                |
+
+### 11. Create Private DNS Zones
+
+**Module (priDNSZones)** - This part of the Bicep code will create **Private DNS Zones** to be used as centralized resource by each subscription when private endpoints gets created. It iterates over `privateDnsZones` parameter defined in `privateDNSZones.json` to create Private DNS Zones.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| priDNSZones            | `./eslz/modules/network/privateDnsZones/deploy.bicep`                        |
+
+#### Parameter Usage: `privateDnsZones`
+
+The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS Zones. Review json format of the `privateDNSZones.json` file at the top of this document. 
+
+#### Variables
+
+1. `params` variable is created using contnet from `'.parameters/parameters.json'` file.
+
+    `var params = json(loadTextContent('.parameters/parameters.json'))`
+
+2. `spokeVNetsResourceIds` varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
+
+    `var spokeVNetsResourceIds = [for vNet in params.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]`
+
+3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
+
+    `var hubVNetResourceId = [ resourceId(hubVnetSubscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', params.parameters.hubVnetName.value) ]`
+
+4. `vNetResourceIds` varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
+
+    `var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)`
+
+
+
+### 12. Create Public IP Address for Azure Firewall
 
 **Module (afwPip)** - This part of the Bicep code will create **Public IP** for **Azure Firewall** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
 
@@ -1004,7 +1064,42 @@ Here's an example of specifying a `publicIPzones`:
 
 </details>
 
-### 8. Create Fireall Policy and Firewall Policy Rule Collection Groups
+### 13. Create User Assigned Managed Identity (Firewall Policy - TLS Inspection/KeyVault Secret)
+
+### 14. Retrieve an existing Key Vault resource (Management Subscription)
+
+**Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
+
+### 15. Create Private Endpoint for Key Vault (Management Subscription)
+
+**Module (akvPe)** - This part of the Bicep code will create **Private Endpoint** for Key Vault (groupIds = `vault`). 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| akvPe                  | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+#### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+
+| Property Name           |  Property Value                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
+| `groupIds`              | `vault`                                                                                                                                |
+| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
+| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.vaultcore.usgovcloudapi.net')` |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value          | Description                           |
+| :-------------------------------| :--------------|:------------------------------------- |
+| `serviceResourceId`             | `akv.id`       | `resourceId` of `akv` resoruce        |
+
+
+
+
+### 16. Create Role Assignment for User Assignment Managed Identity to Key Vault (Management Subscription)
+
+### 17. Create Fireall Policy
 
 **Module (afwp)** - This part of the Bicep code will create **Azure Firewall Policy**, **Rule Collection Group**,  **Rule Collections** and  **Rules** using `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups` parameters defined in `parameters.json` file.
 
@@ -1223,7 +1318,10 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 </details>
 
 
-### 9. Create Firewall
+
+### 18. Create Firewall Policy Rule Collection Groups
+
+### 19. Create Firewall
 
 **Module (afw)** - This part of the Bicep code will create **Azure Firewall** using `firewallSkuTier`, `firewallZones` and `firewallRoleAssignments` parameters defined in `parameters.json` file.
 
@@ -1320,7 +1418,7 @@ Following input parameters are using values from resource/module properties, mod
 | `firewallPolicyId`          | `afwp.outputs.resourceId`        | `resourceId` output of `afwp` module  |
 
 
-### 10. Create Public IP Address for Azure Bastion Host
+### 20. Create Public IP Address for Azure Bastion Host
 
 **Module (bhPip)** - This part of the Bicep code will create **Public IP** for **Azure Bastion Host** using `publicIPSkuName`, `publicIPAllocationMethod` and `publicIPzones` parameters defined in `parameters.json` file.
 
@@ -1330,7 +1428,7 @@ Following input parameters are using values from resource/module properties, mod
 
 For **Parameter Usage** and **Parameter JSON format**, refer to step [6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
 
-### 11. Create Azure Bastion Host
+### 21. Create Azure Bastion Host
 
 **Module (bas)** - This part of the Bicep code will create **Azure Bastion Host** using `bastionHostSkuType`, `bastionHostScaleUnits` and `bastionHostRoleAssignments` parameters defined in `parameters.json` file.
 
@@ -1421,51 +1519,12 @@ Following input parameters are using values from resource/module properties, mod
 | `azureBastionSubnetPublicIpId` | `bhPip.outputs.resourceId`   | `resourceId` output of `bhPip` module   |
 
 
-### 12. Create Resource Group for Private DNS Zones
 
-**Module (priDNSZonesRg)** - This part of the Bicep code will create **Resrouce Group** in **Connectivity Subscription** to host following resoruces.
-
-- **Private DNS Zones**
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| priDNSZonesRg          | `./eslz//modules/resourceGroups/deploy.bicep`                                |
-
-### 13. Create Private DNS Zones
-
-**Module (priDNSZones)** - This part of the Bicep code will create **Private DNS Zones** to be used as centralized resource by each subscription when private endpoints gets created. It iterates over `privateDnsZones` parameter defined in `privateDNSZones.json` to create Private DNS Zones.
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| priDNSZones            | `./eslz/modules/network/privateDnsZones/deploy.bicep`                        |
-
-#### Parameter Usage: `privateDnsZones`
-
-The `privateDnsZones` parameter accepts a JSON Array containing the Private DNS Zones. Review json format of the `privateDNSZones.json` file at the top of this document. 
-
-#### Variables
-
-1. `params` variable is created using contnet from `'.parameters/parameters.json'` file.
-
-    `var params = json(loadTextContent('.parameters/parameters.json'))`
-
-2. `spokeVNetsResourceIds` varibale is created iterating over `spokeVnets` parameter and building `resourceId` of each spoke Virtual Networks using `subscriptionId`, `vnetRgName` and `vNet.name`.
-
-    `var spokeVNetsResourceIds = [for vNet in params.parameters.spokeVnets.value: resourceId(vNet.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', vNet.name)]`
-
-3. `hubVNetResourceId` varibale is created by building `resourceId` of Hub Virtual Networks using `hubVnetSubscriptionId`, `vnetRgName` and `hubVnetName`.
-
-    `var hubVNetResourceId = [ resourceId(hubVnetSubscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks', params.parameters.hubVnetName.value) ]`
-
-4. `vNetResourceIds` varibale is created by combining two varibales using `union` function - This will be input for `virtualNetworkLinks` configuration for each Private DNS Zones.
-
-    `var vNetResourceIds = union(hubVNetResourceId, spokeVNetsResourceIds)`
-
-### 14. Retrieve an existing Storage Account resource
+### 22. Retrieve an existing Storage Account resource (Management Subscription)
 
 **Resource (sa)** - This part of the code retrieves existing **Storage Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
-### 15. Create Private Endpoint for Storage Account
+### 23. Create Private Endpoint for Storage Account (Management Subscription)
 
 **Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account (groupIds = `blob`). 
 
@@ -1489,11 +1548,16 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `sa.id`        | `resourceId` of `sa` resoruce         |
 
-### 16. Retrieve an existing Automation Account resource
+
+### 24. Retrieve an existing Storage Account resource (Shared Services Subscription)
+
+### 25. Create Private Endpoint for Storage Account (Shared Services Subscription)
+
+### 26. Retrieve an existing Automation Account resource (LAW - Logs Collection)
 
 **Resource (aa)** - This part of the code retrieves existing **Automation Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
-### 17. Create Private Endpoint for Automation Account
+### 27. Create Private Endpoint for Automation Account (LAW - Logs Collection)
 
 **Module (aaPe)** - This part of the Bicep code will create **Private Endpoint** for Automation Account (groupIds = `Webhook` & `DSCAndHybridWorker`). 
 
@@ -1518,41 +1582,18 @@ Following input parameters are using values from resource/module properties, mod
 | `serviceResourceId`             | `aa.id`        | `resourceId` of `aa` resoruce         |
 
 
-### 18. Retrieve an existing Key Vault resource
-
-**Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
-
-### 19. Create Private Endpoint for Key Vault
-
-**Module (akvPe)** - This part of the Bicep code will create **Private Endpoint** for Key Vault (groupIds = `vault`). 
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| akvPe                  | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
-
-#### Private Endpoint details
-
-Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
-
-| Property Name           |  Property Value                                                                                                                        |
-|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
-| `groupIds`              | `vault`                                                                                                                                |
-| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
-| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.vaultcore.usgovcloudapi.net')` |
-
-Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
-
-| Parameter(s)                    | Value          | Description                           |
-| :-------------------------------| :--------------|:------------------------------------- |
-| `serviceResourceId`             | `akv.id`       | `resourceId` of `akv` resoruce        |
 
 
-### 20. Retrieve an existing Recovery Services Vault Resource (Management Subscription)
+### 28. Retrieve an existing Automation Account resource (LAW - Sentinel)
+
+### 29. Create Private Endpoint for Automation Account (LAW - Sentinel) 
+
+### 30. Retrieve an existing Recovery Services Vault Resource (Management Subscription)
 
 **Resource (rsv_mgmt)** - This part of the code an existing **Recovery Services Vault** resource **Management Subscription** in previous step. This will be used later on to create private endpoint.
 
 
-### 21. Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)
+### 31. Create Role Assignment for Recovery Services Vault's System Managed Identity (Connectivity - PrivateDNSZones RG)
 
 **Module (roleAssignmentPriDNSAContributor_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
 
@@ -1569,7 +1610,7 @@ The parameters used for this role assignment are as listed below.
 | `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Management Subscription**    |
 
 
-### 22. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - VNet RG)
+### 32. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - VNet RG)
 
 **Module (roleAssignmentNetworkingPerms_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
 
@@ -1585,7 +1626,7 @@ The parameters used for this role assignment are as listed below.
 | `roleDefinitionIdOrName`  | Custom role - `Deploy Private Endpoint - Networking Permissions`                      |
 | `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Management Subscription**    |
 
-### 23. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - MGMT RG)
+### 33. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - MGMT RG)
 
 **Module (roleAssignmentContributor_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
 
@@ -1603,7 +1644,7 @@ The parameters used for this role assignment are as listed below.
 
 
 
-### 24. Create Private Endpoint for Recovery Services Vault (Management Subscription)
+### 34. Create Private Endpoint for Recovery Services Vault (Management Subscription)
 
 **Module (rsvPe_mgmt)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Management Subscription (groupIds = `AzureBackup`). 
 
@@ -1627,11 +1668,11 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `rsv_mgmt.id`  | `resourceId` of `rsv_mgmt` resoruce   |
 
-### 25. Retrieve an existing Recovery Services Vault Resource (Shared Services Subscription)
+### 35. Retrieve an existing Recovery Services Vault Resource (Shared Services Subscription)
 
 **Resource (rsv_ssvc)** - This part of the code an existing **Recovery Services Vault** resource **Shared Services Subscription** in previous step. This will be used later on to create private endpoint.
 
-### 26. Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)
+### 36. Create Role Assignment for Recovery Services Vault's System Managed Identity (Connectivity - PrivateDNSZones RG)
 
 **Module (roleAssignmentPriDNSAContributor_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
 
@@ -1647,7 +1688,7 @@ The parameters used for this role assignment are as listed below.
 | `roleDefinitionIdOrName`  | Custom role - `Deploy Private Endpoint - Private DNS A Contributor`                     |
 | `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Shared Services Subscription** |
 
-### 27. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - VNet RG)
+### 37. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - VNet RG)
 
 **Module (roleAssignmentNetworkingPerms_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
 
@@ -1663,7 +1704,7 @@ The parameters used for this role assignment are as listed below.
 | `roleDefinitionIdOrName`  | Custom role - `Deploy Private Endpoint - Networking Permissions`                        |
 | `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Shared Services Subscription** |
 
-### 28. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - MGMT RG)
+### 38. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - MGMT RG)
 
 **Module (roleAssignmentContributor_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
 
@@ -1679,7 +1720,7 @@ The parameters used for this role assignment are as listed below.
 | `roleDefinitionIdOrName`  | Builtin role - `Contributor`                                                            |
 | `principalIds`            | Recovery Services Vault's `System Managed Identity` in **Shared Services Subscription** |
 
-### 29. Create Private Endpoint for Recovery Services Vault (Shared Services Subscription)
+### 39. Create Private Endpoint for Recovery Services Vault (Shared Services Subscription)
 
 **Module (rsvPe_ssvc)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Shared Services Subscription (groupIds = `AzureBackup`). 
 
