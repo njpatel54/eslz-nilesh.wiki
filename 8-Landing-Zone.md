@@ -205,52 +205,52 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 5.  [Create Log Analytics Workspace](#5-create-log-analytics-workspace)
     - Create Log Analytics Workspace
 6.  [Configure Subscription](#6-configure-subscription)
-    - 6.1 [Create Role Assignments for Subscription]()
-    - 6.2 [Configure Diagnostics Settings for Subscriptions]()
-    - 6.3 [Configure Tags for Subscription]()
+    - Create Role Assignments for Subscription
+    - Configure Diagnostics Settings for Subscriptions
+    - Configure Tags for Subscription
 7.  [Create Virtual Network](#7-create-virtual-network)
-    - 7.1 [Create Route Table (Connectivity Subscription)]()
-    - 7.2 [Create Virtual Network]()
-    - 7.3 [Create Network Security Group(s)]()
-    - 7.4 [Attach NSG & Route Table to Subnets]()
+    - Create Route Table (Connectivity Subscription)
+    - Create Virtual Network
+    - Create Network Security Group(s)
+    - Attach NSG & Route Table to Subnets
 8.  [Update Virtual Network Links on Private DNS Zones](#8-update-virtual-network-links-on-private-dns-zones)
-    - 8.1 [Update Virtual Network Links on Provate DNS Zones]()
+    - Update Virtual Network Links on Provate DNS Zones
 9.  [Create Storage Account](#9-create-storage-account)
-    - 9.1 [Create Storage Account]()
-    - 9.2 [Create Private Endpoint for Storage Account]()
+    - Create Storage Account
+    - Create Private Endpoint for Storage Account
 10. [Create Azure Key Vault](#10-create-azure-key-vault)
-    - 10.1 [Create Azure Key Vault]()
-    - 10.2 [Create Private Endpoint for Key Vault]()
+    - Create Azure Key Vault
+    - Create Private Endpoint for Key Vault]()
 11. [Create SQL Server(s)](#11-create-sql-server)
-    - 11.1 [Create Primary Azure SQL Server]()
-    - 11.2 [Create Secondary Azure SQL Server]()
-    - 11.3 [Create Azure SQL Database]()
-    - 11.4 [Create Azure SQL Server Failover Group]()
+    - Create Primary Azure SQL Server
+    - Create Secondary Azure SQL Server
+    - Create Azure SQL Database
+    - Create Azure SQL Server Failover Group
 12. [Create Virtual Machine(s)](#12-create-virtual-machines)
-    - 12.1 [Retrieve an exisiting Key Vault (From Management Subscription)]()
-    - 12.2 [Create Virtual Machines]()
+    - Retrieve an exisiting Key Vault (From Management Subscription)]()
+    - Create Virtual Machines
 13. [Create Recovery Services Vault](#13-create-recovery-services-vault)
-    - 13.1 [Create Recovery Services Vault]()
-    - 13.2 [Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)]()
-    - 13.3 [Create Role Assignment for Recovery Services Vault's System Managed Identity (VNet RG)]()
-    - 13.4 [Create Role Assignment for Recovery Services Vault's System Managed Identity (MGMT RG)]()
-    - 13.5 [Create Private Endpoint for Recovery Services Vault]()
+    - Create Recovery Services Vault
+    - Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)
+    - Create Role Assignment for Recovery Services Vault's System Managed Identity (VNet RG)
+    - Create Role Assignment for Recovery Services Vault's System Managed Identity (MGMT RG)
+    - Create Private Endpoint for Recovery Services Vault
 14. [Create Software Update Management Configuration](#14-create-software-update-management-configuration)
-    - 14.1 [Create Automation Account Software Update Configuration]()
+    - Create Automation Account Software Update Configuration
 15. [Create Disk Accesses Resource](#15-create-disk-accesses-resource)
-    - 15.1 [Create Disk Access Resoruce]()
-    - 15.2 [Create Private Endpoint for Disk Access Resource]()
+    - Create Disk Access Resoruce
+    - Create Private Endpoint for Disk Access Resource
 16. [Configure Defender for Cloud](#16-configure-defender-for-cloud)
-    - 16.1 [Configure Defender for Cloud]()
+    - Configure Defender for Cloud
 17. [Configure Sentinel Data Connectors - Subscription Level](#17-configure-sentinel-data-connectors---subscription-level)
 18. [Create Action Group(s)](#18-create-action-groups)
-    - 18.1 [Create Action Group(s)]()
+    - Create Action Group(s)
 19. [Create Alerts](#19-create-alerts)
-    - 19.1 [Create Activity Log Alert Rules]()
-    - 19.2 [Create Service Health Alert Rules]()
-    - 19.3 [Create Metric Alert Rules - All Resources in Subscription]()
+    - Create Activity Log Alert Rules
+    - Create Service Health Alert Rules
+    - Create Metric Alert Rules - All Resources in Subscription
 20. [Update Firewall Policy Rule Collection Groups](#20-update-firewall-policy-rule-collection-groups)
-    - 20.1 [Update Firewall Policy Rule Collection Groups]()
+    - Update Firewall Policy Rule Collection Groups
 
 
 ## Steps to Run a GitHub Workflow 
