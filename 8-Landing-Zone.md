@@ -129,6 +129,8 @@ az ad group create --display-name "lzxx Sub Owner" --mail-nickname "lzxxSubOwner
 az ad group create --display-name "lzxx Backup Contributor" --mail-nickname "lzxxBackupContributor"
 az ad group create --display-name "lzxx Private Endpoint Creators" --mail-nickname "lzxxPrivateEndpointCreators"
 az ad group create --display-name "lzxx SQL Server Admins" --mail-nickname "lzxxSQLServerAdmins"
+az ad group create --display-name "lzxx Cost Management Reader" --mail-nickname "lzxxCostManagementReader"
+az ad group create --display-name "lzxx Cost Management Contributor" --mail-nickname "lzxxCostManagementContributor"
 az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "lzxx Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
 ```
 
@@ -140,6 +142,8 @@ az ad group list --display-name "lzxx Sub Owner" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "lzxx Backup Contributor" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "lzxx Private Endpoint Creators" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lzxx Cost Management Reader" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{ID:id}" -o tsv
 ```
 
 
@@ -177,7 +181,7 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 
 **Important** - You must create and update Landing Zone paramete file in `./eslz/landingZones/lzParameterFiles` folder. 
 
-1. Create Landing Zone parameters file. (Note - If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.policy.assignment.parameters.json`.)
+1. Create Landing Zone Policy Assignment parameters file. (Note - If you have created Landing Zone Subscription called **lzxx** then your parameter file needs to named as `lzxx.policy.assignment.parameters.json`.)
 
 2. Once `lzxx.policy.assignment.parameters.json` file is created, copy all the content from `./eslz/landingZones/.parameters/policy.assignment.parameters.json` file into your newly created file.
 
@@ -190,17 +194,26 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 **Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
 
 
-1.  [Retrieve exisiting Key Vault (From Management Subscription)](#1-retrieve-exisiting-key-vault-from-management-subscription)
-2.  [Create Subscription](#2-create-subscription)
-3.  [Create Resoruce Groups](#3-create-resoruce-groups)
-4.  [Create Log Analytics Workspace](#4-create-log-analytics-workspace)
-5.  [Configure Subscription](#5-configure-subscription)
-6.  [Create Virtual Network](#6-create-virtual-network)
-7.  [Create Storage Account](#7-create-storage-account)
-8.  [Create Azure Key Vault](#8-create-azure-key-vault)
-9.  [Create SQL Server(s)](#9-create-sql-server)
-10. [Create Virtual Machine(s)](#10-create-virtual-machines)
-11. [Create Recovery Services Vault](#11-create-recovery-services-vault)
+1.  [Retrieve an exisiting Key Vault (From Management Subscription)](#1-retrieve-an-exisiting-key-vault-from-management-subscription)
+2.  [Retrieve an existing Log Analytics Workspace (Sentinel - From Management Subscription)](#2-retrieve-an-existing-log-analytics-workspace-sentinel---from-management-subscription)
+3.  [Create Subscription](#3-create-subscription)
+4.  [Create Resoruce Groups](#4-create-resoruce-groups)
+5.  [Create Log Analytics Workspace](#5-create-log-analytics-workspace)
+6.  [Configure Subscription](#6-configure-subscription)
+7.  [Create Virtual Network](#7-create-virtual-network)
+8.  [Update Virtual Network Links on Private DNS Zones](#8-update-virtual-network-links-on-private-dns-zones)
+9.  [Create Storage Account](#9-create-storage-account)
+10. [Create Azure Key Vault](#10-create-azure-key-vault)
+11. [Create SQL Server(s)](#11-create-sql-server)
+12. [Create Virtual Machine(s)](#12-create-virtual-machines)
+13. [Create Recovery Services Vault](#13-create-recovery-services-vault)
+14. [Create Software Update Management Configuration](#14-create-software-update-management-configuration)
+15. [Create Disk Accesses Resource](#15-create-disk-accesses-resource)
+16. [Configure Defender for Cloud](#16-configure-defender-for-cloud)
+17. [Configure Sentinel Data Connectors - Subscription Level](#17-configure-sentinel-data-connectors---subscription-level)
+18. [Create Action Group(s)](#18-create-action-groups)
+19. [Create Alerts](#19-create-alerts)
+20. [Create Firewall Policy Rule Collection Groups](#20-create-firewall-policy-rule-collection-groups)
 
 
 ## Steps to Run a GitHub Workflow 
@@ -209,11 +222,13 @@ az ad group list --display-name "lzxx SQL Server Admins" --query "[].{ID:id}" -o
 
 ## Each of the steps below describes parameter(s) that is/are relevant to that step. You must update each of the parameter(s) with appropriate values to reflect your deplyment needs before GitHub Workflow execution.
 
-### 1. Retrieve exisiting Key Vault (From Management Subscription)
+### 1. Retrieve an exisiting Key Vault (From Management Subscription)
 
 **Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in earlier step. Key Vault contains several secrets that will be utilized by Azure resources during their creation/configuration.
 
-### 2. Create Subscription
+### 2. Retrieve an existing Log Analytics Workspace (Sentinel - From Management Subscription)
+
+### 3. Create Subscription
 
 **Module (sub)** - This part of the Bicep code will create **Azure Subscription** using `billingAccount`, `enrollmentAccount`, `subscriptionAlias`, `subscriptionDisplayName`, `subscriptionWorkload`, `managementGroupId` and `subscriptionOwnerId` parameters defined in `parameters.json` file.
 
@@ -256,7 +271,7 @@ Here's an example of specifying `billingAccount`, `enrollmentAccount`, `subscrip
 
 </details>
 
-### 3. Create Resoruce Groups
+### 4. Create Resoruce Groups
 
 **Module (rgs)** - This part of the Bicep code will create **Resoruce Groups** using `resoruceGroups` and `rgRoleAssignments` parameters defined in `deploy.bicep` file and `parameters.json` file respectively.
 
@@ -316,7 +331,7 @@ Following input parameters are using values from resource/module properties, mod
 | :---------------------------| :------------------------------- |:-------------------------------------- |
 | `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
 
-### 4. Create Log Analytics Workspace
+### 5. Create Log Analytics Workspace
 
 **Module (lzLoga)** - This part of the Bicep code will create **Log Analytics Workspace** using `publicNetworkAccessForIngestion` and `publicNetworkAccessForQuery` parameters defined in `parameters.json` file.
 
@@ -347,7 +362,7 @@ Following input parameters are using values from resource/module properties, mod
 | :---------------------------| :------------------------------- |:-------------------------------------- |
 | `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module|
 
-### 5. Configure Subscription
+### 6. Configure Subscription
 
 **Module (subConfig)** - This part of the Bicep code will create **Log Analytics Workspace** using `subRoleAssignments` and `diagSettingName` parameters defined in `parameters.json` file.
 
@@ -396,7 +411,7 @@ Following input parameters are using values from resource/module properties, mod
 | `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 6. Create Virtual Network
+### 7. Create Virtual Network
 
 **Module (lzVnet)** - This part of the Bicep code will create **Virtual Network** using `vnetName`, `vnetAddressPrefixes`, `subnets`, `virtualNetworkPeerings`, `networkSecurityGroups` and `diagSettingName` parameters defined in `parameters.json` file.
 
@@ -575,7 +590,9 @@ Following input parameters are using values from resource/module properties, mod
 | `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 7. Create Storage Account
+### 8. Update Virtual Network Links on Private DNS Zones
+
+### 9. Create Storage Account
 
 **Module (lzSa)** - This part of the Bicep code will create **Storage Account** using `storageaccount_sku`, `stgGroupIds` and `diagSettingName` parameters defined in `parameters.json` file.
 
@@ -615,7 +632,7 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 
-### 8. Create Azure Key Vault
+### 10. Create Azure Key Vault
 
 **Module (lzAkv)** - This part of the Bicep code will create **Key Vault** using `networkAcls`parameters defined in `parameters.json` file.
 
@@ -649,7 +666,7 @@ Following input parameters are using values from resource/module properties, mod
 | `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 9. Create SQL Server
+### 11. Create SQL Server
 
 **Module (lzSql)** - This part of the Bicep code will create **Key Vault** using `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` parameters defined in `parameters.json` file.
 
@@ -715,7 +732,7 @@ Following input parameters are using values from resource/module properties, mod
 | `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource |
 | `administratorLoginPassword`| `akv.getSecret(sqlAdministratorLoginPassword)`| Fetching `sqlAdministratorLoginPassword` secret from `akv` resource | 
 
-### 10. Create Virtual Machine(s)
+### 12. Create Virtual Machine(s)
 
 **Module (lzVms)** - This part of the Bicep code will create **Virtual Machine** using `virtualMachines` parameters defined in `parameters.json` file.
 
@@ -826,7 +843,7 @@ Following input parameters are using values from resource/module properties, mod
 | `vmAdmin`                   | `akv.getSecret(virtualMachine.vmAdmin)`        | Fetching `vmAdmin` secret from `akv` resource              |
 | `vmAdminPassword`           | `akv.getSecret(virtualMachine.vmAdminPassword)`| Fetching `vmAdminPassword` secret from `akv` resource      | 
 
-### 11. Create Recovery Services Vault
+### 13. Create Recovery Services Vault
 
 **Module (rsv)** - This part of the Bicep code will create **Recovery Services Vault**.
 
@@ -840,6 +857,25 @@ Following input parameters are using values from resource/module properties, mod
 | :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
 | `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
+
+
+
+
+
+
+### 14. Create Software Update Management Configuration
+
+### 15. Create Disk Accesses Resource
+
+### 16. Configure Defender for Cloud
+
+### 17. Configure Sentinel Data Connectors - Subscription Level
+
+### 18. Create Action Group(s)
+
+### 19. Create Alerts
+
+### 20. Create Firewall Policy Rule Collection Groups
 
 
 

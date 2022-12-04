@@ -1,14 +1,18 @@
 ## Management Group level Role Assignments
 
-| Parameter Name                    | Group Name                               | Role Assignment Scope            | Role Name                   |
-| :---------------------------------| :--------------------------------------- |:-------------------------------- |:--------------------------- |
-| `mgRoleAssignments`               | Management Group Reader                  | mg-A2g                           | Reader                      |
-| `mgRoleAssignments`               | Management Group Contributor             | mg-A2g                           | Contributor                 |
+| Parameter Name                    | Group Name                                   | Role Assignment Scope            | Role Name                   |
+| :---------------------------------| :------------------------------------------- |:-------------------------------- |:--------------------------- |
+| `mgRoleAssignments`               | Management Group Reader                      | mg-A2g                           | Reader                      |
+| `mgRoleAssignments`               | Management Group Contributor                 | mg-A2g                           | Contributor                 |
+| `mgRoleAssignments`               | Management Group Cost Management Reader      | mg-A2g                           | Cost Management Reader      |
+| `mgRoleAssignments`               | Management Group Cost Management Contributor | mg-A2g                           | Cost Management Contributor |
 
 
 ```powershell
 az ad group create --display-name "Management Group Reader" --mail-nickname "ManagementGroupReader"
 az ad group create --display-name "Management Group Contributor" --mail-nickname "ManagementGroupContributor"
+az ad group create --display-name "Management Group Cost Management Reader" --mail-nickname "MGCostManagementReader"
+az ad group create --display-name "Management Group Cost Management Contributor" --mail-nickname "MGCostManagementContributor"
 ```
 ## Subscription level Role Assignments
 
@@ -148,12 +152,16 @@ az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 | lz01 Sub Contributor                     | lz01 Subscription                | Contributor                                     |
 | lz01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator                    |
 | lz01 Backup Contributor                  | rg-ccs-sand-usva-mgmt            | Backup Contributor                              |
+| lz01 Cost Management Reader              | lz01 Subscription                | Cost Management Reader                          |
+| lz01 Cost Management Contributor         | lz01 Subscription                | Cost Management Contributor                     |
 
 ```powershell
 az ad group create --display-name "lz01 Sub Owner" --mail-nickname "lz01SubOwner"
 az ad group create --display-name "lz01 Sub Contributor" --mail-nickname "lz01SubContributor"
 az ad group create --display-name "lz01 SQL Server Admins" --mail-nickname "lz01SQLServerAdmins"
 az ad group create --display-name "lz01 Backup Contributor" --mail-nickname "lz01BackupContributor"
+az ad group create --display-name "lz01 Cost Management Contributor" --mail-nickname "lz01CostManagementContributor"
+az ad group create --display-name "lz01 Cost Management Reader" --mail-nickname "lz01CostManagementReader"
 ```
 ## Landing Zone - Role Assignments related to Privated Endpoint configuration
 
