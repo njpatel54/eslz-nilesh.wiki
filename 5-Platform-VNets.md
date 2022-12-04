@@ -511,7 +511,7 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| hubRouteTable          | `./eslz/modules/network//routeTables/deploy.bicep`                           |
+| hubRouteTable          | `./eslz/modules/network/routeTables/deploy.bicep`                           |
 
 #### Parameter Usage: `routes`
 
@@ -537,7 +537,7 @@ Here's an example of specifying a `routes`:
             "name": "default",
             "properties": {
                 "addressPrefix": "0.0.0.0/0",
-                "nextHopIpAddress": "10.30.0.68",
+                "nextHopIpAddress": "xx.xx.xx.xx",
                 "nextHopType": "VirtualAppliance"
             }
         }
