@@ -319,7 +319,9 @@ Here's an example of `tags.json` file:
 
 - **Virtual Network** for Hub
 - **Network Security Groups** for Hub Virtual Network Subnets
+- **Route Table** for Subnets
 - **Public IP** for Azure Fireawall
+- **User Assigned Managed Identity** to be used by Azure Firewall Policy 
 - **Fireall Policy**
 - **Firewall Policy Rule Collection Groups**
 - **Azure Firewall**
@@ -504,6 +506,46 @@ Here's an example of specifying a `hubNetworkSecurityGroups`:
 </details>
 
 ### 3. Create Route Table (Connectivity Subscription)
+
+**Module (hubRouteTable)** - This part of the Bicep code will create **Route Table** for Hub Virtual Network Subnets. It iterates over `routes` parameter defined in `parameters.json` to create Route Table.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| hubRouteTable          | `./eslz/modules/network//routeTables/deploy.bicep`                           |
+
+#### Parameter Usage: `routes`
+
+The `routes` parameter accepts a JSON Array containing the Routes (name, properties).
+
+| Name                                                            | Description                                      |
+| :---------------------------------------------------------------| :------------------------------------------------|
+| `name`                                                          | Name of the route table                          |
+| `properties` --> `addressPrefix`                                | Address prefix                                   |
+| `properties` --> `nextHopIpAddress`                             | Next Hop IP Address (e.g. Firewall Private IP)   |
+| `properties` --> `nextHopType`                                  | Next Hope Type (e.g. VirtualAppliance)           |
+
+Here's an example of specifying a `routes`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"routes": {
+    "value": [
+        {
+            "name": "default",
+            "properties": {
+                "addressPrefix": "0.0.0.0/0",
+                "nextHopIpAddress": "10.30.0.68",
+                "nextHopType": "VirtualAppliance"
+            }
+        }
+    ]
+}
+```
+
+</details>
 
 ### 4. Create Hub Virtual Network
 
