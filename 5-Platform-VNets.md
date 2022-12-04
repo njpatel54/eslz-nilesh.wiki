@@ -29,7 +29,7 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | `bastionHostSkuType`                 | Bastion Host SKU                                                                             |
 | `bastionHostScaleUnits`              | Bastion Host Scale Units                                                                     |
 | `bastionHostRoleAssignments`         | Array of Bastion Host Role Assignments                                                       |
-| `stgGroupIds`                        | Array of Storage Account Subresoruces to be configured in Private Endpoint                   |
+| `stgGroupIds`                        | Array of Storage Account sub-resources to be configured in Private Endpoint                   |
 | `diagSettingName`                    | Diagnostics Settings Name                                                                    |
 | `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                                           |
 | `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                       |
@@ -2040,7 +2040,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 23. Create Private Endpoint for Storage Account (Management Subscription)
 
-**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account by iterating over subresoruce(s) defined in `stgGroupIds` parameter. This code also uses variable map object called `groupIds` to appropriately map correct Private DNS Zone to a given subresoruce.
+**Module (saMgmtPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account by iterating over sub-resource(s) defined in `stgGroupIds` parameter. This code also uses variable map object called `groupIds` to appropriately map correct Private DNS Zone to a given sub-resource.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -2066,65 +2066,136 @@ Here's an example of specifying a `stgGroupIds` parameter:
 ```
 </details>
 
-
-
-
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value          | Description                           |
 | :-------------------------------| :--------------|:------------------------------------- |
 | `serviceResourceId`             | `saMgmt.id`    | `resourceId` of `saMgmt` resoruce     |
+
 ### 24. Retrieve an existing Storage Account resource (Shared Services Subscription)
+
+**Resource (saSsvc)** - This part of the code retrieves existing **Storage Account** created in **Shared Services Subscription** in previous step. This will be used in next step to create private endpoint.
 
 ### 25. Create Private Endpoint for Storage Account (Shared Services Subscription)
 
-### 26. Retrieve an existing Automation Account resource (LAW - Logs Collection)
-
-**Resource (aa)** - This part of the code retrieves existing **Automation Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
-
-### 27. Create Private Endpoint for Automation Account (LAW - Logs Collection)
-
-**Module (aaPe)** - This part of the Bicep code will create **Private Endpoint** for Automation Account (groupIds = `Webhook` & `DSCAndHybridWorker`). 
+**Module (saSsvcPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account by iterating over sub-resource(s) defined in `stgGroupIds` parameter. This code also uses variable map object called `groupIds` to appropriately map correct Private DNS Zone to a given sub-resource.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| aaPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+| saSsvcPe               | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
 #### Private Endpoint details
 
-Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** using local **Subnet** while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
 
-| Property Name           |  Property Value                                                                                                                        |
-|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
-| `groupIds`              | `Webhook` <br> `DSCAndHybridWorker`                                                                                                    |
-| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
-| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.azure-automation.us')`         |
+Here's an example of specifying a `stgGroupIds` parameter:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"stgGroupIds": {
+    "value": [
+        "blob",
+        "file"
+    ]
+}
+```
+</details>
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value          | Description                           |
 | :-------------------------------| :--------------|:------------------------------------- |
-| `serviceResourceId`             | `aa.id`        | `resourceId` of `aa` resoruce         |
+| `serviceResourceId`             | `saMgmtPe.id`  |`resourceId` of `saMgmtPe` resoruce    |
+
+### 26. Retrieve an existing Automation Account resource (LAW - Logs Collection)
+
+**Resource (aaLoga)** - This part of the code retrieves existing **Automation Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
+
+### 27. Create Private Endpoint for Automation Account (LAW - Logs Collection)
+
+**Module (aaLogaPe)** - This part of the Bicep code will create **Private Endpoint** for Automation Account by iterating over sub-resource(s) defined in `aaGroupIds` variable.. 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| aaLogaPe               | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+#### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+
+Here's an example of specifying a `aaGroupIds` parameter:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```s
+aaGroupIds = [
+  'Webhook'
+  'DSCAndHybridWorker'
+]
+```
+</details>
 
 
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
+| Parameter(s)                    | Value          | Description                           |
+| :-------------------------------| :--------------|:------------------------------------- |
+| `serviceResourceId`             | `aaLoga.id`    | `resourceId` of `aaLoga` resoruce     |
 
 ### 28. Retrieve an existing Automation Account resource (LAW - Sentinel)
 
+**Resource (aaLogaSentinel)** - This part of the code retrieves existing **Automation Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
+
 ### 29. Create Private Endpoint for Automation Account (LAW - Sentinel) 
+
+**Module (aaLogaSentinelPe)** - This part of the Bicep code will create **Private Endpoint** for Automation Account by iterating over sub-resource(s) defined in `aaGroupIds` variable.. 
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| aaLogaSentinelPe       | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+
+#### Private Endpoint details
+
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+
+Here's an example of specifying a `aaGroupIds` parameter:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```s
+aaGroupIds = [
+  'Webhook'
+  'DSCAndHybridWorker'
+]
+```
+</details>
+
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value                  | Description                                   |
+| :-------------------------------| :----------------------|:--------------------------------------------- |
+| `serviceResourceId`             | `aaLogaSentinel.id`    | `resourceId` of `aaLogaSentinel` resoruce     |
 
 ### 30. Retrieve an existing Recovery Services Vault Resource (Management Subscription)
 
-**Resource (rsv_mgmt)** - This part of the code an existing **Recovery Services Vault** resource **Management Subscription** in previous step. This will be used later on to create private endpoint.
+**Resource (rsvMgmt)** - This part of the code an existing **Recovery Services Vault** resource **Management Subscription** in previous step. This will be used later on to create private endpoint.
 
 
 ### 31. Create Role Assignment for Recovery Services Vault's System Managed Identity (Connectivity - PrivateDNSZones RG)
 
-**Module (roleAssignmentPriDNSAContributor_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
+**Module (roleAssignmentPriDNSAContributorMgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
 
 | Module Symbolic Name                                 |  Module Template File                                                        |
 |:-----------------------------------------------------|:-----------------------------------------------------------------------------|
-| roleAssignmentPriDNSAContributor_mgmt                | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+| roleAssignmentPriDNSAContributorMgmt                 | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
 
 The parameters used for this role assignment are as listed below.
 
@@ -2137,11 +2208,11 @@ The parameters used for this role assignment are as listed below.
 
 ### 32. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - VNet RG)
 
-**Module (roleAssignmentNetworkingPerms_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
+**Module (roleAssignmentNetworkingPermsMgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
 
 | Module Symbolic Name                                 |  Module Template File                                                        |
 |:-----------------------------------------------------|:-----------------------------------------------------------------------------|
-| roleAssignmentNetworkingPerms_mgmt                   | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+| roleAssignmentNetworkingPermsMgmt                    | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
 
 The parameters used for this role assignment are as listed below.
 
@@ -2153,11 +2224,11 @@ The parameters used for this role assignment are as listed below.
 
 ### 33. Create Role Assignment for Recovery Services Vault's System Managed Identity (Management - MGMT RG)
 
-**Module (roleAssignmentContributor_mgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
+**Module (roleAssignmentContributorMgmt)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription.
 
 | Module Symbolic Name                                 |  Module Template File                                                        |
 |:-----------------------------------------------------|:-----------------------------------------------------------------------------|
-| roleAssignmentContributor_mgmt                       | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+| roleAssignmentContributorMgmt                        | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
 
 The parameters used for this role assignment are as listed below.
 
@@ -2171,11 +2242,11 @@ The parameters used for this role assignment are as listed below.
 
 ### 34. Create Private Endpoint for Recovery Services Vault (Management Subscription)
 
-**Module (rsvPe_mgmt)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Management Subscription (groupIds = `AzureBackup`). 
+**Module (rsvPeMgmt)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Management Subscription (groupIds = `AzureBackup`). 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rsvPe_mgmt             | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+| rsvPeMgmt              | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
 #### Private Endpoint details
 
@@ -2195,15 +2266,15 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 35. Retrieve an existing Recovery Services Vault Resource (Shared Services Subscription)
 
-**Resource (rsv_ssvc)** - This part of the code an existing **Recovery Services Vault** resource **Shared Services Subscription** in previous step. This will be used later on to create private endpoint.
+**Resource (rsvSsvc)** - This part of the code an existing **Recovery Services Vault** resource **Shared Services Subscription** in previous step. This will be used later on to create private endpoint.
 
 ### 36. Create Role Assignment for Recovery Services Vault's System Managed Identity (Connectivity - PrivateDNSZones RG)
 
-**Module (roleAssignmentPriDNSAContributor_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
+**Module (roleAssignmentPriDNSAContributorSsvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
 
 | Module Symbolic Name                                 |  Module Template File                                                        |
 |:-----------------------------------------------------|:-----------------------------------------------------------------------------|
-| roleAssignmentPriDNSAContributor_ssvc                | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+| roleAssignmentPriDNSAContributorSsvc                 | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
 
 The parameters used for this role assignment are as listed below.
 
@@ -2215,11 +2286,11 @@ The parameters used for this role assignment are as listed below.
 
 ### 37. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - VNet RG)
 
-**Module (roleAssignmentNetworkingPerms_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
+**Module (roleAssignmentNetworkingPermsSsvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
 
 | Module Symbolic Name                                 |  Module Template File                                                        |
 |:-----------------------------------------------------|:-----------------------------------------------------------------------------|
-| roleAssignmentNetworkingPerms_ssvc                   | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+| roleAssignmentNetworkingPermsSsvc                   | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
 
 The parameters used for this role assignment are as listed below.
 
@@ -2231,11 +2302,11 @@ The parameters used for this role assignment are as listed below.
 
 ### 38. Create Role Assignment for Recovery Services Vault's System Managed Identity (Shared Services - MGMT RG)
 
-**Module (roleAssignmentContributor_ssvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
+**Module (roleAssignmentContributorSsvc)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Shared Services Subscription.
 
 | Module Symbolic Name                                 |  Module Template File                                                        |
 |:-----------------------------------------------------|:-----------------------------------------------------------------------------|
-| roleAssignmentContributor_ssvc                       | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+| roleAssignmentContributorSsvc                        | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
 
 The parameters used for this role assignment are as listed below.
 
@@ -2247,11 +2318,11 @@ The parameters used for this role assignment are as listed below.
 
 ### 39. Create Private Endpoint for Recovery Services Vault (Shared Services Subscription)
 
-**Module (rsvPe_ssvc)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Shared Services Subscription (groupIds = `AzureBackup`). 
+**Module (rsvPeSsvc)** - This part of the Bicep code will create **Private Endpoint** for Recovery Service Vault in Shared Services Subscription (groupIds = `AzureBackup`). 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rsvPe_ssvc             | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+| rsvPeSsvc              | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
 #### Private Endpoint details
 
