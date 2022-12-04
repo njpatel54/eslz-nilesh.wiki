@@ -280,7 +280,7 @@ Here's an example of `tags.json` file:
 
 5. `privatelinkBackup` variable is created to replatce region entered in `location` and if it matches a lookup to `varAzBackupGeoCodes` then it inserts Azure Backup Private DNS Zone with appropriate geo code alongside zones in parPrivateDnsZones. If not just return parPrivateDnsZones.
 
-    ```powershell
+    ```s
         var privatelinkBackup = replace('privatelink.<geoCode>.backup.windowsazure.us', '<geoCode>', '${varAzBackupGeoCodes[toLower(location)]}')
     ```
 ## This workflow carries out following tasks
