@@ -97,6 +97,7 @@ Here is the list of Custom Role Definitions defined in `./eslz/roles/.parameters
 | Deploy Private Endpoint - Networking Permissions | Allows you to configure virtual NIC representing Private Endpoint and link it to specific Virtual Network's subnet |
 | Deploy Private Endpoint - Private DNS A Contributor | Allows you to manage DNS A records for Private Endpoint(s)                     |
 | Bastion Host Reader                                 | Allows you to Read Bastion Host(s)                                             |
+| Subscription contributor                            | Delegated role for subscription contributor derived from subscription Contributor role|
 
 
 ### Role assignments considerations for Private Endpoints.
