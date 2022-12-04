@@ -334,7 +334,7 @@ Here's an example of `tags.json` file:
 
 ### 2. Create Network Security Group(s) (Connectivity Subscription)
 
-**Module (hubNsgs)** - This part of the Bicep code will create **Network Security Group(s)** for Hub Virtual Network Subnets. It iterates over `hubNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
+**Module (hubNsgs)** - This part of the Bicep code will create **Network Security Group(s)** for Hub Virtual Network Subnets. It iterates over `hubNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups. This NSG will be used to associate with `AzureBastionSubnet` subnet in Hub Virtual Network. It contains all the required security rules to control Inbound/Outbound traffic related to Azure Bastion Host. 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -746,7 +746,7 @@ The `spokeVnets` parameter accepts an array of Spoke Virtual Networks.
 
 ### 7. Create Network Security Group(s) (Spoke Subscriptions)
 
-**Module (spokeNsg)** - This part of the Bicep code will create **Network Security Group(s)** for Spoke Virtual Network Subnets. It iterates over `spokeNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups.
+**Module (spokeNsg)** - This part of the Bicep code will create **Network Security Group(s)** for Spoke Virtual Network Subnets. It iterates over `spokeNetworkSecurityGroups` parameter defined in `parameters.json` to create Network Security Groups. This NSG will be used to associate with subnets in Spoke Virtual Network. It contains all the required security rules to control Inbound traffic from Azure Bastion Subnet to spoke subnet hosting virtual machines to facilitate RDP/SSH connections. 
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -1183,6 +1183,13 @@ Here's an example of specifying a `publicIPzones`:
 
 ### 13. Create User Assigned Managed Identity (Firewall Policy - TLS Inspection/KeyVault Secret)
 
+**Module (userMiAfwp)** - This part of the Bicep code will create **User Assigned Managed Identity** to be used by **Azure Firewall Policy**. This identity will be given appropriate permissions to access Azure key Vault Secrets so firewall policy can utilize the secrect in its TLS Inspection configuration.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| userMiAfwp             | `./eslz/modules/managedIdentity/userAssignedIdentities/deploy.bicep`         |
+
+
 ### 14. Retrieve an existing Key Vault resource (Management Subscription)
 
 **Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
@@ -1216,22 +1223,82 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 16. Create Role Assignment for User Assignment Managed Identity to Key Vault (Management Subscription)
 
+**Module (roleAssignmentKeyVault)** - This part of the Bicep code creates an Role Assignments at Resoruce Group scope in Management Subscription. This role assignment will provide User Assigned Managed Identity permissions to access Key Vault Secrets.
+
+| Module Symbolic Name                                 |  Module Template File                                                        |
+|:-----------------------------------------------------|:-----------------------------------------------------------------------------|
+| roleAssignmentKeyVault                               | `./eslz/modules/authorization/roleAssignments/resourceGroup/deploy.bicep`    |
+
+The parameters used for this role assignment are as listed below.
+
+| Name                      | Description                                                                           |
+| :-------------------------| :------------------------------------------------------------------------------------ |
+| `scope`                   | Resource Group `rg-ccs-prod-usva-siem` in **Management Subscription**                 |
+| `roleDefinitionIdOrName`  | Built-in role - `Key Vault Secrets User`                                              |
+| `principalIds`            | `User Assigned Managed Identity` in **Connectivity Subscription**                     |
+
 ### 17. Create Fireall Policy
 
-**Module (afwp)** - This part of the Bicep code will create **Azure Firewall Policy**, **Rule Collection Group**,  **Rule Collections** and  **Rules** using `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups` parameters defined in `parameters.json` file.
+**Module (afwp)** - This part of the Bicep code will create **Azure Firewall Policy** using `firewallPolicies` parameter defined in `parameters.json` file.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
 | afwp                   | `./eslz/modules/network/firewallPolicies/deploy.bicep`                       |
 
-#### Parameter Usage: `firewallPolicyTier` and `firewallPolicyRuleCollectionGroups`
+#### Parameter Usage: `firewallPolicies`
 
-The `firewallPolicyTier` parameter accepts a string value for Azure Firewall Policy Tier.
+The `firewallPolicies` parameter accepts an array of Firewall Policy configurations.
 
-| Name                  | Description                                 |
-| :---------------------| :-------------------------------------------|
-| `firewallPolicyTier`  | Azure Firewall Policy Tier (e.g. `Premium`) |
+| Name                                      | Description                                   |
+| :-----------------------------------------| :---------------------------------------------|
+| `insightsIsEnabled`                       | Bool to enable/disable insights               |
+| `tier`                                    | Firewall Policy Tier                          |
+| `enableDnsProxy`                          | Bool to enable/disable DNS Proxy              |
+| `customDnsServers`                        | List of Custom DNS Servers - DNS Proxy        |
+| `transportSecurityCertificateName`        | Certificate Name to be used in TLS Inspection |
+| `intrusionDetectionMode`                  | Intrusion Detection Mode                      |
+| `intrusionDetectionBypassTrafficSettings` | Intrusion Detection Bypass Traffic setting    |
+| `intrusionDetectionSignatureOverrides`    | Intrusion Detection Signature Overrides       |
+| `threatIntelMode`                         | Threat Intel Mode                             |
+| `threatIntelFqdns`                        | Threat Intel FDNs                             |
+| `threatIntelIpAddresses`                  | Threat Intel IP Addresses                     |
 
+Here's an example of specifying a `firewallPolicies`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"firewallPolicies": {
+    "value": [
+        {
+            "insightsIsEnabled": true,
+            "tier": "Premium",
+            "enableDnsProxy": true,
+            "customDnsServers": [],
+            "transportSecurityCertificateName": "tlsInspection",
+            "intrusionDetectionMode": "Deny",
+            "intrusionDetectionBypassTrafficSettings": [],
+            "intrusionDetectionSignatureOverrides": [],
+            "threatIntelMode": "Deny",
+            "threatIntelFqdns": [],
+            "threatIntelIpAddresses": []
+        }
+    ]
+}
+```
+
+</details>
+
+
+### 18. Create Firewall Policy Rule Collection Groups
+
+**Module (afwprcg)** - This part of the Bicep code will create **Azure Firewall Policy Rule Collection Groups** using `firewallPolicyRuleCollectionGroups` parameter defined in `fwpolicyRuleCollectionGroups.json` file.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| afwprcg                | `./eslz/modules/network/firewallPolicies/ruleCollectionGroups/deploy.bicep`  |
 
 The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Firewall Policy Rule Collection Groups.
 
@@ -1263,21 +1330,6 @@ The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Fir
 | `ruleCollections` --> `rules` --> `targetUrls`                   | Target URLs                                                     |
 | `ruleCollections` --> `rules` --> `terminateTLS`                 | `true`, `false`                                                 |
 
-
-Here's an example of specifying a `firewallPolicyTier`:
-
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-"firewallPolicyTier": {
-    "value": "Premium"
-}
-```
-
-</details>
-
 Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 
 <details>
@@ -1288,36 +1340,16 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 "firewallPolicyRuleCollectionGroups": {
     "value": [
         {
-            "name": "afwrcg-css-prod-usva-0001",
-            "priority": 5000,
+            "name": "DefaultNetworkRuleCollectionGroup",
+            "priority": 200,
             "ruleCollections": [
                 {
-                    "name": "afwrc-css-prod-usva-0001",
-                    "priority": 5555,
+                    "name": "allow-afwrc-ccs-test-usva-0001",
+                    "priority": 100,
                     "action": {
                         "type": "Allow"
                     },
                     "rules": [
-                        {
-                            "name": "Allow-80",
-                            "ipProtocols": [
-                                "TCP",
-                                "UDP"
-                            ],
-                            "destinationPorts": [
-                                "80"
-                            ],
-                            "sourceAddresses": [
-                                "*"
-                            ],
-                            "sourceIpGroups": [],
-                            "ruleType": "NetworkRule",
-                            "destinationIpGroups": [],
-                            "destinationAddresses": [
-                                "*"
-                            ],
-                            "destinationFqdns": []
-                        },
                         {
                             "name": "Allow-ntp",
                             "ipProtocols": [
@@ -1336,14 +1368,254 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                             "destinationAddresses": [
                                 "*"
                             ],
-                            "destinationFqdns": []                                                                        
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-Management-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.8.0/21"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.20.11.0/24",
+                                "10.30.16.0/21"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-Identity-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.20.11.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.8.0/21",
+                                "10.30.16.0/21"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-SharedServices-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.16.0/21"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.8.0/21",
+                                "10.20.11.0/24"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-Sandbox-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.16.0/21"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.8.0/21",
+                                "10.20.11.0/24"
+                            ],
+                            "destinationFqdns": []
                         }
                     ],
                     "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
                 },
                 {
-                    "name": "afwrc-css-prod-usva-0002",
-                    "priority": 6666,
+                    "name": "allow-afwrc-lz50-usva-0001",
+                    "priority": 200,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "ruleType": "NetworkRule",
+                            "name": "Allow-lz50-To-All-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.64.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.0.0/21",
+                                "10.30.8.0/21",
+                                "10.20.11.0/24",
+                                "10.30.16.0/21"
+                            ],
+                            "destinationIpGroups": [],
+                            "destinationFqdns": [],
+                            "destinationPorts": [
+                                "*"
+                            ]
+                        },
+                        {
+                            "ruleType": "NetworkRule",
+                            "name": "Allow-lz50-To-Azure-Service-Tags",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.64.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [
+                                "AzurePortal",
+                                "ApiManagement",
+                                "AzureActiveDirectory",
+                                "AzureMonitor",
+                                "BatchNodeManagement",
+                                "AzureActiveDirectoryDomainServices",
+                                "ServiceFabric",
+                                "SqlManagement",
+                                "AzureFrontDoor.Backend",
+                                "AzurePlatformDNS",
+                                "AzurePlatformIMDS",
+                                "AzurePlatformLKM",
+                                "Storage",
+                                "Sql",
+                                "AzureKeyVault",
+                                "AzureCosmosDB",
+                                "EventHub",
+                                "ServiceBus",
+                                "AzureCloud",
+                                "AzureContainerRegistry",
+                                "MicrosoftContainerRegistry",
+                                "AppService",
+                                "AzureConnectors",
+                                "AzureMachineLearning",
+                                "ActionGroup",
+                                "ApplicationInsightsAvailability",
+                                "AppConfiguration",
+                                "AzureAdvancedThreatProtection",
+                                "AzureCognitiveSearch",
+                                "AzureEventGrid",
+                                "AzureIoTHub",
+                                "AzureResourceManager",
+                                "AzureSiteRecovery",
+                                "DataFactory",
+                                "DataFactoryManagement",
+                                "GuestAndHybridManagement",
+                                "LogicApps",
+                                "LogicAppsManagement",
+                                "AzureSignalR",
+                                "StorageSyncService"
+                            ],
+                            "destinationIpGroups": [],
+                            "destinationFqdns": [],
+                            "destinationPorts": [
+                                "*"
+                            ]
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                }
+            ]
+        },
+        {
+            "name": "DefaultApplicationRuleCollectionGroup",
+            "priority": 300,
+            "ruleCollections": [
+                {
+                    "name": "deny-afwrc-ccs-test-usva-0002",
+                    "priority": 100,
+                    "action": {
+                        "type": "Deny"
+                    },
+                    "rules": [
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "Deny-Web-Categories",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [
+                                "AlcoholAndTobacco",
+                                "ChildAbuseImages",
+                                "ChildInappropriate",
+                                "CriminalActivity",
+                                "DatingAndPersonals",
+                                "Gambling",
+                                "Hacking",
+                                "HateAndIntolerance",
+                                "IllegalDrug",
+                                "IllegalSoftware",
+                                "LingerieAndSwimsuits",
+                                "Marijuana",
+                                "Nudity",
+                                "PornographyAndSexuallyExplicit",
+                                "SchoolCheating",
+                                "SelfHarm",
+                                "SexEducation",
+                                "Tasteless",
+                                "Violence",
+                                "Weapons",
+                                "PeerToPeer",
+                                "Chat",
+                                "Cults",
+                                "Games",
+                                "InstantMessaging",
+                                "SocialNetworking",
+                                "Shopping",
+                                "AdvertisementsAndPopUps",
+                                "StreamingMediaAndDownloads"
+                            ],
+                            "targetFqdns": [],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                },
+                {
+                    "name": "allow-afwrc-ccs-test-usva-0001",
+                    "priority": 200,
                     "action": {
                         "type": "Allow"
                     },
@@ -1368,18 +1640,18 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                             "fqdnTags": [],
                             "webCategories": [],
                             "targetUrls": [],
-                            "terminateTLS": false                                    
+                            "terminateTLS": false
                         },
                         {
                             "name": "allow-ase-tags",
                             "protocols": [
                                 {
                                     "protocolType": "HTTP",
-                                    "port": "80"
+                                    "port": 80
                                 },
                                 {
                                     "protocolType": "HTTPS",
-                                    "port": "443"
+                                    "port": 443
                                 }
                             ],
                             "sourceAddresses": [
@@ -1402,13 +1674,13 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                             "protocols": [
                                 {
                                     "protocolType": "HTTP",
-                                    "port": "80"
+                                    "port": 80
                                 },
                                 {
                                     "protocolType": "HTTPS",
-                                    "port": "443"
+                                    "port": 443
                                 }
-                            ],                                    
+                            ],
                             "sourceAddresses": [
                                 "*"
                             ],
@@ -1422,6 +1694,110 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                             "webCategories": [],
                             "targetUrls": [],
                             "terminateTLS": false
+                        },
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "allow-to-github",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetFqdns": [],
+                            "targetUrls": [
+                                "github.githubassets.com/*",
+                                "github.com/session",
+                                "github.com/sessions/two-factor",
+                                "github.com/login*",
+                                "github.com/Azure*",
+                                "raw.githubusercontent.com/Azure*",
+                                "raw.githubusercontent.com/Microsoft*",
+                                "github.com/ccs-az*"
+                            ],
+                            "terminateTLS": true
+                        },
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "allow-to-azure-portal",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetFqdns": [],
+                            "targetUrls": [
+                                "*.applicationinsights.us",
+                                "*.azure.us",
+                                "*.loganalytics.us",
+                                "*.microsoft.us",
+                                "*.microsoftonline.us",
+                                "*.msauth.net",
+                                "*.usgovcloudapi.net",
+                                "*.usgovtrafficmanager.net",
+                                "*.windowsazure.us",
+                                "graph.microsoftazure.us"
+                            ],
+                            "terminateTLS": true
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                },
+                {
+                    "name": "allow-afwrc-lz50-usva-0001",
+                    "priority": 300,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "allow-lz50-to-internet",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "10.30.64.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetFqdns": [
+                                "*"
+                            ],
+                            "targetUrls": [],
+                            "terminateTLS": false
                         }
                     ],
                     "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
@@ -1433,10 +1809,6 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
 ```
 
 </details>
-
-
-
-### 18. Create Firewall Policy Rule Collection Groups
 
 ### 19. Create Firewall
 
