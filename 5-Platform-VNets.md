@@ -29,7 +29,7 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | `bastionHostSkuType`                 | Bastion Host SKU                                                                             |
 | `bastionHostScaleUnits`              | Bastion Host Scale Units                                                                     |
 | `bastionHostRoleAssignments`         | Array of Bastion Host Role Assignments                                                       |
-| `stgGroupIds`                        | Array of Storage Account sub-resources to be configured in Private Endpoint                   |
+| `stgGroupIds`                        | Array of Storage Account sub-resources to be configured in Private Endpoint                  |
 | `diagSettingName`                    | Diagnostics Settings Name                                                                    |
 | `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                                           |
 | `opscope  `                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                       |

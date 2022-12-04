@@ -10,28 +10,29 @@
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 
-| Parameter Name                    | Description                                                                                |
-| :---------------------------------| :------------------------------------------------------------------------------------------|
-| `logaSentinelGallerySolution`     | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
-| `logaGallerySolutions`            | Array of Gallery Solutions for LAW (For resource Diagnostics Settings Logs)                |
-| `dataSources`                     | Array of Datasources & its configuration for Log Analytics to collect data                 |
-| `dataConnectorsTenant`            | Sentinel Data Connectors to be configred at Tenant scope level                             |
-| `dataConnectorsSubs`              | Sentinel Data Connectors to be configred at Subscription scope level                       |
-| `softwareUpdateConfigurations`    | Deployment Schedules for Update Management                                                 |
-| `publicNetworkAccessForIngestion` | The network access type for accessing Log Analytics ingestion.                             |
-| `publicNetworkAccessForQuery`     | The network access type for accessing Log Analytics query.                                 |
-| `storageaccount_sku`              | Storage Account SKU                                                                        |
-| `blobServices`                    | Storage Account blob services configuration                                                |
-| `fileServices`                    | Storage Account file services configuration                                                |
-| `tableServices`                   | Storage Account table services configuration                                               |
-| `queueServices`                   | Storage Account queue services configuration                                               |
-| `authorizationRules`              | Array of Authorization Rules for Event Hub Namespce                                        |
-| `eventHubs`                       | Azure of Event Hubs                                                                        |
-| `kvRoleAssignments`               | Key Vault Role Assignments                                                                 |
-| `diagSettingName`                 | Diagnostics Settings Name                                                                  |
-| `projowner`                       | Project Owner (e.g. `ccs`, `proj`)                                                         |
-| `opscope`                         | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
-| `region`                          | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
+| Parameter Name                     | Description                                                                                |
+| :----------------------------------| :------------------------------------------------------------------------------------------|
+| `logaSentinelGallerySolution`      | Array of Gallery Solutions for LAW (For Azure Sentinel)                                    |
+| `logaGallerySolutions`             | Array of Gallery Solutions for LAW (For resource Diagnostics Settings Logs)                |
+| `dataSources`                      | Array of Datasources & its configuration for Log Analytics to collect data                 |
+| `dataConnectorsTenant`             | Sentinel Data Connectors to be configred at Tenant scope level                             |
+| `dataConnectorsSubs`               | Sentinel Data Connectors to be configred at Subscription scope level                       |
+| `softwareUpdateConfigurations`     | Deployment Schedules for Update Management                                                 |
+| `publicNetworkAccessForIngestion`  | The network access type for accessing Log Analytics ingestion.                             |
+| `publicNetworkAccessForQuery`      | The network access type for accessing Log Analytics query.                                 |
+| `storageaccount_sku`               | Storage Account SKU                                                                        |
+| `blobServices`                     | Storage Account blob services configuration                                                |
+| `fileServices`                     | Storage Account file services configuration                                                |
+| `tableServices`                    | Storage Account table services configuration                                               |
+| `queueServices`                    | Storage Account queue services configuration                                               |
+| `authorizationRules`               | Array of Authorization Rules for Event Hub Namespce                                        |
+| `eventHubs`                        | Azure of Event Hubs                                                                        |
+| `kvRoleAssignments`                | Key Vault Role Assignments                                                                 |
+| `diagSettingName`                  | Diagnostics Settings Name                                                                  |
+| `defenderSecurityContactProperties`| Defender for Cloud Security Contact Properties                                             |
+| `projowner`                        | Project Owner (e.g. `ccs`, `proj`)                                                         |
+| `opscope`                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
+| `region`                           | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
 
 **Note** - The second Bicep parameter file that we will utilize (`./eslz/managementGroups/.parameters/parameters.json`) is to provide input through `Subscriptions` array.
 

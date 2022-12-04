@@ -4,122 +4,60 @@
 |:-----------------------|:-----------------------------------------------------------------------------------------------------------------|
 | GitHub Workflow file   | `.github/workflows/8-landing-zone.yml`                                                                           |
 | Bicep template file    | `./eslz/landingZones/deploy.bicep`                                                                               |
-| Bicep parameters file  | `./eslz/landingZones/lzParameterFiles/.parameters/<lzxx>.parameters.json` <br> `./eslz/landingZones/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json` |
+| Bicep parameters file  | `./eslz/landingZones/.parameters/parameters.json` <br> `./eslz/platformVNets/.parameters/privateDNSZones.json` <br> `./eslz/platformVNets/.parameters/fwpolicyRuleCollectionGroups.json` |
 | json file for Tags     | `./eslz/landingZones/lzTags.json`                                                                                |
-
-**Note** - Parameter file `<lzxx>.parameters.json` represents input parameters for the landing zone. For example, `lz01.parameters.json` represent configuration for **lz01** Landing Zone.
-
 
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 
-| Parameter Name                       | Description                                                             |
-| :------------------------------------| :-----------------------------------------------------------------------|
-| `billingAccount`                     | Billing Account Number                                                  |
-| `enrollmentAccount`                  | Enrollment Account Number                                               |
-| `subscriptionAlias`                  | Subscription Alias                                                      |
-| `subscriptionDisplayName`            | Subscription Display Name                                               |
-| `subscriptionWorkload`               | Subscription Workload                                                   |
-| `managementGroupId`                  | Management Group ID under which newly created Subscription will be moved|
-| `subscriptionOwnerId`                | Subscription Owner ID - UPN                                             |
-| `suffix`                             | Suffix                                                                  |
-| `lzSqlDeploy`                        | To deploy "lzSql" module or not                                         |
-| `lzVmsDeploy`                        | To deploy "lzVms" module or not                                         |
-| `lzSaDeploy`                         | To deploy "lzSa" module or not                                          |
-| `lzAkvDeploy`                        | To deploy "lzAkv" module or not                                         |
-| `subRoleAssignments`                 | Subscription Role Assignments                                           |
-| `rgRoleAssignments`                  | Resource Group Role Assignments                                         |
-| `diagSettingName`                    | Diagnostic Settings Name                                                |
-| `networkSecurityGroups`              | Network Security Groups                                                 |
-| `vnetName`                           | Virtual Network Name                                                    |
-| `vnetAddressPrefixes`                | Virtual Network Address Prefixes                                        |
-| `subnets`                            | Subnets                                                                 |
-| `virtualNetworkPeerings`             | Virtual Network Peerings                                                |
-| `storageaccount_sku`                 | Storage Account SKU                                                     |
-| `stgGroupIds`                        | Storage Account sub-resource IDs for Private Endpoint creation          |
-| `publicNetworkAccessForIngestion`    | Public Network Access setting for Ingestion (LAW)                       |
-| `publicNetworkAccessForQuery`        | Public Network Access setting for Query (LAW)                           |
-| `networkAcls`                        | Key Vault Network ACLs                                                  |
-| `sqlAdministratorLogin`              | Azure SQL Adminstrator Login ID                                         |
-| `sqlAdministratorLoginPassword`      | Azure SQL Adminstrator Password                                         |
-| `administrators`                     | Azure SQL Administrators Configuration                                  |
-| `databases`                          | Azure SQL Databases configuration                                       |
-| `virtualMachines`                    | Azure Virtual Machines configuration                                    |
-| `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                      |
-| `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                    |
+| Parameter Name                       | Description                                                                 |
+| :------------------------------------| :---------------------------------------------------------------------------|
+| `billingAccount`                     | Billing Account Number                                                      |
+| `enrollmentAccount`                  | Enrollment Account Number                                                   |
+| `subscriptionAlias`                  | Subscription Alias                                                          |
+| `subscriptionDisplayName`            | Subscription Display Name                                                   |
+| `subscriptionWorkload`               | Subscription Workload                                                       |
+| `managementGroupId`                  | Management Group ID under which newly created Subscription will be moved    |
+| `subscriptionOwnerId`                | Subscription Owner ID - UPN                                                 |
+| `suffix`                             | Suffix                                                                      |
+| `lzSqlDeploy`                        | Bool to deploy "lzSql" module or not                                        |
+| `lzVmsDeploy`                        | Bool to deploy "lzVms" module or not                                        |
+| `lzSaDeploy`                         | Bool to deploy "lzSa" module or not                                         |
+| `lzAkvDeploy`                        | Bool to deploy "lzAkv" module or not                                        |
+| `subRoleAssignments`                 | Subscription Role Assignments                                               |
+| `rgRoleAssignments`                  | Resource Group Role Assignments                                             |
+| `budgets`                            | Budgets                                                                     |
+| `diagSettingName`                    | Diagnostic Settings Name                                                    |
+| `networkSecurityGroups`              | Network Security Groups                                                     |
+| `routes`                             | Routes for Route Table                                                      |
+| `vNets`                              | Virtual Networks                                                            |
+| `storageaccount_sku`                 | Storage Account SKU                                                         |
+| `blobServices`                       | Storage Account blob services configuration                                 |
+| `fileServices`                       | Storage Account file services configuration                                 |
+| `tableServices`                      | Storage Account table services configuration                                |
+| `queueServices`                      | Storage Account queue services configuration                                |
+| `stgGroupIds`                        | Storage Account sub-resource IDs for Private Endpoint creation              |
+| `publicNetworkAccessForIngestion`    | Public Network Access setting for Ingestion (LAW)                           |
+| `publicNetworkAccessForQuery`        | Public Network Access setting for Query (LAW)                               |
+| `keyVaultNetworkAcls`                | Key Vault Network ACLs                                                      |
+| `sqlAdministratorLogin`              | Azure SQL Adminstrator Login ID                                             |
+| `sqlAdministratorLoginPassword`      | Azure SQL Adminstrator Password                                             |
+| `administrators`                     | Azure SQL Administrators Configuration                                      |
+| `databases`                          | Azure SQL Databases configuration                                           |  
+| `virtualMachines`                    | Azure Virtual Machines configuration                                        |
+| `softwareUpdateConfigurations`       | Deployment Schedules for Update Management                                  |
+| `defenderSecurityContactProperties`  | Defender for Cloud Security Contact Properties                              |
+| `dataConnectorsSubs`                 | Sentinel Data Connectors to be configred at Subscription scope level        |
+| `actionGroups`                       | Action Groups to be utilized for Alert Notifications                        |
+| `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                          |
+| `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                        |
 | `platformProjOwner`                  | Parameter to be used to reference resource names deployed at platform level |
 | `platformOpScope`                    | Parameter to be used to reference resource names deployed at platform level |
 
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
 
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-{
-    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
-    "contentVersion": "1.0.0.0",
-    "parameters": {
-        "privateDnsZones": {
-            "value": [
-                "privatelink.adx.monitor.azure.us",
-                "privatelink.afs.azure.net",
-                "privatelink.agentsvc.azure-automation.us",
-                "privatelink.api.ml.azure.us",
-                "privatelink.azconfig.azure.us",
-                "privatelink.azure-automation.us",
-                "privatelink.azurecr.us",
-                "privatelink.azure-devices.net",
-                "privatelink.azure-devices.us",
-                "privatelink.azurehdinsight.us",
-                "privatelink.azuresynapse.usgovcloudapi.net",
-                "privatelink.azurewebsites.us",
-                "privatelink.batch.usgovcloudapi.net",
-                "privatelink.blob.core.usgovcloudapi.net",
-                "privatelink.cassandra.cosmos.azure.us",
-                "privatelink.cognitiveservices.azure.us",
-                "privatelink.database.usgovcloudapi.net",
-                "privatelink.dev.azuresynapse.usgovcloudapi.net",
-                "privatelink.dfs.core.usgovcloudapi.net",
-                "privatelink.documents.azure.us",
-                "privatelink.eventgrid.windows.net",
-                "privatelink.file.core.usgovcloudapi.net",
-                "privatelink.gremlin.cosmos.azure.us",
-                "privatelink.mariadb.database.usgovcloudapi.net",
-                "privatelink.mongo.cosmos.azure.us",
-                "privatelink.monitor.azure.us",
-                "privatelink.mysql.database.usgovcloudapi.net",
-                "privatelink.notebooks.usgovcloudapi.net",
-                "privatelink.ods.opinsights.azure.us",
-                "privatelink.oms.opinsights.azure.us",
-                "privatelink.postgres.database.usgovcloudapi.net",
-                "privatelink.prod.migration.windowsazure.us",
-                "privatelink.queue.core.usgovcloudapi.net",
-                "privatelink.redis.cache.usgovcloudapi.net",
-                "privatelink.search.windows.us",
-                "privatelink.servicebus.usgovcloudapi.net",
-                "privatelink.servicebus.windows.us",
-                "privatelink.signalr.azure.us",
-                "privatelink.siterecovery.windowsazure.us",
-                "privatelink.sql.azuresynapse.usgovcloudapi.net",
-                "privatelink.table.core.usgovcloudapi.net",
-                "privatelink.table.cosmos.azure.us",
-                "privatelink.udc.backup.windowsazure.us",
-                "privatelink.ude.backup.windowsazure.us",
-                "privatelink.uga.backup.windowsazure.us",
-                "privatelink.ugi.backup.windowsazure.us",
-                "privatelink.ugt.backup.windowsazure.us",
-                "privatelink.ugv.backup.windowsazure.us",
-                "privatelink.vaultcore.usgovcloudapi.net",
-                "privatelink.web.core.usgovcloudapi.net"
-            ]
-        }
-    }
-}
-```
-</details>
+We are utilizing same file as in [5 - Platform VNets](https://github.com/njpatel54/eslz-nilesh/wiki/5-Platform-VNets#the-bicep-parameters-file-contains-following-parameters-2).
 
 ### Parameter values provided through GitHub Secrets in Workflow
 GitHub Workflow file - `.github/workflows/8-landing-zone.yml`
