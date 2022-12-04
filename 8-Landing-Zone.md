@@ -197,13 +197,13 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 1.  [Retrieve an exisiting Key Vault (From Management Subscription)](#1-retrieve-an-exisiting-key-vault-from-management-subscription)
 2.  [Retrieve an existing Log Analytics Workspace (Sentinel - From Management Subscription)](#2-retrieve-an-existing-log-analytics-workspace-sentinel---from-management-subscription)
 3.  [Create Subscription](#3-create-subscription)
-    - 3.1 [Create Subscription]()
-    - 3.1 [Move Subscription to Management Group]()
+    - Create Subscription
+    - Move Subscription to Management Group
 4.  [Create Resoruce Groups](#4-create-resoruce-groups)
-    - 4.1 [Create Resoruce Groups]()
-    - 4.2 [Create Role Assignments for Resoruce Group]()
+    - Create Resoruce Groups
+    - Create Role Assignments for Resoruce Group
 5.  [Create Log Analytics Workspace](#5-create-log-analytics-workspace)
-    - 5.1 [Create Log Analytics Workspace]()
+    - Create Log Analytics Workspace
 6.  [Configure Subscription](#6-configure-subscription)
     - 6.1 [Create Role Assignments for Subscription]()
     - 6.2 [Configure Diagnostics Settings for Subscriptions]()
@@ -261,9 +261,11 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 
 ### 1. Retrieve an exisiting Key Vault (From Management Subscription)
 
-**Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in earlier step. Key Vault contains several secrets that will be utilized by Azure resources during their creation/configuration.
+**Resource (akv)** - This part of the code retrieves existing **Key Vault** created in **Management Subscription** in earlier steps. Key Vault contains several secrets that will be utilized by Azure resources during their creation/configuration.
 
 ### 2. Retrieve an existing Log Analytics Workspace (Sentinel - From Management Subscription)
+
+**Resource (logaSentinel)** - This part of the code retrieves existing **Log Analytics Workspace** created in **Management Subscription** in earlier steps. 
 
 ### 3. Create Subscription
 
@@ -420,13 +422,35 @@ Here's an example of specifying `subRoleAssignments` and `diagSettingName`:
 "subRoleAssignments": {
     "value": [
     {
-        "roleDefinitionIdOrName": "Contributor",
+        "description": "Subscription contributor",
+        "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
         "principalIds": [
         "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
         ]
     },
     {
         "description": "Subscription owner",
+        "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        ]
+    },
+    {
+        "description": "Backup Contributor",
+        "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        ]
+    },
+    {
+        "description": "Cost Management Contributor",
+        "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "principalIds": [
+        "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        ]
+    },
+    {
+        "description": "Cost Management Reader",
         "roleDefinitionIdOrName": "/providers/Microsoft.Authorization/roleDefinitions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
         "principalIds": [
         "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
@@ -450,24 +474,150 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 7. Create Virtual Network
 
-**Module (lzVnet)** - This part of the Bicep code will create **Virtual Network** using `vnetName`, `vnetAddressPrefixes`, `subnets`, `virtualNetworkPeerings`, `networkSecurityGroups` and `diagSettingName` parameters defined in `parameters.json` file.
+**Module (lzVnet)** - This part of the Bicep code will create **Virtual Network** using `vNets`, `routes`, `networkSecurityGroups` and `diagSettingName` parameters defined in `parameters.json` file.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
 | lzVnet                 | `./eslz/landingZones/wrapperModule/virtualNetwork.bicep`                     |
 
-Here's an example of specifying `vnetName`, `vnetAddressPrefixes`, `subnets`, `virtualNetworkPeerings`, `networkSecurityGroups` and `diagSettingName`:
-
-**Important** 
-- `vnetName` must be configured with appripriate value. 
-- `vnetAddressPrefixes` & `addressPrefix` must be configured with appropriate Address Prefixes. 
-- `remoteVirtualNetworkId` under `virtualNetworkPeerings` must be configured with `resourceId` of **Hub Virtual Network**. 
+Here's an example of specifying `vNets`, `routes`, `networkSecurityGroups` and `diagSettingName`:
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
+"vNets": {
+    "value": [
+    {
+        "name": "vnet-lz50-usva-01",
+        "addressPrefixes": [
+        "xx.xx.xx.xx/xx"
+        ],
+        "dnsServers": [
+        "xx.xx.xx.xx"
+        ],
+        "subnets": [
+        {
+            "name": "snet-lz50-usva-app",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.EventHub"
+            },
+            {
+                "service": "Microsoft.KeyVault"
+            },
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            },
+            {
+                "service": "Microsoft.Web"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        },
+        {
+            "name": "snet-lz50-usva-data",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.EventHub"
+            },
+            {
+                "service": "Microsoft.KeyVault"
+            },
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            },
+            {
+                "service": "Microsoft.Web"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        },
+        {
+            "name": "snet-lz50-usva-mgmt",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.EventHub"
+            },
+            {
+                "service": "Microsoft.KeyVault"
+            },
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            },
+            {
+                "service": "Microsoft.Web"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        },
+        {
+            "name": "snet-lz50-usva-web",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.EventHub"
+            },
+            {
+                "service": "Microsoft.KeyVault"
+            },
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            },
+            {
+                "service": "Microsoft.Web"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled"
+        }
+        ],
+        "virtualNetworkPeerings": [
+        {
+            "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-test-usva-conn",
+            "allowForwardedTraffic": true,
+            "allowGatewayTransit": false,
+            "allowVirtualNetworkAccess": true,
+            "useRemoteGateways": false,
+            "remotePeeringEnabled": true,
+            "remotePeeringAllowVirtualNetworkAccess": true,
+            "remotePeeringAllowForwardedTraffic": true
+        }
+        ]
+    }
+    ]
+},
+"routes": {
+    "value": [
+    {
+        "name": "default",
+        "properties": {
+        "addressPrefix": "0.0.0.0/0",
+        "nextHopIpAddress": "xx.xx.xx.xx",
+        "nextHopType": "VirtualAppliance"
+        }
+    }
+    ]
+},
 "networkSecurityGroups": {
     "value": [
     {
@@ -495,124 +645,6 @@ Here's an example of specifying `vnetName`, `vnetAddressPrefixes`, `subnets`, `v
     }
     ]
 },
-"vnetName": {
-    "value": "vnet-ccs-prod-usva-lz01"
-},
-"vnetAddressPrefixes": {
-    "value": [
-    "xx.xx.xx.xx/xx"
-    ]
-},
-"subnets": {
-    "value": [
-    {
-        "name": "snet-ccs-prod-usva-app",
-        "addressPrefix": "xx.xx.xx.xx/xx",
-        "serviceEndpoints": [
-        {
-            "service": "Microsoft.EventHub"
-        },
-        {
-            "service": "Microsoft.KeyVault"
-        },
-        {
-            "service": "Microsoft.Storage"
-        },
-        {
-            "service": "Microsoft.Sql"
-        },
-        {
-            "service": "Microsoft.Web"
-        }
-        ],
-        "privateEndpointNetworkPolicies": "Disabled",
-        "privateLinkServiceNetworkPolicies": "Enabled"
-    },
-    {
-        "name": "snet-ccs-prod-usva-data",
-        "addressPrefix": "xx.xx.xx.xx/xx",
-        "serviceEndpoints": [
-        {
-            "service": "Microsoft.EventHub"
-        },
-        {
-            "service": "Microsoft.KeyVault"
-        },
-        {
-            "service": "Microsoft.Storage"
-        },
-        {
-            "service": "Microsoft.Sql"
-        },
-        {
-            "service": "Microsoft.Web"
-        }
-        ],
-        "privateEndpointNetworkPolicies": "Disabled",
-        "privateLinkServiceNetworkPolicies": "Enabled"
-    },
-    {
-        "name": "snet-ccs-prod-usva-mgmt",
-        "addressPrefix": "xx.xx.xx.xx/xx",
-        "serviceEndpoints": [
-        {
-            "service": "Microsoft.EventHub"
-        },
-        {
-            "service": "Microsoft.KeyVault"
-        },
-        {
-            "service": "Microsoft.Storage"
-        },
-        {
-            "service": "Microsoft.Sql"
-        },
-        {
-            "service": "Microsoft.Web"
-        }
-        ],
-        "privateEndpointNetworkPolicies": "Disabled",
-        "privateLinkServiceNetworkPolicies": "Enabled"
-    },
-    {
-        "name": "snet-ccs-prod-usva-web",
-        "addressPrefix": "xx.xx.xx.xx/xx",
-        "serviceEndpoints": [
-        {
-            "service": "Microsoft.EventHub"
-        },
-        {
-            "service": "Microsoft.KeyVault"
-        },
-        {
-            "service": "Microsoft.Storage"
-        },
-        {
-            "service": "Microsoft.Sql"
-        },
-        {
-            "service": "Microsoft.Web"
-        }
-        ],
-        "privateEndpointNetworkPolicies": "Disabled",
-        "privateLinkServiceNetworkPolicies": "Enabled"
-    }
-    ]
-},
-"virtualNetworkPeerings": {
-    "value": [
-    {
-        "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
-        "allowForwardedTraffic": true,
-        "allowGatewayTransit": false,
-        "allowVirtualNetworkAccess": true,
-        "useRemoteGateways": false,
-        "remotePeeringEnabled": true,
-        "remotePeeringAllowVirtualNetworkAccess": true,
-        "remotePeeringAllowForwardedTraffic": true
-    }
-    ]
-},
 "diagSettingName": {
     "value": "logging-diagSetting-local"
 }
@@ -629,19 +661,53 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 8. Update Virtual Network Links on Private DNS Zones
 
+**Module (lzVnetLinks)** - This part of the Bicep code will create **Virtual Network Links** to each of the Private DNS Zones located in Connectivity Subscription by iterating over `privateDnsZones` parameter in 
+`./eslz/platformVNets/.parameters/privateDNSZones.json`.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzVnetLinks            | `./eslz/landingZones/wrapperModule/virtualNetworkLinks.bicep`                |
+
 ### 9. Create Storage Account
 
-**Module (lzSa)** - This part of the Bicep code will create **Storage Account** using `storageaccount_sku`, `stgGroupIds` and `diagSettingName` parameters defined in `parameters.json` file.
+**Module (lzSa)** - This part of the Bicep code will create **Storage Account** using `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices`, `queueServices`, `stgGroupIds` and `diagSettingName` parameters defined in `parameters.json` file.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
 | lzSa                 | `./eslz/landingZones/wrapperModule/storage.bicep`                              |
 
-Here's an example of specifying `storageaccount_sku`, `stgGroupIds` and `diagSettingName` :
+Here's an example of specifying `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices`, `queueServices`, `stgGroupIds` and `diagSettingName`:
 
-**Important** 
-- `storageaccount_sku` must be configured with appripriate value. 
-- `stgGroupIds` must be configured with appropriate Storage Account sub-resoruce names to create appropriate Private Endpoints. 
+The `blobServices` parameter accepts a JSON Array containing the Containers (name, publicAccess & roleAssignments).
+
+| Name                 | Description                          |
+| :--------------------| :------------------------------------|
+| `name`               | Name of the blob container           |
+| `publicAccess`       | Blob Container public access config  |
+| `roleAssignments`    | Blob Container Role assignments      |
+
+The `fileServices` parameter accepts a JSON Array containing the Shares (name, shareQuota & roleAssignments).
+
+| Name                 | Description                      |
+| :--------------------| :--------------------------------|
+| `name`               | Name of the file share           |
+| `shareQuota`         | File share quota                 |
+| `roleAssignments`    | File share Role assignments      |
+
+The `tableServices` parameter accepts a JSON Array containing the tables (tables).
+
+| Name                 | Description                  |
+| :--------------------| :----------------------------|
+| `tables`             | Name of the tables           |
+
+The `queueServices` parameter accepts a JSON Array containing the queues (name, metadata & roleAssignments).
+
+| Name                 | Description                 |
+| :--------------------| :---------------------------|
+| `name`               | Name of the queue           |
+| `metadata`           | Queue metada                |
+| `roleAssignments`    | Queue Role assignments      |
+
 
 <details>
 
@@ -651,11 +717,55 @@ Here's an example of specifying `storageaccount_sku`, `stgGroupIds` and `diagSet
 "storageaccount_sku": {
     "value": "Standard_LRS"
 },
+"blobServices": {
+    "value": {
+    "containers": [
+        {
+        "name": "test",
+        "publicAccess": "None",
+        "roleAssignments": []
+        }
+    ]
+    }
+},
+"fileServices": {
+    "value": {
+    "shares": [
+        {
+        "name": "testfileshare",
+        "shareQuota": "5120",
+        "roleAssignments": []
+        }
+    ]
+    }
+},
+"tableServices": {
+    "value": {
+    "tables": [
+        "table1",
+        "table2"
+    ]
+    }
+},
+"queueServices": {
+    "value": {
+    "queues": [
+        {
+        "name": "queue1",
+        "metadata": {},
+        "roleAssignments": []
+        }
+    ]
+    }
+},
 "stgGroupIds": {
     "value": [
     "blob",
     "table"
     ]
+},
+"diagSettingName": {
+    "value": "logging-diagSetting-local"
 }
 ```
 
@@ -671,20 +781,20 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 10. Create Azure Key Vault
 
-**Module (lzAkv)** - This part of the Bicep code will create **Key Vault** using `networkAcls`parameters defined in `parameters.json` file.
+**Module (lzAkv)** - This part of the Bicep code will create **Key Vault** using `keyVaultNetworkAcls`parameters defined in `parameters.json` file.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
 | lzAkv                 | `./eslz/landingZones/wrapperModule/keyVault.bicep`                              |
 
-Here's an example of specifying `networkAcls` :
+Here's an example of specifying `keyVaultNetworkAcls` :
 
 <details>
 
 <summary>Parameter JSON format</summary>
 
 ```json
-"networkAcls": {
+"keyVaultNetworkAcls": {
     "value": {
     "bypass": "AzureServices",
     "defaultAction": "Deny",
@@ -701,6 +811,7 @@ Following input parameters are using values from resource/module properties, mod
 | Parameter(s)                | Value                            | Description                               |
 | :---------------------------| :------------------------------- |:----------------------------------------- |
 | `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
+| `vnetName`                  | `lzVnet[0].outputs.vNetName`     | `vNetName` output of `lzVnet` module      |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 ### 11. Create SQL Server
@@ -762,11 +873,11 @@ We are fetching `sqlAdministratorLogin` and `sqlAdministratorLoginPassword` secr
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
-| Parameter(s)                | Value                                         | Description                                                 |
-| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
-| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
-| `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource |
+| Parameter(s)                | Value                                         | Description                                                         |
+| :---------------------------| :-------------------------------------------- |:------------------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                             |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                          |
+| `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource         |
 | `administratorLoginPassword`| `akv.getSecret(sqlAdministratorLoginPassword)`| Fetching `sqlAdministratorLoginPassword` secret from `akv` resource | 
 
 ### 12. Create Virtual Machine(s)
@@ -801,43 +912,13 @@ Here's an example of specifying `virtualMachines` :
         {
             "diskSizeGB": 32
         }
-        ],
-        "extensionDependencyAgentConfig": {
-        "value": {
-            "enabled": true
-        }
-        },
-        "extensionMonitoringAgentConfig": {
-        "value": {
-            "enabled": true
-        }
-        },
-        "extensionAntiMalwareConfig": {
-        "value": {
-            "enabled": true,
-            "settings": {
-            "AntimalwareEnabled": "true",
-            "Exclusions": {
-                "Extensions": ".ext1;.ext2",
-                "Paths": "c:\\excluded-path-1;c:\\excluded-path-2",
-                "Processes": "excludedproc1.exe;excludedproc2.exe"
-            },
-            "RealtimeProtectionEnabled": "true",
-            "ScheduledScanSettings": {
-                "day": "7",
-                "isEnabled": "true",
-                "scanType": "Quick",
-                "time": "120"
-            }
-            }
-        }
-        }
+        ]
     },
     {
         "osType": "Linux",
         "licenseType": "",
         "availabilityZone": 1,
-        "operatingSystem": "UbuntuServer1904",
+        "operatingSystem": "UbuntuServer1804LTS",
         "virtualMachineSize": "Standard_DS2_v2",
         "vmAdmin": "vmAdmin",
         "vmAdminPassword": "vmAdminPassword",
@@ -848,17 +929,7 @@ Here's an example of specifying `virtualMachines` :
         {
             "diskSizeGB": 32
         }
-        ],
-        "extensionDependencyAgentConfig": {
-        "value": {
-            "enabled": true
-        }
-        },
-        "extensionMonitoringAgentConfig": {
-        "value": {
-            "enabled": true
-        }
-        }
+        ]
     }
     ]
 }
@@ -876,45 +947,846 @@ Following input parameters are using values from resource/module properties, mod
 | Parameter(s)                | Value                                          | Description                                                 |
 | :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
 | `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
-| `subnetResourceId`     | `resourceId(sub.outputs.subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', vnetName, lzVMsSubnetName)`                | `resourceId` of `lzVMsSubnetName` subnet                  |
-| `vmAdmin`                   | `akv.getSecret(virtualMachine.vmAdmin)`        | Fetching `vmAdmin` secret from `akv` resource              |
-| `vmAdminPassword`           | `akv.getSecret(virtualMachine.vmAdminPassword)`| Fetching `vmAdminPassword` secret from `akv` resource      | 
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`                | `logaResoruceId` output of `lzLoga` module                  |
+| `monitoringWorkspaceId`     | `logaSentinel.id`                              | `resoruceId` property from `logaSentinel` resource          | 
+| `subnetResourceId`          | `resourceId(subscriptionId, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', lzVnet[0].outputs.vNetName, lzVMsSubnetName)` | `resoruceId` of Virtual Network | 
+| `vmAdmin`                   | `akv.getSecret(virtualMachine.vmAdmin)`        | Fetching `vmAdmin` secret from `akv` resource               |
+| `vmAdminPassword`           | `akv.getSecret(virtualMachine.vmAdminPassword)`| Fetching `vmAdminPassword` secret from `akv` resource       | 
 
 ### 13. Create Recovery Services Vault
 
-**Module (rsv)** - This part of the Bicep code will create **Recovery Services Vault**.
+**Module (lzRsv)** - This part of the Bicep code will create **Recovery Services Vault**.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rsv                    | `./eslz/landingZones/wrapperModule/recoveryServicesVault.bicep`              |
+| lzRsv                  | `./eslz/landingZones/wrapperModule/recoveryServicesVault.bicep`              |
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                | Value                                         | Description                                                 |
 | :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
 | `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
+| `vnetName`                  | `lzVnet[0].outputs.vNetName`                  | `vNetName` output of `lzVnet` module                        |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
-
-
-
-
-
 
 ### 14. Create Software Update Management Configuration
 
+**Module (lzUpdateMgmt)** - This part of the Bicep code will create **Deployment Schedules** for Update Management configuration in Automation Account by iterating over `softwareUpdateConfigurations` parameter.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzUpdateMgmt           | `./eslz/landingZones/wrapperModule/updateManagement.bicep`                   |
+
+Here's an example of specifying `softwareUpdateConfigurations` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"softwareUpdateConfigurations": {
+    "value": [
+    {
+        "name": "Windows",
+        "operatingSystem": "Windows",
+        "rebootSetting": "IfRequired",
+        "scopeByTags": {
+        "ProjectID": [
+            "lz50"
+        ]
+        },
+        "interval": 1,
+        "maintenanceWindow": "PT4H",
+        "frequency": "Month",
+        "monthlyOccurrences": [
+        {
+            "day": "Friday",
+            "occurrence": 3
+        }
+        ],
+        "startTime": "23:00",
+        "timeZone": "America/New_York",
+        "updateClassifications": [
+        "Critical",
+        "Definition",
+        "FeaturePack",
+        "Security",
+        "ServicePack",
+        "Tools",
+        "UpdateRollup",
+        "Updates"
+        ],
+        "excludeUpdates": [
+        "123456"
+        ],
+        "includeUpdates": [
+        "654321"
+        ]
+    },
+    {
+        "name": "Linux",
+        "operatingSystem": "Linux",
+        "rebootSetting": "IfRequired",
+        "scopeByTags": {
+        "ProjectID": [
+            "lz50"
+        ]
+        },
+        "interval": 1,
+        "maintenanceWindow": "PT4H",
+        "frequency": "Month",
+        "monthlyOccurrences": [
+        {
+            "day": "Friday",
+            "occurrence": 3
+        }
+        ],
+        "startTime": "23:00",
+        "timeZone": "America/New_York",
+        "updateClassifications": [
+        "Critical",
+        "Other",
+        "Security"
+        ],
+        "excludeUpdates": [
+        "icacls"
+        ],
+        "includeUpdates": [
+        "kernel"
+        ]
+    }
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                          | Description                                                 |
+| :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
+
+
 ### 15. Create Disk Accesses Resource
+
+**Module (lzDiskAccess)** - This part of the Bicep code will create **Disk Accesses** resource.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzDiskAccess           | `./eslz/landingZones/wrapperModule/diskAccesses.bicep`                       |
+
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                            | Description                               |
+| :---------------------------| :------------------------------- |:----------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`     | `subscriptionId` output of `sub` module   |
+| `vnetName`                  | `lzVnet[0].outputs.vNetName`     | `vNetName` output of `lzVnet` module      |
+
 
 ### 16. Configure Defender for Cloud
 
+**Module (lzDefender)** - This part of the Bicep code will create **Defender for Cloud** Security Contact Properties for the subscription using `defenderSecurityContactProperties` parameter.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzDefender             | `./eslz/landingZones/wrapperModule/diskAccesses.bicep`                       |
+
+Here's an example of specifying `defenderSecurityContactProperties` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"defenderSecurityContactProperties": {
+    "value": {
+    "alertNotifications": {
+        "minimalSeverity": "High",
+        "state": "On"
+    },
+    "emails": "foo@contoso.com",
+    "notificationsByRole": {
+        "roles": [
+        "AccountAdmin",
+        "Contributor",
+        "Owner",
+        "ServiceAdmin"
+        ],
+        "state": "On"
+    },
+    "phone": "+12345678"
+    }
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                          | Description                                                 |
+| :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
+| `monitoringWorkspaceId`     | `logaSentinel.id`                              | `resoruceId` property from `logaSentinel` resource          | 
+
+
 ### 17. Configure Sentinel Data Connectors - Subscription Level
+
+**Module (lzDataConnectorsSubsScope)** - This part of the Bicep code will create **Data Connectors** for Sentinel at Subscription Level Scope using `dataConnectorsSubs` parameter.
+
+| Module Symbolic Name                  |  Module Template File                                                        |
+|:--------------------------------------|:-----------------------------------------------------------------------------|
+| lzDataConnectorsSubsScope             | `./eslz/modules/securityInsights/dataConnectors/subscription.deploy.bicep`   |
+
+Here's an example of specifying `dataConnectorsSubs` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"dataConnectorsSubs": {
+    "value": [
+    "AzureSecurityCenter"
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                          | Description                                                 |
+| :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
+
+
 
 ### 18. Create Action Group(s)
 
+**Module (lzActionGroup)** - This part of the Bicep code will create **Action Groups** to be used for notifications using `actionGroups` parameter.
+
+| Module Symbolic Name                  |  Module Template File                                                        |
+|:--------------------------------------|:-----------------------------------------------------------------------------|
+| lzActionGroup                         | `./eslz/landingZones/wrapperModule/actionGroup.bicep`                        |
+
+Here's an example of specifying `actionGroups` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"actionGroups": {
+    "value": [
+    {
+        "name": "ag-lz50-usva-001",
+        "groupShortName": "aglz50001",
+        "emailReceivers": [
+        {
+            "name": "Administrators_email",
+            "emailAddress": "foo@email.com",
+            "useCommonAlertSchema": true
+        }
+        ],
+        "smsReceivers": [
+        {
+            "name": "Administrators_sms",
+            "countryCode": "1",
+            "phoneNumber": "1234567890"
+        }
+        ]
+    }
+    ]
+}
+```
+
+</details>
+
+
 ### 19. Create Alerts
+
+**Module (lzAlerts)** - This part of the Bicep code will create **Alert Rules** and **Budgets** using `actionGroups` and `budgets` parameters.
+
+Folder called `.eslz\landingZones\wrapperModule\alerts` contains json definitions of Alert Rules for 3 categories (**Activity Log, Metric, Service Health alerts**). This step utilizes those json definitions to create Alert Rules.
+
+| Module Symbolic Name                  |  Module Template File                                                        |
+|:--------------------------------------|:-----------------------------------------------------------------------------|
+| lzAlerts                              | `./eslz/landingZones/wrapperModule/alerts.bicep`                             |
+
+Here's an example of specifying `actionGroups` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"actionGroups": {
+    "value": [
+    {
+        "name": "ag-lz50-usva-001",
+        "groupShortName": "aglz50001",
+        "emailReceivers": [
+        {
+            "name": "Administrators_email",
+            "emailAddress": "foo@email.com",
+            "useCommonAlertSchema": true
+        }
+        ],
+        "smsReceivers": [
+        {
+            "name": "Administrators_sms",
+            "countryCode": "1",
+            "phoneNumber": "1234567890"
+        }
+        ]
+    }
+    ]
+},
+"budgets": {
+    "value": [
+    {
+        "amount": 1000,
+        "category": "Cost",
+        "resetPeriod": "Monthly",
+        "thresholds": [
+        "50",
+        "75",
+        "90",
+        "100",
+        "110"
+        ]
+    }
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                          | Description                                                 |
+| :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
 
 ### 20. Update Firewall Policy Rule Collection Groups
 
+**Module (lzAfprcg)** - This part of the Bicep code will create **Azure Firewall Policy Rule Collection Groups** using `firewallPolicyRuleCollectionGroups` parameter defined in `fwpolicyRuleCollectionGroups.json` file.
 
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzAfprcg               | `./eslz/modules/network/firewallPolicies/ruleCollectionGroups/deploy.bicep`  |
+
+The `firewallPolicyRuleCollectionGroups` parameter accepts an array of Azure Firewall Policy Rule Collection Groups.
+
+| Name                                                             | Description                                                     |
+| :----------------------------------------------------------------| :-------------------------------------------------------------- |
+| `name`                                                           | Name of the Rule Collection Group                               |
+| `priority`                                                       | Priority for Rule Collection Group                              |
+| `ruleCollections`                                                | Array of Rule Collections                                       |
+| `ruleCollections` --> `name`                                     | Name of the Rule Collection                                     |
+| `ruleCollections` --> `priority`                                 | Priority for Rule Collection                                    |
+| `ruleCollections` --> `action` --> `type`                        | [Action type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyfilterrulecollectionaction) (e.g. `Allow` or `Deny`)                                                        |
+| `ruleCollections` --> `rules`                                    | Array of Rules                                                  |
+| `ruleCollections` --> `rules` --> `name`                         | Name of the Rule                                                |
+| `ruleCollections` --> `rules` --> `ipProtocols`                  | IP Protocols (e.g. `Any`, `ICMP`, `TCP`, `UDP`, )               |
+| `ruleCollections` --> `rules` --> `destinationPorts`             | Destination ports (e.g. `80`, `123`, `12000`)                   |
+| `ruleCollections` --> `rules` --> `sourceAddresses`              | Source Addresses                                                |
+| `ruleCollections` --> `rules` --> `sourceIpGroups`               | Source IP Groups                                                |
+| `ruleCollections` --> `rules` --> `ruleType`                     | [Rule type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrule) (e.g. [ApplicationRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#applicationrule), [NatRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#natrule), [NetworkRule](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#networkrule))                                           |
+| `ruleCollections` --> `rules` --> `destinationIpGroups`          | Destination IP Groups                                           |
+| `ruleCollections` --> `rules` --> `destinationAddresses`         | Destination Addresses                                           |
+| `ruleCollections` --> `rules` --> `destinationFqdns`             | Destination FQDNs                                               |
+| `ruleCollections` --> `ruleCollectionType`                       | [Rule Collection Type](https://docs.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies/rulecollectiongroups?tabs=bicep#firewallpolicyrulecollection) (e.g. `FirewallPolicyFilterRuleCollection`, `FirewallPolicyNatRuleCollection`) |
+| `ruleCollections` --> `rules` --> `protocols`                    | Array of protocols                                              |
+| `ruleCollections` --> `rules` --> `protocols` --> `protocolType` | Protocol type (e.g. `HTTP`, `HTTPS`, `Mssql`)                   |
+| `ruleCollections` --> `rules` --> `protocols` --> `port`         | Port (e.g. `80`, `443`, `1433`)                                 |
+| `ruleCollections` --> `rules` --> `targetFqdns`                  | Target FQDN object (e.g. `management.usgovcloudapi.net`, `*`)   |
+| `ruleCollections` --> `rules` --> `fqdnTags`                     | FQDN Tags (e.g. `AppServiceEnvironment`, `WindowsUpdate`)       |
+| `ruleCollections` --> `rules` --> `webCategories`                | Web Categories                                                  |
+| `ruleCollections` --> `rules` --> `targetUrls`                   | Target URLs                                                     |
+| `ruleCollections` --> `rules` --> `terminateTLS`                 | `true`, `false`                                                 |
+
+Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"firewallPolicyRuleCollectionGroups": {
+    "value": [
+        {
+            "name": "DefaultNetworkRuleCollectionGroup",
+            "priority": 200,
+            "ruleCollections": [
+                {
+                    "name": "allow-afwrc-ccs-test-usva-0001",
+                    "priority": 100,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "name": "Allow-ntp",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "123",
+                                "12000"
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "*"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-Management-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.8.0/21"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.20.11.0/24",
+                                "10.30.16.0/21"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-Identity-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.20.11.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.8.0/21",
+                                "10.30.16.0/21"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-SharedServices-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.16.0/21"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.8.0/21",
+                                "10.20.11.0/24"
+                            ],
+                            "destinationFqdns": []
+                        },
+                        {
+                            "name": "Allow-Sandbox-To-Other-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "destinationPorts": [
+                                "*"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.16.0/21"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "NetworkRule",
+                            "destinationIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.8.0/21",
+                                "10.20.11.0/24"
+                            ],
+                            "destinationFqdns": []
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                },
+                {
+                    "name": "allow-afwrc-lz50-usva-0001",
+                    "priority": 200,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "ruleType": "NetworkRule",
+                            "name": "Allow-lz50-To-All-Platform-Subs",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.64.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [
+                                "10.30.0.0/21",
+                                "10.30.8.0/21",
+                                "10.20.11.0/24",
+                                "10.30.16.0/21"
+                            ],
+                            "destinationIpGroups": [],
+                            "destinationFqdns": [],
+                            "destinationPorts": [
+                                "*"
+                            ]
+                        },
+                        {
+                            "ruleType": "NetworkRule",
+                            "name": "Allow-lz50-To-Azure-Service-Tags",
+                            "ipProtocols": [
+                                "Any"
+                            ],
+                            "sourceAddresses": [
+                                "10.30.64.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [
+                                "AzurePortal",
+                                "ApiManagement",
+                                "AzureActiveDirectory",
+                                "AzureMonitor",
+                                "BatchNodeManagement",
+                                "AzureActiveDirectoryDomainServices",
+                                "ServiceFabric",
+                                "SqlManagement",
+                                "AzureFrontDoor.Backend",
+                                "AzurePlatformDNS",
+                                "AzurePlatformIMDS",
+                                "AzurePlatformLKM",
+                                "Storage",
+                                "Sql",
+                                "AzureKeyVault",
+                                "AzureCosmosDB",
+                                "EventHub",
+                                "ServiceBus",
+                                "AzureCloud",
+                                "AzureContainerRegistry",
+                                "MicrosoftContainerRegistry",
+                                "AppService",
+                                "AzureConnectors",
+                                "AzureMachineLearning",
+                                "ActionGroup",
+                                "ApplicationInsightsAvailability",
+                                "AppConfiguration",
+                                "AzureAdvancedThreatProtection",
+                                "AzureCognitiveSearch",
+                                "AzureEventGrid",
+                                "AzureIoTHub",
+                                "AzureResourceManager",
+                                "AzureSiteRecovery",
+                                "DataFactory",
+                                "DataFactoryManagement",
+                                "GuestAndHybridManagement",
+                                "LogicApps",
+                                "LogicAppsManagement",
+                                "AzureSignalR",
+                                "StorageSyncService"
+                            ],
+                            "destinationIpGroups": [],
+                            "destinationFqdns": [],
+                            "destinationPorts": [
+                                "*"
+                            ]
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                }
+            ]
+        },
+        {
+            "name": "DefaultApplicationRuleCollectionGroup",
+            "priority": 300,
+            "ruleCollections": [
+                {
+                    "name": "deny-afwrc-ccs-test-usva-0002",
+                    "priority": 100,
+                    "action": {
+                        "type": "Deny"
+                    },
+                    "rules": [
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "Deny-Web-Categories",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [
+                                "AlcoholAndTobacco",
+                                "ChildAbuseImages",
+                                "ChildInappropriate",
+                                "CriminalActivity",
+                                "DatingAndPersonals",
+                                "Gambling",
+                                "Hacking",
+                                "HateAndIntolerance",
+                                "IllegalDrug",
+                                "IllegalSoftware",
+                                "LingerieAndSwimsuits",
+                                "Marijuana",
+                                "Nudity",
+                                "PornographyAndSexuallyExplicit",
+                                "SchoolCheating",
+                                "SelfHarm",
+                                "SexEducation",
+                                "Tasteless",
+                                "Violence",
+                                "Weapons",
+                                "PeerToPeer",
+                                "Chat",
+                                "Cults",
+                                "Games",
+                                "InstantMessaging",
+                                "SocialNetworking",
+                                "Shopping",
+                                "AdvertisementsAndPopUps",
+                                "StreamingMediaAndDownloads"
+                            ],
+                            "targetFqdns": [],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                },
+                {
+                    "name": "allow-afwrc-ccs-test-usva-0001",
+                    "priority": 200,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "name": "Allow-sql",
+                            "protocols": [
+                                {
+                                    "protocolType": "Mssql",
+                                    "port": 1433
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "ApplicationRule",
+                            "destinationAddresses": [],
+                            "targetFqdns": [
+                                "*"
+                            ],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        },
+                        {
+                            "name": "allow-ase-tags",
+                            "protocols": [
+                                {
+                                    "protocolType": "HTTP",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "HTTPS",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "ApplicationRule",
+                            "destinationAddresses": [],
+                            "targetFqdns": [],
+                            "fqdnTags": [
+                                "AppServiceEnvironment",
+                                "WindowsUpdate"
+                            ],
+                            "webCategories": [],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        },
+                        {
+                            "name": "allow-ase-management",
+                            "protocols": [
+                                {
+                                    "protocolType": "HTTP",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "HTTPS",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "ruleType": "ApplicationRule",
+                            "destinationAddresses": [],
+                            "targetFqdns": [
+                                "management.usgovcloudapi.net"
+                            ],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        },
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "allow-to-github",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetFqdns": [],
+                            "targetUrls": [
+                                "github.githubassets.com/*",
+                                "github.com/session",
+                                "github.com/sessions/two-factor",
+                                "github.com/login*",
+                                "github.com/Azure*",
+                                "raw.githubusercontent.com/Azure*",
+                                "raw.githubusercontent.com/Microsoft*",
+                                "github.com/ccs-az*"
+                            ],
+                            "terminateTLS": true
+                        },
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "allow-to-azure-portal",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "*"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetFqdns": [],
+                            "targetUrls": [
+                                "*.applicationinsights.us",
+                                "*.azure.us",
+                                "*.loganalytics.us",
+                                "*.microsoft.us",
+                                "*.microsoftonline.us",
+                                "*.msauth.net",
+                                "*.usgovcloudapi.net",
+                                "*.usgovtrafficmanager.net",
+                                "*.windowsazure.us",
+                                "graph.microsoftazure.us"
+                            ],
+                            "terminateTLS": true
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                },
+                {
+                    "name": "allow-afwrc-lz50-usva-0001",
+                    "priority": 300,
+                    "action": {
+                        "type": "Allow"
+                    },
+                    "rules": [
+                        {
+                            "ruleType": "ApplicationRule",
+                            "name": "allow-lz50-to-internet",
+                            "protocols": [
+                                {
+                                    "protocolType": "Http",
+                                    "port": 80
+                                },
+                                {
+                                    "protocolType": "Https",
+                                    "port": 443
+                                }
+                            ],
+                            "sourceAddresses": [
+                                "10.30.64.0/24"
+                            ],
+                            "sourceIpGroups": [],
+                            "destinationAddresses": [],
+                            "fqdnTags": [],
+                            "webCategories": [],
+                            "targetFqdns": [
+                                "*"
+                            ],
+                            "targetUrls": [],
+                            "terminateTLS": false
+                        }
+                    ],
+                    "ruleCollectionType": "FirewallPolicyFilterRuleCollection"
+                }
+            ]
+        }
+    ]
+}
+```
+
+</details>
 
 ### Steps to Run a GitHub Workflow 
 
