@@ -171,7 +171,7 @@ Here's an example of `tags.json` file:
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
-3. `groupIds` variable is created as map object to map Storage Account Subresource (groupId) to appropriate Private DNS Zone to private endpont creation purpose.
+3. `groupIds` variable is created as a map object to map Storage Account Subresource (groupId) to appropriate Private DNS Zone to private endpont creation purpose.
 
     <details>
 
