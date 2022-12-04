@@ -171,7 +171,29 @@ Here's an example of `tags.json` file:
 
     **var ccsCombinedTags = union(dynamictags, tags.ccsTags.value)**
 
-3. `varAzBackupGeoCodes` variable is created to store geo-codes mapped with the respective regions. Use these geo-codes to create private DNS zones (region specific) for Azure Backup private endpoints.
+3. `groupIds` variable is created as map object to map Storage Account Subresource (groupId) to appropriate Private DNS Zone to private endpont creation purpose.
+
+    <details>
+
+    <summary>Parameter JSON format</summary>
+
+    ```s
+    var groupIds = {
+      blob: 'privatelink.blob.core.usgovcloudapi.net'
+      blob_secondary: 'privatelink.blob.core.usgovcloudapi.net'
+      table: 'privatelink.table.core.usgovcloudapi.net'
+      table_secondary: 'privatelink.table.core.usgovcloudapi.net'
+      queue: 'privatelink.queue.core.usgovcloudapi.net'
+      queue_secondary: 'privatelink.queue.core.usgovcloudapi.net'
+      file: 'privatelink.file.core.usgovcloudapi.net'
+      web: 'privatelink.web.core.usgovcloudapi.net'
+      web_secondary: 'privatelink.web.core.usgovcloudapi.net'
+      dfs: 'privatelink.dfs.core.usgovcloudapi.net'
+      dfs_secondary: 'privatelink.dfs.core.usgovcloudapi.net'
+    }
+    ```
+    </details>
+4. `varAzBackupGeoCodes` variable is created to store geo-codes mapped with the respective regions. Use these geo-codes to create private DNS zones (region specific) for Azure Backup private endpoints.
 
     **Note** - For more information about Azure Backup Geo-Codes, refer to [Geo-code mapping](https://learn.microsoft.com/en-us/azure/backup/scripts/geo-code-list).
 
@@ -253,7 +275,7 @@ Here's an example of `tags.json` file:
     </details>
 
 
-4. `privatelinkBackup` variable is created to replatce region entered in `location` and if it matches a lookup to `varAzBackupGeoCodes` then it inserts Azure Backup Private DNS Zone with appropriate geo code alongside zones in parPrivateDnsZones. If not just return parPrivateDnsZones.
+5. `privatelinkBackup` variable is created to replatce region entered in `location` and if it matches a lookup to `varAzBackupGeoCodes` then it inserts Azure Backup Private DNS Zone with appropriate geo code alongside zones in parPrivateDnsZones. If not just return parPrivateDnsZones.
 
     ```powershell
         var privatelinkBackup = replace('privatelink.<geoCode>.backup.windowsazure.us', '<geoCode>', '${varAzBackupGeoCodes[toLower(location)]}')
@@ -2011,33 +2033,44 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 22. Retrieve an existing Storage Account resource (Management Subscription)
 
-**Resource (sa)** - This part of the code retrieves existing **Storage Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
+**Resource (saMgmt)** - This part of the code retrieves existing **Storage Account** created in **Management Subscription** in previous step. This will be used in next step to create private endpoint.
 
 ### 23. Create Private Endpoint for Storage Account (Management Subscription)
 
-**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account (groupIds = `blob`). 
+**Module (saPe)** - This part of the Bicep code will create **Private Endpoint** for Storage Account by iterating over subresoruce(s) defined in `stgGroupIds` parameter. This code also uses variable map object called `groupIds` to appropriately map correct Private DNS Zone to a given subresoruce.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| saPe                   | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
+| saMgmtPe               | `./eslz/modules/network/privateEndpoints/deploy.bicep`                       |
 
 #### Private Endpoint details
 
-Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** utilizing local **Subnet** there while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
+Key thing to note here is that we are creating **Priate Endpoint** in **Management Subscription** using local **Subnet** while utilizing **Private DNS Zones** located in **Connectivity Subscription (`hubVnetSubscriptionId`)** to store its DNS records.
 
-| Property Name           |  Property Value                                                                                                                        |
-|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|
-| `groupIds`              | `blob`                                                                                                                                 |
-| `subnetResourceId`      | `resourceId(mgmtsubid, vnetRgName, 'Microsoft.Network/virtualNetworks/subnets', mgmtVnetName, peSubnetName)`                           |
-| `privateDNSResourceIds` | `resourceId(hubVnetSubscriptionId, priDNSZonesRgName, 'Microsoft.Network/privateDnsZones', 'privatelink.blob.core.usgovcloudapi.net')` |
+Here's an example of specifying a `stgGroupIds` parameter:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"stgGroupIds": {
+    "value": [
+        "blob",
+        "file"
+    ]
+}
+```
+</details>
+
+
+
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value          | Description                           |
 | :-------------------------------| :--------------|:------------------------------------- |
-| `serviceResourceId`             | `sa.id`        | `resourceId` of `sa` resoruce         |
-
-
+| `serviceResourceId`             | `saMgmt.id`    | `resourceId` of `saMgmt` resoruce     |
 ### 24. Retrieve an existing Storage Account resource (Shared Services Subscription)
 
 ### 25. Create Private Endpoint for Storage Account (Shared Services Subscription)
