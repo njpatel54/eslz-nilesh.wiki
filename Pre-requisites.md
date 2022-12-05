@@ -65,9 +65,12 @@ Script Location - **./eslz/0-pre-requisites/deploy-aadprereqs.ps1**
 
 3. Run Script **deploy-aadprereqs.ps1**
 
-4. Once the script runs successfully, grant `azure-eslz-deployer` service principal Azure AD `Global Reader` & `Security Administrator` role membership. To do that, open **Azure Active Directory**.
+4. Once the script runs successfully, grant `azure-eslz-deployer` service principal following Azure AD role memberships.
 
-5. Then go to **Roles and administrators** and select **Global Reader** role. 
+    - `Global Reader` 
+    - `Security Administrator` 
+
+5. To do that, open **Azure Active Directory** and then go to **Roles and administrators** and select **Global Reader** role. 
 
 6. Click **Add assignments** and select `azure-eslz-deployer` and click **Add** to complete role assignment.
 
