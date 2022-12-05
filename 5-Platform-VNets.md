@@ -839,7 +839,8 @@ Here's an example of specifying a `hubVnetSubnets`:
         },
         {
             "name": "AzureBastionSubnet",
-            "addressPrefix": "xx.xx.xx.xx/xx"
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-abh"
         },
         {
             "name": "snet-ccs-prod-usva-app",
@@ -853,7 +854,8 @@ Here's an example of specifying a `hubVnetSubnets`:
                 }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001"
         },
         {
             "name": "snet-ccs-prod-usva-data",
@@ -867,7 +869,8 @@ Here's an example of specifying a `hubVnetSubnets`:
                 }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001"
         },
         {
             "name": "snet-ccs-prod-usva-mgmt",
@@ -881,7 +884,8 @@ Here's an example of specifying a `hubVnetSubnets`:
                 }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001"
         },
         {
             "name": "snet-ccs-prod-usva-web",
@@ -895,7 +899,8 @@ Here's an example of specifying a `hubVnetSubnets`:
                 }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001"
         }
     ]
 }
@@ -954,189 +959,310 @@ Here's an example of specifying a `spokeVnets`:
 ```json
 "spokeVnets": {
     "value": [
-        {
+    {
         "name": "vnet-ccs-prod-usva-mgmt",
         "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
         "addressPrefixes": [
-            "xx.xx.xx.xx/xx"
+        "xx.xx.xx.xx/xx"
+        ],
+        "dnsServers": [
+        "xx.xx.xx.xx"
         ],
         "subnets": [
+        {
+            "name": "snet-ccs-prod-usva-app",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
             {
-                "name": "snet-ccs-prod-usva-app",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
+                "service": "Microsoft.Storage"
             },
             {
-                "name": "snet-ccs-prod-usva-data",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
-            },
-            {
-                "name": "snet-ccs-prod-usva-mgmt",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
-            },
-            {
-                "name": "snet-ccs-prod-usva-web",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
+                "service": "Microsoft.Sql"
             }
-        ],
-        "virtualNetworkPeerings": [
-            {
-                "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
-                "allowForwardedTraffic": true,
-                "allowGatewayTransit": false,
-                "allowVirtualNetworkAccess": true,
-                "useRemoteGateways": false,
-                "remotePeeringEnabled": true,
-                "remotePeeringAllowVirtualNetworkAccess": true,
-                "remotePeeringAllowForwardedTraffic": true
-            }
-        ]         
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
         },
         {
+            "name": "snet-ccs-prod-usva-data",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-prod-usva-mgmt",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-prod-usva-web",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        }
+        ],
+        "virtualNetworkPeerings": [
+        {
+            "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
+            "allowForwardedTraffic": true,
+            "allowGatewayTransit": false,
+            "allowVirtualNetworkAccess": true,
+            "useRemoteGateways": false,
+            "remotePeeringEnabled": true,
+            "remotePeeringAllowVirtualNetworkAccess": true,
+            "remotePeeringAllowForwardedTraffic": true
+        }
+        ]         
+    },
+    {
         "name": "vnet-ccs-prod-usva-iden",
         "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
         "addressPrefixes": [
-            "xx.xx.xx.xx/xx"
+        "xx.xx.xx.xx/xx"
+        ],
+        "dnsServers": [
+        "xx.xx.xx.xx"
         ],
         "subnets": [
-            {
-                "name": "snet-ccs-prod-usva-iden",
-                "addressPrefix": "xx.xx.xx.xx/xx"
-            },
-            {
-                "name": "snet-ccs-prod-usva-mgmt",
-                "addressPrefix": "xx.xx.xx.xx/xx"
-            }
-        ],
-        "virtualNetworkPeerings": [
-            {
-                "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
-                "allowForwardedTraffic": true,
-                "allowGatewayTransit": false,
-                "allowVirtualNetworkAccess": true,
-                "useRemoteGateways": false,
-                "remotePeeringEnabled": true,
-                "remotePeeringAllowVirtualNetworkAccess": true,
-                "remotePeeringAllowForwardedTraffic": true
-            }
-        ]
+        {
+            "name": "snet-ccs-prod-usva-iden",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
         },
         {
+            "name": "snet-ccs-prod-usva-mgmt",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        }
+        ],
+        "virtualNetworkPeerings": [
+        {
+            "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
+            "allowForwardedTraffic": true,
+            "allowGatewayTransit": false,
+            "allowVirtualNetworkAccess": true,
+            "useRemoteGateways": false,
+            "remotePeeringEnabled": true,
+            "remotePeeringAllowVirtualNetworkAccess": true,
+            "remotePeeringAllowForwardedTraffic": true
+        }
+        ]
+    },
+    {
         "name": "vnet-ccs-prod-usva-ssvc",
         "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
         "addressPrefixes": [
-            "xx.xx.xx.xx/xx"
+        "xx.xx.xx.xx/xx"
+        ],
+        "dnsServers": [
+        "xx.xx.xx.xx"
         ],
         "subnets": [
+        {
+            "name": "snet-ccs-prod-usva-app",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
             {
-                "name": "snet-ccs-prod-usva-app",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
+                "service": "Microsoft.Storage"
             },
             {
-                "name": "snet-ccs-prod-usva-data",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
-            },
-            {
-                "name": "snet-ccs-prod-usva-mgmt",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
-            },
-            {
-                "name": "snet-ccs-prod-usva-web",
-                "addressPrefix": "xx.xx.xx.xx/xx",
-                "serviceEndpoints": [
-                    {
-                        "service": "Microsoft.Storage"
-                    },
-                    {
-                        "service": "Microsoft.Sql"
-                    }
-                ],
-                "privateEndpointNetworkPolicies": "Disabled",
-                "privateLinkServiceNetworkPolicies": "Enabled"
+                "service": "Microsoft.Sql"
             }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-prod-usva-data",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-prod-usva-mgmt",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-prod-usva-web",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        }
         ],
         "virtualNetworkPeerings": [
-            {
-                "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
-                "allowForwardedTraffic": true,
-                "allowGatewayTransit": false,
-                "allowVirtualNetworkAccess": true,
-                "useRemoteGateways": false,
-                "remotePeeringEnabled": true,
-                "remotePeeringAllowVirtualNetworkAccess": true,
-                "remotePeeringAllowForwardedTraffic": true
-            }
-        ]
+        {
+            "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-prod-usva-conn",
+            "allowForwardedTraffic": true,
+            "allowGatewayTransit": false,
+            "allowVirtualNetworkAccess": true,
+            "useRemoteGateways": false,
+            "remotePeeringEnabled": true,
+            "remotePeeringAllowVirtualNetworkAccess": true,
+            "remotePeeringAllowForwardedTraffic": true
         }
+        ]
+    },
+    {
+        "name": "vnet-ccs-test-usva-sand",
+        "subscriptionId": "fa8dcb2f-02cf-4138-b887-e19132b7857b",
+        "addressPrefixes": [
+        "xx.xx.xx.xx/xx"
+        ],
+        "dnsServers": [
+        "xx.xx.xx.xx"
+        ],
+        "subnets": [
+        {
+            "name": "snet-ccs-test-usva-app",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-test-usva-data",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-test-usva-mgmt",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        },
+        {
+            "name": "snet-ccs-test-usva-web",
+            "addressPrefix": "xx.xx.xx.xx/xx",
+            "serviceEndpoints": [
+            {
+                "service": "Microsoft.Storage"
+            },
+            {
+                "service": "Microsoft.Sql"
+            }
+            ],
+            "privateEndpointNetworkPolicies": "Disabled",
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/routeTables/rt-ccs-test-usva-0001",
+            "networkSecurityGroupId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/networkSecurityGroups/nsg-ccs-test-usva-vms"
+        }
+        ],
+        "virtualNetworkPeerings": [
+        {
+            "remoteVirtualNetworkId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-test-usva-vnet/providers/Microsoft.Network/virtualNetworks/vnet-ccs-test-usva-conn",
+            "allowForwardedTraffic": true,
+            "allowGatewayTransit": false,
+            "allowVirtualNetworkAccess": true,
+            "useRemoteGateways": false,
+            "remotePeeringEnabled": true,
+            "remotePeeringAllowVirtualNetworkAccess": true,
+            "remotePeeringAllowForwardedTraffic": true
+        }
+        ]
+    }
     ]  
 }
 ```
