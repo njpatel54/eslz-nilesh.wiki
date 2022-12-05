@@ -26,10 +26,9 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | `lzAkvDeploy`                        | Bool to deploy "lzAkv" module or not                                        |
 | `subRoleAssignments`                 | Subscription Role Assignments                                               |
 | `rgRoleAssignments`                  | Resource Group Role Assignments                                             |
-| `budgets`                            | Budgets                                                                     |
 | `diagSettingName`                    | Diagnostic Settings Name                                                    |
+| `routeTables`                        | Array of Route Tables                                                       |
 | `networkSecurityGroups`              | Network Security Groups                                                     |
-| `routes`                             | Routes for Route Table                                                      |
 | `vNets`                              | Virtual Networks                                                            |
 | `storageaccount_sku`                 | Storage Account SKU                                                         |
 | `blobServices`                       | Storage Account blob services configuration                                 |
@@ -49,6 +48,7 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | `defenderSecurityContactProperties`  | Defender for Cloud Security Contact Properties                              |
 | `dataConnectorsSubs`                 | Sentinel Data Connectors to be configred at Subscription scope level        |
 | `actionGroups`                       | Action Groups to be utilized for Alert Notifications                        |
+| `budgets`                            | Budgets                                                                     |
 | `projowner`                          | Project Owner (e.g. `ccs`, `proj`)                                          |
 | `region`                             | Region (e.g. `usva`, `ustx`, `usaz`)                                        |
 | `platformProjOwner`                  | Parameter to be used to reference resource names deployed at platform level |
@@ -249,7 +249,9 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
     - Create Activity Log Alert Rules
     - Create Service Health Alert Rules
     - Create Metric Alert Rules - All Resources in Subscription
-20. [Update Firewall Policy Rule Collection Groups](#20-update-firewall-policy-rule-collection-groups)
+20. [Create Budgets](#20-create-budgets)
+    - Create Budget
+21. [Update Firewall Policy Rule Collection Groups](#21-update-firewall-policy-rule-collection-groups)
     - Update Firewall Policy Rule Collection Groups
 
 
@@ -519,7 +521,9 @@ Here's an example of specifying `vNets`, `routes`, `networkSecurityGroups` and `
             }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableName": "rt-lz50-usva-0001",
+            "networkSecurityGroupName": "nsg-lz50-usva-vms"
         },
         {
             "name": "snet-lz50-usva-data",
@@ -542,7 +546,9 @@ Here's an example of specifying `vNets`, `routes`, `networkSecurityGroups` and `
             }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableName": "rt-lz50-usva-0001",
+            "networkSecurityGroupName": "nsg-lz50-usva-vms"
         },
         {
             "name": "snet-lz50-usva-mgmt",
@@ -565,7 +571,9 @@ Here's an example of specifying `vNets`, `routes`, `networkSecurityGroups` and `
             }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableName": "rt-lz50-usva-0001",
+            "networkSecurityGroupName": "nsg-lz50-usva-vms"
         },
         {
             "name": "snet-lz50-usva-web",
@@ -588,7 +596,9 @@ Here's an example of specifying `vNets`, `routes`, `networkSecurityGroups` and `
             }
             ],
             "privateEndpointNetworkPolicies": "Disabled",
-            "privateLinkServiceNetworkPolicies": "Enabled"
+            "privateLinkServiceNetworkPolicies": "Enabled",
+            "routeTableName": "rt-lz50-usva-0001",
+            "networkSecurityGroupName": "nsg-lz50-usva-vms"
         }
         ],
         "virtualNetworkPeerings": [
@@ -1270,9 +1280,57 @@ Following input parameters are using values from resource/module properties, mod
 | :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
 | `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
 
-### 20. Update Firewall Policy Rule Collection Groups
+### 20. Create Budgets
+
+**Module (lzBudgets)** - This part of the Bicep code will create **Budgets** using `budgets` parameters.
+
+| Module Symbolic Name                  |  Module Template File                                                        |
+|:--------------------------------------|:-----------------------------------------------------------------------------|
+| lzBudgets                             | `./eslz/landingZones/wrapperModule/budgets.bicep`                             |
+
+Here's an example of specifying `budgets` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"budgets": {
+    "value": [
+    {
+        "amount": 1000,
+        "category": "Cost",
+        "resetPeriod": "Monthly",
+        "thresholds": [
+        "50",
+        "75",
+        "90",
+        "100",
+        "110"
+        ],
+        "contactEmails": {
+        "value": [
+            "foo@contoso.com"
+        ]
+        }
+    }
+    ]
+}
+```
+
+</details>
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                          | Description                                                 |
+| :---------------------------| :--------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                   | `subscriptionId` output of `sub` module                     |
+
+### 21. Update Firewall Policy Rule Collection Groups
 
 **Module (lzAfprcg)** - This part of the Bicep code will create **Azure Firewall Policy Rule Collection Groups** using `firewallPolicyRuleCollectionGroups` parameter defined in `fwpolicyRuleCollectionGroups.json` file.
+
+**Note** - For each new landing zone subscriptions, you will have to add appropriate Firewall Policy Rule Collections and Rules to meet you business needs. Currently, we are utilizing two Rule Collection Groups called `DefaultNetworkRuleCollectionGroup` and `DefaultApplicationRuleCollectionGroup`.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -1357,14 +1415,14 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                                 "*"
                             ],
                             "sourceAddresses": [
-                                "10.30.8.0/21"
+                                "xx.xx.xx.xx/xx"
                             ],
                             "sourceIpGroups": [],
                             "ruleType": "NetworkRule",
                             "destinationIpGroups": [],
                             "destinationAddresses": [
-                                "10.20.11.0/24",
-                                "10.30.16.0/21"
+                                "xx.xx.xx.xx/xx",
+                                "xx.xx.xx.xx/xx"
                             ],
                             "destinationFqdns": []
                         },
@@ -1377,14 +1435,14 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                                 "*"
                             ],
                             "sourceAddresses": [
-                                "10.20.11.0/24"
+                                "xx.xx.xx.xx/xx"
                             ],
                             "sourceIpGroups": [],
                             "ruleType": "NetworkRule",
                             "destinationIpGroups": [],
                             "destinationAddresses": [
-                                "10.30.8.0/21",
-                                "10.30.16.0/21"
+                                "xx.xx.xx.xx/xx",
+                                "xx.xx.xx.xx/xx"
                             ],
                             "destinationFqdns": []
                         },
@@ -1397,14 +1455,14 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                                 "*"
                             ],
                             "sourceAddresses": [
-                                "10.30.16.0/21"
+                                "xx.xx.xx.xx/xx"
                             ],
                             "sourceIpGroups": [],
                             "ruleType": "NetworkRule",
                             "destinationIpGroups": [],
                             "destinationAddresses": [
-                                "10.30.8.0/21",
-                                "10.20.11.0/24"
+                                "xx.xx.xx.xx/xx",
+                                "xx.xx.xx.xx/xx"
                             ],
                             "destinationFqdns": []
                         },
@@ -1417,14 +1475,14 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                                 "*"
                             ],
                             "sourceAddresses": [
-                                "10.30.16.0/21"
+                                "xx.xx.xx.xx/xx"
                             ],
                             "sourceIpGroups": [],
                             "ruleType": "NetworkRule",
                             "destinationIpGroups": [],
                             "destinationAddresses": [
-                                "10.30.8.0/21",
-                                "10.20.11.0/24"
+                                "xx.xx.xx.xx/xx",
+                                "xx.xx.xx.xx/xx"
                             ],
                             "destinationFqdns": []
                         }
@@ -1445,14 +1503,14 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                                 "Any"
                             ],
                             "sourceAddresses": [
-                                "10.30.64.0/24"
+                                "xx.xx.xx.xx/xx"
                             ],
                             "sourceIpGroups": [],
                             "destinationAddresses": [
-                                "10.30.0.0/21",
-                                "10.30.8.0/21",
-                                "10.20.11.0/24",
-                                "10.30.16.0/21"
+                                "xx.xx.xx.xx/xx",
+                                "xx.xx.xx.xx/xx",
+                                "xx.xx.xx.xx/xx",
+                                "xx.xx.xx.xx/xx"
                             ],
                             "destinationIpGroups": [],
                             "destinationFqdns": [],
@@ -1467,7 +1525,7 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                                 "Any"
                             ],
                             "sourceAddresses": [
-                                "10.30.64.0/24"
+                                "xx.xx.xx.xx/xx"
                             ],
                             "sourceIpGroups": [],
                             "destinationAddresses": [
@@ -1765,7 +1823,7 @@ Here's an example of specifying a `firewallPolicyRuleCollectionGroups`:
                                 }
                             ],
                             "sourceAddresses": [
-                                "10.30.64.0/24"
+                                "xx.xx.xx.xx/xx"
                             ],
                             "sourceIpGroups": [],
                             "destinationAddresses": [],
