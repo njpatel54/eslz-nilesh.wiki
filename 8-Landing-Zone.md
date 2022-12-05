@@ -1217,7 +1217,7 @@ Here's an example of specifying `actionGroups` :
 
 ### 19. Create Alerts
 
-**Module (lzAlerts)** - This part of the Bicep code will create **Alert Rules** and **Budgets** using `actionGroups` and `budgets` parameters.
+**Module (lzAlerts)** - This part of the Bicep code will create **Alert Rules** using `actionGroups` parameter.
 
 Folder called `.eslz\landingZones\wrapperModule\alerts` contains json definitions of Alert Rules for 3 categories (**Activity Log, Metric, Service Health alerts**). This step utilizes those json definitions to create Alert Rules.
 
@@ -1250,22 +1250,6 @@ Here's an example of specifying `actionGroups` :
             "countryCode": "1",
             "phoneNumber": "1234567890"
         }
-        ]
-    }
-    ]
-},
-"budgets": {
-    "value": [
-    {
-        "amount": 1000,
-        "category": "Cost",
-        "resetPeriod": "Monthly",
-        "thresholds": [
-        "50",
-        "75",
-        "90",
-        "100",
-        "110"
         ]
     }
     ]
