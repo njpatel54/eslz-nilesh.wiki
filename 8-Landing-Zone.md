@@ -226,15 +226,16 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
     - Create Secondary Azure SQL Server
     - Create Azure SQL Database
     - Create Azure SQL Server Failover Group
-12. [Create Virtual Machine(s)](#12-create-virtual-machines)
-    - Retrieve an exisiting Key Vault (From Management Subscription)]()
-    - Create Virtual Machines
-13. [Create Recovery Services Vault](#13-create-recovery-services-vault)
+12. [Create Recovery Services Vault](#12-create-recovery-services-vault)
     - Create Recovery Services Vault
     - Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)
     - Create Role Assignment for Recovery Services Vault's System Managed Identity (VNet RG)
     - Create Role Assignment for Recovery Services Vault's System Managed Identity (MGMT RG)
     - Create Private Endpoint for Recovery Services Vault
+13. [Create Virtual Machine(s)](#13-create-virtual-machines)
+    - Retrieve an exisiting Key Vault (From Management Subscription)]()
+    - Create Virtual Machines
+    - Configure Virtual Machine Backup
 14. [Create Software Update Management Configuration](#14-create-software-update-management-configuration)
     - Create Automation Account Software Update Configuration
 15. [Create Disk Accesses Resource](#15-create-disk-accesses-resource)
@@ -890,7 +891,24 @@ Following input parameters are using values from resource/module properties, mod
 | `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource         |
 | `administratorLoginPassword`| `akv.getSecret(sqlAdministratorLoginPassword)`| Fetching `sqlAdministratorLoginPassword` secret from `akv` resource | 
 
-### 12. Create Virtual Machine(s)
+### 12. Create Recovery Services Vault
+
+**Module (lzRsv)** - This part of the Bicep code will create **Recovery Services Vault**.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzRsv                  | `./eslz/landingZones/wrapperModule/recoveryServicesVault.bicep`              |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                         | Description                                                 |
+| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
+| `vnetName`                  | `lzVnet[0].outputs.vNetName`                  | `vNetName` output of `lzVnet` module                        |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
+
+
+### 13. Create Virtual Machine(s)
 
 **Module (lzVms)** - This part of the Bicep code will create **Virtual Machine** using `virtualMachines` parameters defined in `parameters.json` file.
 
@@ -963,21 +981,6 @@ Following input parameters are using values from resource/module properties, mod
 | `vmAdmin`                   | `akv.getSecret(virtualMachine.vmAdmin)`        | Fetching `vmAdmin` secret from `akv` resource               |
 | `vmAdminPassword`           | `akv.getSecret(virtualMachine.vmAdminPassword)`| Fetching `vmAdminPassword` secret from `akv` resource       | 
 
-### 13. Create Recovery Services Vault
-
-**Module (lzRsv)** - This part of the Bicep code will create **Recovery Services Vault**.
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| lzRsv                  | `./eslz/landingZones/wrapperModule/recoveryServicesVault.bicep`              |
-
-Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
-
-| Parameter(s)                | Value                                         | Description                                                 |
-| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
-| `vnetName`                  | `lzVnet[0].outputs.vNetName`                  | `vNetName` output of `lzVnet` module                        |
-| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
 
 ### 14. Create Software Update Management Configuration
 
