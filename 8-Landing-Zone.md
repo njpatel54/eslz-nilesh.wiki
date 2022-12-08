@@ -209,29 +209,30 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
     - Configure Diagnostics Settings for Subscriptions
     - Configure Tags for Subscription
 7.  [Create Virtual Network](#7-create-virtual-network)
-    - Create Route Table (Connectivity Subscription)
-    - Create Virtual Network
+    - Create Route Table(s)
     - Create Network Security Group(s)
+    - Create Virtual Network
     - Attach NSG & Route Table to Subnets
 8.  [Update Virtual Network Links on Private DNS Zones](#8-update-virtual-network-links-on-private-dns-zones)
     - Update Virtual Network Links on Provate DNS Zones
-9.  [Create Storage Account](#9-create-storage-account)
-    - Create Storage Account
-    - Create Private Endpoint for Storage Account
-10. [Create Azure Key Vault](#10-create-azure-key-vault)
-    - Create Azure Key Vault
-    - Create Private Endpoint for Key Vault]()
-11. [Create SQL Server(s)](#11-create-sql-server)
-    - Create Primary Azure SQL Server
-    - Create Secondary Azure SQL Server
-    - Create Azure SQL Database
-    - Create Azure SQL Server Failover Group
-12. [Create Recovery Services Vault](#12-create-recovery-services-vault)
+9.  [Create Recovery Services Vault](#9-create-recovery-services-vault)
     - Create Recovery Services Vault
+    - Create Recovery Services Vault's Backup Configuration
     - Create Role Assignment for Recovery Services Vault's System Managed Identity (PrivateDNSZones RG)
     - Create Role Assignment for Recovery Services Vault's System Managed Identity (VNet RG)
     - Create Role Assignment for Recovery Services Vault's System Managed Identity (MGMT RG)
     - Create Private Endpoint for Recovery Services Vault
+10.  [Create Storage Account](#10-create-storage-account)
+    - Create Storage Account
+    - Create Private Endpoint for Storage Account
+11. [Create Azure Key Vault](#11-create-azure-key-vault)
+    - Create Azure Key Vault
+    - Create Private Endpoint for Key Vault]()
+12. [Create SQL Server(s)](#12-create-sql-server)
+    - Create Primary Azure SQL Server
+    - Create Secondary Azure SQL Server
+    - Create Azure SQL Database
+    - Create Azure SQL Server Failover Group
 13. [Create Virtual Machine(s)](#13-create-virtual-machines)
     - Retrieve an exisiting Key Vault (From Management Subscription)]()
     - Create Virtual Machines
@@ -244,12 +245,15 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 16. [Configure Defender for Cloud](#16-configure-defender-for-cloud)
     - Configure Defender for Cloud
 17. [Configure Sentinel Data Connectors - Subscription Level](#17-configure-sentinel-data-connectors---subscription-level)
+    - Create Sentinel Data Connetors at Subscription Level
 18. [Create Action Group(s)](#18-create-action-groups)
     - Create Action Group(s)
 19. [Create Alerts](#19-create-alerts)
     - Create Activity Log Alert Rules
     - Create Service Health Alert Rules
     - Create Metric Alert Rules - All Resources in Subscription
+    - Create Alert Processing Rules (Add Action Groups)
+    - Create Alert Processing Rules (Suppress Notifications)
 20. [Create Budgets](#20-create-budgets)
     - Create Budget
 21. [Update Firewall Policy Rule Collection Groups](#21-update-firewall-policy-rule-collection-groups)
@@ -679,7 +683,25 @@ Following input parameters are using values from resource/module properties, mod
 |:-----------------------|:-----------------------------------------------------------------------------|
 | lzVnetLinks            | `./eslz/landingZones/wrapperModule/virtualNetworkLinks.bicep`                |
 
-### 9. Create Storage Account
+### 9. Create Recovery Services Vault
+
+**Module (lzRsv)** - This part of the Bicep code will create **Recovery Services Vault**.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| lzRsv                  | `./eslz/landingZones/wrapperModule/recoveryServicesVault.bicep`              |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                | Value                                         | Description                                                 |
+| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
+| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
+| `vnetName`                  | `lzVnet[0].outputs.vNetName`                  | `vNetName` output of `lzVnet` module                        |
+| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
+
+
+
+### 10. Create Storage Account
 
 **Module (lzSa)** - This part of the Bicep code will create **Storage Account** using `storageaccount_sku`, `blobServices`, `fileServices`, `tableServices`, `queueServices`, `stgGroupIds` and `diagSettingName` parameters defined in `parameters.json` file.
 
@@ -790,7 +812,7 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
 
-### 10. Create Azure Key Vault
+### 11. Create Azure Key Vault
 
 **Module (lzAkv)** - This part of the Bicep code will create **Key Vault** using `keyVaultNetworkAcls`parameters defined in `parameters.json` file.
 
@@ -825,7 +847,7 @@ Following input parameters are using values from resource/module properties, mod
 | `vnetName`                  | `lzVnet[0].outputs.vNetName`     | `vNetName` output of `lzVnet` module      |
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`  | `logaResoruceId` output of `lzLoga` module|
 
-### 11. Create SQL Server
+### 12. Create SQL Server
 
 **Module (lzSql)** - This part of the Bicep code will create **Key Vault** using `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` parameters defined in `parameters.json` file.
 
@@ -890,22 +912,6 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                          |
 | `administratorLogin`        | `akv.getSecret(sqlAdministratorLogin)`        | Fetching `sqlAdministratorLogin` secret from `akv` resource         |
 | `administratorLoginPassword`| `akv.getSecret(sqlAdministratorLoginPassword)`| Fetching `sqlAdministratorLoginPassword` secret from `akv` resource | 
-
-### 12. Create Recovery Services Vault
-
-**Module (lzRsv)** - This part of the Bicep code will create **Recovery Services Vault**.
-
-| Module Symbolic Name   |  Module Template File                                                        |
-|:-----------------------|:-----------------------------------------------------------------------------|
-| lzRsv                  | `./eslz/landingZones/wrapperModule/recoveryServicesVault.bicep`              |
-
-Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
-
-| Parameter(s)                | Value                                         | Description                                                 |
-| :---------------------------| :-------------------------------------------- |:----------------------------------------------------------- |
-| `subscriptionId`            | `sub.outputs.subscriptionId`                  | `subscriptionId` output of `sub` module                     |
-| `vnetName`                  | `lzVnet[0].outputs.vNetName`                  | `vNetName` output of `lzVnet` module                        |
-| `diagnosticWorkspaceId`     | `lzLoga.outputs.logaResoruceId`               | `logaResoruceId` output of `lzLoga` module                  |
 
 
 ### 13. Create Virtual Machine(s)
