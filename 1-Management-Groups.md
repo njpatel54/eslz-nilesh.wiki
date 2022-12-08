@@ -190,6 +190,7 @@ The `subscriptions` parameter accepts a JSON Array containing one or more Subscr
 | :-------------------------| :------------------------------------------------------------------ |
 | `subscriptionId`          | `subscriptionId` value of specific Subscription                     |
 | `managementGroupName`     | Name of the Management Group under which subscription will be moved |
+| `suffix`                  | Suffix of the Subscription                                          |
 
 **Important** 
 - `subscriptionId` must be configured with appropriate `subscriptionId` value of specific Subscription.
@@ -205,30 +206,32 @@ Here's an example of specifying a `subscriptions`:
   "value": [
     {
       "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      "managementGroupName": "mg-A2g-Management"
+      "managementGroupName": "mg-A2g-Management",
+      "suffix": "Management"
     },
     {
       "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      "managementGroupName": "mg-A2g-Connectivity"
+      "managementGroupName": "mg-A2g-Connectivity",
+      "suffix": "Connectivity"
     },
     {
       "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      "managementGroupName": "mg-A2g-Identity"
+      "managementGroupName": "mg-A2g-Identity",
+      "suffix": "Identity"
+    }
+    {
+      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "managementGroupName": "mg-A2g-Sandbox",
+      "suffix": "Sandbox"
     },
     {
       "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      "managementGroupName": "mg-A2g-Landing-Zones"
-    },
-    {
-      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      "managementGroupName": "mg-A2g-Sandbox"
-    },
-    {
-      "subscriptionId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-      "managementGroupName": "mg-A2g-Shared-Services"
+      "managementGroupName": "mg-A2g-Shared-Services",
+      "suffix": "SharedServices"
     }
   ]
 }
+
 ```
 
 </details>

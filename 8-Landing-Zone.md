@@ -1184,7 +1184,18 @@ Following input parameters are using values from resource/module properties, mod
 |:--------------------------------------|:-----------------------------------------------------------------------------|
 | lzActionGroup                         | `./eslz/landingZones/wrapperModule/actionGroup.bicep`                        |
 
-Here's an example of specifying `actionGroups` :
+#### Parameter Usage: `actionGroups`
+
+The `actionGroups` parameter accepts a JSON Array containing the Gallery Solution(s) (name, groupShortName, emailReceivers, smsReceivers).
+
+| Name                  | Description                                         |
+| :---------------------| :-------------------------------------------------- |
+| `name`                | Name of Action Group                                |
+| `groupShortName`      | Short Name of Action Group                          |
+| `emailReceivers`      | E:Mail Receivers                                    |
+| `smsReceivers`        | SMS Receivers                                       |
+
+Here's an example of specifying a `actionGroups`:
 
 <details>
 
@@ -1222,44 +1233,13 @@ Here's an example of specifying `actionGroups` :
 
 **Module (lzAlerts)** - This part of the Bicep code will create **Alert Rules** using `actionGroups` parameter.
 
-Folder called `.eslz\landingZones\wrapperModule\alerts` contains json definitions of Alert Rules for 3 categories (**Activity Log, Metric, Service Health alerts**). This step utilizes those json definitions to create Alert Rules.
+Folder called `.eslz\landingZones\wrapperModule\alerts` contains json definitions of Alert Rules for 3 categories (**Activity Log, alertProcessingRules, Metric, Service Health alerts**). This step utilizes those json definitions to create Alert Rules.
 
 | Module Symbolic Name                  |  Module Template File                                                        |
 |:--------------------------------------|:-----------------------------------------------------------------------------|
 | lzAlerts                              | `./eslz/landingZones/wrapperModule/alerts.bicep`                             |
 
-Here's an example of specifying `actionGroups` :
-
-<details>
-
-<summary>Parameter JSON format</summary>
-
-```json
-"actionGroups": {
-    "value": [
-    {
-        "name": "ag-lz50-usva-001",
-        "groupShortName": "aglz50001",
-        "emailReceivers": [
-        {
-            "name": "Administrators_email",
-            "emailAddress": "foo@email.com",
-            "useCommonAlertSchema": true
-        }
-        ],
-        "smsReceivers": [
-        {
-            "name": "Administrators_sms",
-            "countryCode": "1",
-            "phoneNumber": "1234567890"
-        }
-        ]
-    }
-    ]
-}
-```
-
-</details>
+This step is using same  `actionGroups` parameter values as in step 18.
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
@@ -1274,6 +1254,18 @@ Following input parameters are using values from resource/module properties, mod
 | Module Symbolic Name                  |  Module Template File                                                        |
 |:--------------------------------------|:-----------------------------------------------------------------------------|
 | lzBudgets                             | `./eslz/landingZones/wrapperModule/budgets.bicep`                             |
+
+#### Parameter Usage: `budgets`
+
+The `budgets` parameter accepts a JSON Array containing the Gallery Solution(s) (amount, category, resetPeriod, thresholds, contactEmails).
+
+| Name                  | Description                                         |
+| :---------------------| :-------------------------------------------------- |
+| `amount`              | Budget amount                                       |
+| `category`            | Budget category                                     |
+| `resetPeriod`         | Budget reset period                                 |
+| `thresholds`          | Thresholds at which to send notifications           |
+| `contactEmails`       | Contact email for notifications                     |
 
 Here's an example of specifying `budgets` :
 

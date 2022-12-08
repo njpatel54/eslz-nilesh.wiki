@@ -106,7 +106,12 @@ Here's an example of `tags.json` file:
 14. [Configure Sentinel Data Connectors - Tenent Level](#14-configure-sentinel-data-connectors---tenent-level)
 15. [Configure Sentinel Data Connectors - Subscription Level](#15-configure-sentinel-data-connectors---subscription-level)
 16. [Create Recovery Services Vault (Management Subscription)](#16-create-recovery-services-vault-management-subscription)
-17. [Create Recovery Services Vault (Shared Services Subscription)](#17-create-recovery-services-vault-shared-services-subscription)
+17. [Create Recovery Services Vault's Backup Configuration (Management Subscription)](#17-create-recovery-services-vaults-backup-configuration-management-subscription)
+18. [Create Recovery Services Vault (Shared Services Subscription)](#18-create-recovery-services-vault-shared-services-subscription)
+19. [Create Recovery Services Vault's Backup Configuration (Shared Services Subscription)](#19-create-recovery-services-vaults-backup-configuration-shared-services-subscription)
+20. [Create Action Group(s)](#20-create-action-groups)
+21. [Create Alert Rules](#21-create-alert-rules)
+22. [Create Budgets](#22-create-budgets)
 
 ## Steps to Run a GitHub Workflow 
 
@@ -1159,34 +1164,179 @@ Here's an example of specifying a `dataConnectorsSubs`:
 
 ### 16. Create Recovery Services Vault (Management Subscription)
 
-**Module (rsv_mgmt)** - This part of the Bicep code will create **Recovery Services Vault** in **Management** subscription.
+**Module (rsvMgmt)** - This part of the Bicep code will create **Recovery Services Vault** in **Management** subscription.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rsv_mgmt               | `./eslz/modules/recoveryServices/vaults/deploy.bicep`                        |
+| rsvMgmt                | `./eslz/modules/recoveryServices/vaults/deploy.bicep`                        |
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`          | `resourceId` output of `saMgmt` module    |
+| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`      | `resourceId` output of `saMgmt` module|
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
 
-### 17. Create Recovery Services Vault (Shared Services Subscription)
 
-**Module (rsv_ssvc)** - This part of the Bicep code will create **Recovery Services Vault** in **Shared Services** subscription.
+### 17. Create Recovery Services Vault's Backup Configuration (Management Subscription)
+
+**Module (rsvBackupConfigMgmt)** - This part of the Bicep code will create **Recovery Services Vault's Backup Configuration** in **Management** subscription.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
-| rsv_ssvc               | `./eslz/modules/recoveryServices/vaults/deploy.bicep`                        |
+| rsvBackupConfigMgmt    | `./eslz/modules/recoveryServices/vaults/backupConfig/deploy.bicep`           |
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
 | Parameter(s)                    | Value                            | Description                           |
 | :-------------------------------| :------------------------------- |:------------------------------------- |
-| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`          | `resourceId` output of `saMgmt` module    |
+| `recoveryVaultName`             | `rsvMgmt.outputs.name `          | `name` output of `rsvMgmt` module     |
+
+
+### 18. Create Recovery Services Vault (Shared Services Subscription)
+
+**Module (rsvSsvc)** - This part of the Bicep code will create **Recovery Services Vault** in **Shared Services** subscription.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| rsvSsvc                | `./eslz/modules/recoveryServices/vaults/deploy.bicep`                        |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value                            | Description                           |
+| :-------------------------------| :------------------------------- |:------------------------------------- |
+| `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`      | `resourceId` output of `saMgmt` module    |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
+
+### 19. Create Recovery Services Vault's Backup Configuration (Shared Services Subscription)
+
+**Module (rsvBackupConfigSsvc)** - This part of the Bicep code will create **Recovery Services Vault's Backup Configuration** in **Shared Services** subscription.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| rsvBackupConfigSsvc    | `./eslz/modules/recoveryServices/vaults/backupConfig/deploy.bicep`           |
+
+Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
+
+| Parameter(s)                    | Value                            | Description                           |
+| :-------------------------------| :------------------------------- |:------------------------------------- |
+| `recoveryVaultName`             | `rsvSsvc.outputs.name `          | `name` output of `rsvSsvc` module     |
+
+### 20. Create Action Group(s)
+
+**Module (actionGroup)** - This part of the Bicep code will create **Action Group** in **All Platforms subscription** by using `actionGroups` parameter.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| actionGroup            | `./eslz/landingZones/wrapperModule/actionGroup.bicep`                        |
+
+#### Parameter Usage: `actionGroups`
+
+The `actionGroups` parameter accepts a JSON Array containing the Gallery Solution(s) (name, groupShortName, emailReceivers, smsReceivers).
+
+| Name                  | Description                                         |
+| :---------------------| :-------------------------------------------------- |
+| `name`                | Name of Action Group                                |
+| `groupShortName`      | Short Name of Action Group                          |
+| `emailReceivers`      | E:Mail Receivers                                    |
+| `smsReceivers`        | SMS Receivers                                       |
+
+Here's an example of specifying a `actionGroups`:
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"actionGroups": {
+    "value": [
+    {
+        "name": "ag-lz50-usva-001",
+        "groupShortName": "aglz50001",
+        "emailReceivers": [
+        {
+            "name": "Administrators_email",
+            "emailAddress": "foo@email.com",
+            "useCommonAlertSchema": true
+        }
+        ],
+        "smsReceivers": [
+        {
+            "name": "Administrators_sms",
+            "countryCode": "1",
+            "phoneNumber": "1234567890"
+        }
+        ]
+    }
+    ]
+}
+```
+
+</details>
+
+### 21. Create Alert Rules
+
+**Module (alerts)** - This part of the Bicep code will create **Alert Rules** in **All Platforms subscription** using `actionGroups`and `subscriptions` parameters.
+
+Folder called `.eslz\landingZones\wrapperModule\alerts` contains json definitions of Alert Rules for 3 categories (**Activity Log, alertProcessingRules, Metric, Service Health alerts**). This step utilizes those json definitions to create Alert Rules.
+
+| Module Symbolic Name                  |  Module Template File                                                        |
+|:--------------------------------------|:-----------------------------------------------------------------------------|
+| lzAlerts                              | `./eslz/landingZones/wrapperModule/alerts.bicep`                             |
+
+### 22. Create Budgets
+
+**Module (budget)** - This part of the Bicep code will create **Budgets** using `budgets` parameters.
+
+| Module Symbolic Name                  |  Module Template File                                                        |
+|:--------------------------------------|:-----------------------------------------------------------------------------|
+| budget                                | `./eslz/landingZones/wrapperModule/budgets.bicep`                             |
+
+#### Parameter Usage: `budgets`
+
+The `budgets` parameter accepts a JSON Array containing the Gallery Solution(s) (amount, category, resetPeriod, thresholds, contactEmails).
+
+| Name                  | Description                                         |
+| :---------------------| :-------------------------------------------------- |
+| `amount`              | Budget amount                                       |
+| `category`            | Budget category                                     |
+| `resetPeriod`         | Budget reset period                                 |
+| `thresholds`          | Thresholds at which to send notifications           |
+| `contactEmails`       | Contact email for notifications                     |
+
+Here's an example of specifying `budgets` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"budgets": {
+    "value": [
+    {
+        "amount": 1000,
+        "category": "Cost",
+        "resetPeriod": "Monthly",
+        "thresholds": [
+        "50",
+        "75",
+        "90",
+        "100",
+        "110"
+        ],
+        "contactEmails": {
+        "value": [
+            "foo@contoso.com"
+        ]
+        }
+    }
+    ]
+}
+```
+
+</details>
+
 
 ### Steps to Run a GitHub Workflow 
 
