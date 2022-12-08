@@ -122,6 +122,8 @@ az role definition list --custom-role-only true --name "Bastion Host Reader" --q
 ```powershell
 az ad group list --display-name "Management Group Reader" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Management Group Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Group Cost Management Reader" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Group Cost Management Contributor" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Management Sub Contributor" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Connectivity Sub Contributor" --query "[].{ID:id}" -o tsv
 az ad group list --display-name "Identity Sub Contributor" --query "[].{ID:id}" -o tsv

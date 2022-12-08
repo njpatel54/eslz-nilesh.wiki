@@ -26,6 +26,77 @@ GitHub Workflow file - `.github/workflows/1-management-groups.yml`
 | `location`              | `AZURE_LOCATION`                  |
 | `tenantid`              | `AZURE_TENANTID`                  |
 
+## Pre-requistes - You must complete these pre-requisites steps before proceeding further.
+
+1.  [Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments](#1-create-aad-security-groups--retrieve-objectid-for-rbac-role-assignments)
+
+### 1. Create AAD Security Groups & Retrieve `objectId` for RBAC Role Assignments
+
+Create following AAD Security Groups for Role Assignments purpose.
+
+**Important** - Make sure to replace **xx** with appropriate values before running the commands.
+
+```powershell
+az ad group create --display-name "Management Group Reader" --mail-nickname "ManagementGroupReader"
+az ad group create --display-name "Management Group Contributor" --mail-nickname "ManagementGroupContributor"
+az ad group create --display-name "Management Group Cost Management Reader" --mail-nickname "MGCostManagementReader"
+az ad group create --display-name "Management Group Cost Management Contributor" --mail-nickname "MGCostManagementContributor"
+az ad group create --display-name "Management Sub Contributor" --mail-nickname "ManagementSubContributor"
+az ad group create --display-name "Connectivity Sub Contributor" --mail-nickname "ConnectivitySubContributor"
+az ad group create --display-name "Identity Sub Contributor" --mail-nickname "IdentitySubContributor"
+az ad group create --display-name "Shared Services Sub Contributor" --mail-nickname "SharedServicesSubContributor"
+az ad group create --display-name "Sandbox Sub Contributor" --mail-nickname "SandboxSubContributor"
+az ad group create --display-name "Management Sub Owner" --mail-nickname "ManagementSubOwner"
+az ad group create --display-name "Connectivity Sub Owner" --mail-nickname "ConnectivitySubOwner"
+az ad group create --display-name "Identity Sub Owner" --mail-nickname "IdentitySubOwner"
+az ad group create --display-name "Shared Services Sub Owner" --mail-nickname "SharedServicesSubOwner"
+az ad group create --display-name "Sandbox Sub Owner" --mail-nickname "SandboxSubOwner"
+az ad group create --display-name "Private Endpoint Creators" --mail-nickname "PrivateEndpointCreators" 
+az ad group create --display-name "Management Private Endpoint Creators" --mail-nickname "ManagementPrivateEndpointCreators" 
+az ad group create --display-name "Connectivity Private Endpoint Creators" --mail-nickname "ConnectivityPrivateEndpointCreators"
+az ad group create --display-name "Identity Private Endpoint Creators" --mail-nickname "IdentityPrivateEndpointCreators"
+az ad group create --display-name "Shared Services Private Endpoint Creators" --mail-nickname "SharedServicesPrivateEndpointCreators"
+az ad group create --display-name "Sandbox Private Endpoint Creators" --mail-nickname "SandboxPrivateEndpointCreators"
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Management Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Connectivity Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Identity Private Endpoint Creators"  --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Shared Services Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group member add --group "Private Endpoint Creators" --member-id $(az ad group list --display-name "Sandbox Private Endpoint Creators" --query "[].{ID:id}" -o tsv)
+az ad group create --display-name "Bastion Host Reader" --mail-nickname "BastionHostReader"
+az ad group create --display-name "Security Admins" --mail-nickname "SecurityAdmins"
+az ad group create --display-name "Application Owners" --mail-nickname "ApplicationOwners"
+az ad group create --display-name "Network Admins" --mail-nickname "NetworkAdmins"
+```
+
+Once above groups are created then retrieve their `objectId` by running following commands. 
+
+```powerhell 
+az ad group list --display-name "Management Group Reader" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Group Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Group Cost Management Reader" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Group Cost Management Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Connectivity Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Identity Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Shared Services Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Sandbox Sub Contributor" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Connectivity Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Identity Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Shared Services Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Sandbox Sub Owner" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Management Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Connectivity Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Identity Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Shared Services Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Sandbox Private Endpoint Creators" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Bastion Host Reader" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Security Admins" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Application Owners" --query "[].{ID:id}" -o tsv
+az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
+```
+
 ## This workflow carries out following tasks
 
 1. [Create Management Groups](#1-create-management-groups)
