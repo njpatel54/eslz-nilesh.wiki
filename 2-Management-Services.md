@@ -30,6 +30,8 @@ Bicep parameters file - `./eslz/managementServices/.parameters/parameters.json`
 | `kvRoleAssignments`                | Key Vault Role Assignments                                                                 |
 | `diagSettingName`                  | Diagnostics Settings Name                                                                  |
 | `defenderSecurityContactProperties`| Defender for Cloud Security Contact Properties                                             |
+| `actionGroups`                     | Action Groups to be utilized for Alert Notifications                                       |
+| `budgets`                          | Budgets                                                                                    |
 | `projowner`                        | Project Owner (e.g. `ccs`, `proj`)                                                         |
 | `opscope`                          | Operational Scope  (e.g. `prod`, `dev`, `qa`, `stage`, `test`, `sand`)                     |
 | `region`                           | Region (e.g. `usva`, `ustx`, `usaz`)                                                       |
