@@ -1,11 +1,11 @@
 ### Important Files and their locations for this step.
 
-|  Type                        |  Location                                                |
-|:-----------------------------|:---------------------------------------------------------|
-| GitHub Workflow file         | `.github/workflows/3-platform-policy-definitions.yml`    |
+|  Type                        |  Location                                                       |
+|:-----------------------------|:----------------------------------------------------------------|
+| GitHub Workflow file         | `.github/workflows/3-platform-custom-policy-definitions.yml`    |
 | Bicep template file          | `./eslz/policy/customPolicyDefinition.bicep` <br> `./eslz/policy/customPolicyDiagLaw.bicep`  <br> `./eslz/policy/customPolicyDiagStgAcct.bicep` |
-| Policy Definitions folder    | `./eslz/policy/policyDefinitions/`                       |
-| PolicySet Definitions folder | `./eslz/policy/policySetDefinitions/`                    |
+| Policy Definitions folder    | `./eslz/policy/policyDefinitions/`                              |
+| PolicySet Definitions folder | `./eslz/policy/policySetDefinitions/`                           |
 
 **Note** - To avoid [template limits](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#template-limits) we need to separate out custom policy defition creation in 3 separate modules - thereby 3 Bicep template files listed above.
 
@@ -133,7 +133,7 @@ var customPolicySetDefinitions = [
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **3 - platform policy definitions**.
+3. In the left sidebar, click on the workflow **3 - platform custom policy definitions**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 

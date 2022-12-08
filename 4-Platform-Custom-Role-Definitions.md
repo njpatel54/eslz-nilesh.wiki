@@ -1,10 +1,10 @@
 ### Important Files and their locations for this step.
 
-|  Type                  |  Location                                         |
-|:-----------------------|:--------------------------------------------------|
-| GitHub Workflow file   | `.github/workflows/4-custom-role-definitions.yml` |
-| Bicep template file    | `./eslz/roles/mgRoleDefinitions.bicep`            |
-| Bicep parameters file  | `./eslz/roles/.parameters/mgRoleDefinitions.json` |
+|  Type                  |  Location                                                  |
+|:-----------------------|:-----------------------------------------------------------|
+| GitHub Workflow file   | `.github/workflows/4-platform-custom-role-definitions.yml` |
+| Bicep template file    | `./eslz/roles/mgRoleDefinitions.bicep`                     |
+| Bicep parameters file  | `./eslz/roles/.parameters/mgRoleDefinitions.json`          |
 
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/roles/.parameters/mgRoleDefinitions.json`
@@ -146,7 +146,7 @@ For example, since our Bastion Hosts will be created in **Conectivity Subscripti
 
 2. Under your repository name, click **Actions**.
 
-3. In the left sidebar, click on the workflow **4 - platform role definitions**.
+3. In the left sidebar, click on the workflow **4 - platform custom role definitions**.
 
 4. Above the list of workflow runs, select **Run workflow**.
 
