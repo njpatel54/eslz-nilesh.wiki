@@ -18,7 +18,7 @@ The deployment involves Bicep code supported by Json parameter filesto simplify 
 1. [Management Groups](./1-Management-Groups)
 2. [Management Services](./2-Management-Services)
 3. [Platform Custom Policy Definitions](./3-Platform-Custom-Policy-Definitions)
-4. [Platform Custom Role Definitions](./4-Custom-Custom-Role-Definitions)
+4. [Platform Custom Role Definitions](./4-Platform-Custom-Role-Definitions)
 5. [Platform VNets](./5-Platform-VNets)
 6. [Platform Policy Assignments](./6-Platform-Policy-Assignments)
 7. [Custom Role Assignments](./7-Custom-Role-Assignments)
