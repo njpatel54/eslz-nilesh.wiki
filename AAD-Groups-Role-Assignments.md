@@ -165,6 +165,7 @@ az ad group create --display-name "lz01 Backup Contributor" --mail-nickname "lz0
 az ad group create --display-name "lz01 Cost Management Contributor" --mail-nickname "lz01CostManagementContributor"
 az ad group create --display-name "lz01 Cost Management Reader" --mail-nickname "lz01CostManagementReader"
 ```
+
 ## Landing Zone - Role Assignments related to Privated Endpoint configuration
 
 | Group Name                                | Role Assignment Scope            | Resource Group Name      | Role Name (Custom)                                   |
