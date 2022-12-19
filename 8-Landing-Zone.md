@@ -42,7 +42,9 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 | `sqlAdministratorLogin`              | Azure SQL Adminstrator Login ID                                             |
 | `sqlAdministratorLoginPassword`      | Azure SQL Adminstrator Password                                             |
 | `administrators`                     | Azure SQL Administrators Configuration                                      |
-| `databases`                          | Azure SQL Databases configuration                                           |  
+| `databases`                          | Azure SQL Databases configuration                                           | 
+| `securityAlertPolicies`              | SQL Server Security Alert Policies                                          | 
+| `vulnerabilityAssessmentsObj`        | SQL Server Vulnerability Assessment configuration                           |
 | `virtualMachines`                    | Azure Virtual Machines configuration                                        |
 | `softwareUpdateConfigurations`       | Deployment Schedules for Update Management                                  |
 | `defenderSecurityContactProperties`  | Defender for Cloud Security Contact Properties                              |
@@ -849,7 +851,7 @@ Following input parameters are using values from resource/module properties, mod
 
 ### 12. Create SQL Server
 
-**Module (lzSql)** - This part of the Bicep code will create **Key Vault** using `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` parameters defined in `parameters.json` file.
+**Module (lzSql)** - This part of the Bicep code will create **Key Vault** using `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators`, `databases`, `securityAlertPolicies` and `securityAlertPolicies` parameters defined in `parameters.json` file.
 
 | Module Symbolic Name   |  Module Template File                                                        |
 |:-----------------------|:-----------------------------------------------------------------------------|
@@ -858,7 +860,7 @@ Following input parameters are using values from resource/module properties, mod
 Here's an example of specifying `sqlAdministratorLogin`, `sqlAdministratorLoginPassword`, `administrators` and `databases` :
 
 **Important** 
-- `sid` and `tenantId` must be configured with appropriate values.
+- `sid`, `tenantId` & `vulnerabilityAssessmentsStorageAccountId` must be configured with appropriate values.
 
 <details>
 
@@ -894,6 +896,29 @@ Here's an example of specifying `sqlAdministratorLogin`, `sqlAdministratorLoginP
         "licenseType": "LicenseIncluded"
     }
     ]
+},
+"securityAlertPolicies": {
+    "value": [
+    {
+        "emailAccountAdmins": true,
+        "emailAddresses": [
+          "your@email.com"
+        ],
+        "name": "Default",
+        "state": "Enabled"
+    }
+    ]
+},
+"vulnerabilityAssessmentsObj": {
+    "value": {
+    "emailSubscriptionAdmins": true,
+    "name": "default",
+    "recurringScansEmails": [
+          "your@email.com"
+    ],
+    "recurringScansIsEnabled": true,
+    "vulnerabilityAssessmentsStorageAccountId": "/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/resourceGroups/rg-ccs-prod-usva-siem/providers/Microsoft.Storage/storageAccounts/stccsprodplatusvalogs"
+    }
 }
 ```
 
