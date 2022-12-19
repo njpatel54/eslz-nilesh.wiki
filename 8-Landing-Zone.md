@@ -59,7 +59,7 @@ Bicep parameters file - `./eslz/platformVNets/.parameters/parameters.json`
 ### The Bicep parameters file contains following parameters 
 Bicep parameters file - `./eslz/platformVNets/.parameters/privateDNSZones.json`
 
-We are utilizing same file as in [5 - Platform VNets](https://github.com/njpatel54/eslz-nilesh/wiki/5-Platform-VNets#the-bicep-parameters-file-contains-following-parameters-2).
+We are utilizing same file as in step **5 - Platform VNets**.
 
 ### Parameter values provided through GitHub Secrets in Workflow
 GitHub Workflow file - `.github/workflows/8-landing-zone.yml`
@@ -193,7 +193,7 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 
 ## This workflow carries out following tasks
 
-**Important** - Make sure that you have completed [Post Deplpoyment Task - Create Key Vault Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#2-post-deplpoyment-task---create-key-vault-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
+**Important** - Make sure that you have completed **Post Deplpoyment Task - Create Key Vault Secrets** defined in step **2 - Management Services** step before moving forward. This is the required pre-reuisite for this workflow.
 
 
 1.  [Retrieve an exisiting Key Vault (From Management Subscription)](#1-retrieve-an-exisiting-key-vault-from-management-subscription)
