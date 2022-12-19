@@ -1116,7 +1116,7 @@ Following input parameters are using values from resource/module properties, mod
 
 **Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
 
-Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
+Refer to step **1 - Management Groups** for more info.
 
 Following input parameters are using values from resource/module properties, module output(s) or `resourceId` function.
 
@@ -1138,7 +1138,7 @@ Following input parameters are using values from resource/module properties, mod
 
 **Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
 
-Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
+Refer to step **1 - Management Groups** for more info.
 
 ### 14. Configure Defender for Cloud
 
@@ -1150,7 +1150,7 @@ Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1
 
 **Note** - Parameter file located at **./eslz/managementGroups/.parameters/parameters.json** is being utilized here to iterate over `subscriptions` parameter.
 
-Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
+Refer to step **1 - Management Groups** for more info.
 
 #### Parameter Usage: `defenderSecurityContactProperties`
 
@@ -1510,7 +1510,7 @@ Create following GitHub repository secrets using values retrieved in previouse s
 | `AZURE_DIAGEHAUTHRULEID`  | Value retrieved from step 5 above   | `resourceId` of Event Hub Namespace Authorization Rule |
 
 
-To create GitHub Repository Secrets, refer to [Steps to create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/Pre-requisites#5-create-github-repository-secrets)
+To create GitHub Repository Secrets, refer to **Steps to create GitHub Repository Secrets** defined in step **Pre-requisites**.
 
 ### 2. Post Deplpoyment Task - Create Key Vault Secrets
 
