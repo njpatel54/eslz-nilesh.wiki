@@ -288,8 +288,7 @@ Here's an example of `tags.json` file:
 
 ## This workflow carries out following tasks
 
-**Important** - Make sure that you have completed [Post Deplpoyment Task - Create GitHub Repository Secrets](https://github.com/njpatel54/eslz-nilesh/wiki/2-Management-Services#1-post-deplpoyment-task---create-github-repository-secrets) step before moving forward. This is the required pre-reuisite for this workflow.
-
+**Important** - Make sure that you have completed **Post Deplpoyment Task - Create Key Vault Secrets** defined in step **2 - Management Services** before moving forward. This is the required pre-reuisite for this workflow.
 
 1.  [Create Hub Resoruce Group](#1-create-hub-resoruce-group)
 2.  [Create Spoke Resoruce Group(s)](#2-create-spoke-resoruce-groups)
@@ -2120,7 +2119,7 @@ Following input parameters are using values from resource/module properties, mod
 |:-----------------------|:-----------------------------------------------------------------------------|
 | bhPip                  | `./eslz/modules/network/publicIPAddresses/deploy.bicep`                      |
 
-For **Parameter Usage** and **Parameter JSON format**, refer to step [6. Create Public IP Address for Azure Firewall](https://github.com/njpatel54/eslz-nilesh/wiki/3-Platform-VNets#6-create-public-ip-address-for-azure-firewall).
+For **Parameter Usage** and **Parameter JSON format**, refer to step **17. Create Public IP Address for Azure Firewall**.
 
 ### 26. Create Azure Bastion Host
 

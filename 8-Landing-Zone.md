@@ -193,7 +193,7 @@ az ad group list --display-name "lzxx Cost Management Contributor" --query "[].{
 
 ## This workflow carries out following tasks
 
-**Important** - Make sure that you have completed **Post Deplpoyment Task - Create Key Vault Secrets** defined in step **2 - Management Services** step before moving forward. This is the required pre-reuisite for this workflow.
+**Important** - Make sure that you have completed **Post Deplpoyment Task - Create Key Vault Secrets** defined in step **2 - Management Services** before moving forward. This is the required pre-reuisite for this workflow.
 
 
 1.  [Retrieve an exisiting Key Vault (From Management Subscription)](#1-retrieve-an-exisiting-key-vault-from-management-subscription)
