@@ -47,7 +47,6 @@ GitHub Workflow file - `.github/workflows/2-management-services.yml`
 | `mgmtsubid`             | `AZURE_MGMTSUBSCRIPTIONID`        |
 | `ssvcsubid`             | `AZURE_SSVCSUBSCRIPTIONID`        |
 | `tenantid`              | `AZURE_TENANTID`                  |
-| `enrollmentID`          | `AZURE_ENROLLMENTID`              |
 
 ### Tags
 
@@ -99,19 +98,20 @@ Here's an example of `tags.json` file:
 7.  [Create Event Hub Namespace and Event Hub](#7-create-event-hub-namespace-and-event-hub)
 8.  [Create Automation Account and link it to Log Analytics Workspace (LAW - Log Collection)](#8-create-automation-account-and-link-it-to-log-analytics-workspace-law---log-collection)
 9.  [Create Automation Account and link it to Log Analytics Workspace (LAW - Sentinel)](#9-create-automation-account-and-link-it-to-log-analytics-workspace-law---sentinel)
-10. [Create Azure Key Vault (Management Subscription)](#10-create-azure-key-vault-management-subscription)
-11. [Configure Diagnostics Settings for Subscriptions](#11-configure-diagnostics-settings-for-subscriptions)
-12. [Configure Tags for Subscriptions](#12-configure-tags-for-subscriptions)
-13. [Configure Defender for Cloud](#13-configure-defender-for-cloud)
-14. [Configure Sentinel Data Connectors - Tenent Level](#14-configure-sentinel-data-connectors---tenent-level)
-15. [Configure Sentinel Data Connectors - Subscription Level](#15-configure-sentinel-data-connectors---subscription-level)
-16. [Create Recovery Services Vault (Management Subscription)](#16-create-recovery-services-vault-management-subscription)
-17. [Create Recovery Services Vault's Backup Configuration (Management Subscription)](#17-create-recovery-services-vaults-backup-configuration-management-subscription)
-18. [Create Recovery Services Vault (Shared Services Subscription)](#18-create-recovery-services-vault-shared-services-subscription)
-19. [Create Recovery Services Vault's Backup Configuration (Shared Services Subscription)](#19-create-recovery-services-vaults-backup-configuration-shared-services-subscription)
-20. [Create Action Group(s)](#20-create-action-groups)
-21. [Create Alert Rules](#21-create-alert-rules)
-22. [Create Budgets](#22-create-budgets)
+10. [Create Software Update Management Configuration](#10-create-software-update-management-configuration)
+11. [Create Azure Key Vault (Management Subscription)](#11-create-azure-key-vault-management-subscription)
+12. [Configure Diagnostics Settings for Subscriptions](#12-configure-diagnostics-settings-for-subscriptions)
+13. [Configure Tags for Subscriptions](#13-configure-tags-for-subscriptions)
+14. [Configure Defender for Cloud](#14-configure-defender-for-cloud)
+15. [Configure Sentinel Data Connectors - Tenent Level](#15-configure-sentinel-data-connectors---tenent-levell)
+16. [Configure Sentinel Data Connectors - Subscription Level](#16-configure-sentinel-data-connectors---subscription-level)
+17. [Create Recovery Services Vault (Management Subscription)](#17-create-recovery-services-vault-management-subscription)
+18. [Create Recovery Services Vault's Backup Configuration (Management Subscription)](#18-create-recovery-services-vaults-backup-configuration-management-subscription)
+19. [Create Recovery Services Vault (Shared Services Subscription)](#19-create-recovery-services-vault-shared-services-subscription)
+20. [Create Recovery Services Vault's Backup Configuration (Shared Services Subscription)](#20-create-recovery-services-vaults-backup-configuration-shared-services-subscription)
+21. [Create Action Group(s)](#21-create-action-groups)
+22. [Create Alert Rules](#22-create-alert-rules)
+23. [Create Budgets](#23-create-budgets)
 
 ## Steps to Run a GitHub Workflow 
 
@@ -564,7 +564,7 @@ Here's an example of specifying a `dataSources`:
 
 The `storageaccount_sku` parameter accepts a string value containing the Storage Account SKU.
 
-The `blobServices` parameter accepts a JSON Array containing the Containers (name, publicAccess & roleAssignments).
+The `blobServices` parameter accepts a JSON Array containing (name, publicAccess & roleAssignments).
 
 | Name                 | Description                          |
 | :--------------------| :------------------------------------|
@@ -957,8 +957,99 @@ Here's an example of specifying a `softwareUpdateConfigurations`:
 
 </details>
 
+### 10. Create Software Update Management Configuration
 
-### 10. Create Azure Key Vault (Management Subscription)
+**Module (updateMgmt)** - This part of the Bicep code will create **Deployment Schedules** for Update Management configuration in Automation Account by iterating over `softwareUpdateConfigurations` parameter.
+
+| Module Symbolic Name   |  Module Template File                                                        |
+|:-----------------------|:-----------------------------------------------------------------------------|
+| updateMgmt             | `./eslz/landingZones/wrapperModule/updateManagement.bicep`                   |
+
+Here's an example of specifying `softwareUpdateConfigurations` :
+
+<details>
+
+<summary>Parameter JSON format</summary>
+
+```json
+"softwareUpdateConfigurations": {
+    "value": [
+    {
+        "name": "Windows",
+        "operatingSystem": "Windows",
+        "rebootSetting": "IfRequired",
+        "scopeByTags": {
+        "ProjectID": [
+            "A2g-0"
+        ]
+        },
+        "interval": 1,
+        "maintenanceWindow": "PT4H",
+        "frequency": "Month",
+        "monthlyOccurrences": [
+        {
+            "day": "Friday",
+            "occurrence": 3
+        }
+        ],
+        "startTime": "23:00",
+        "timeZone": "America/New_York",
+        "updateClassifications": [
+        "Critical",
+        "Definition",
+        "FeaturePack",
+        "Security",
+        "ServicePack",
+        "Tools",
+        "UpdateRollup",
+        "Updates"
+        ],
+        "excludeUpdates": [
+        "123456"
+        ],
+        "includeUpdates": [
+        "654321"
+        ]
+    },
+    {
+        "name": "Linux",
+        "operatingSystem": "Linux",
+        "rebootSetting": "IfRequired",
+        "scopeByTags": {
+        "ProjectID": [
+            "A2g-0"
+        ]
+        },
+        "interval": 1,
+        "maintenanceWindow": "PT4H",
+        "frequency": "Month",
+        "monthlyOccurrences": [
+        {
+            "day": "Friday",
+            "occurrence": 3
+        }
+        ],
+        "startTime": "23:00",
+        "timeZone": "America/New_York",
+        "updateClassifications": [
+        "Critical",
+        "Other",
+        "Security"
+        ],
+        "excludeUpdates": [
+        "icacls"
+        ],
+        "includeUpdates": [
+        "kernel"
+        ]
+    }
+    ]
+}
+```
+
+</details>
+
+### 11. Create Azure Key Vault (Management Subscription)
 
 **Module (akvManagement)** - This part of the Bicep code will create Key Vault to store secrets to be used by differernt Azure Services. It iterates over `kvRoleAssignments` parameter defined in `parameters.json` to create Key Vault.
 
@@ -968,7 +1059,7 @@ Here's an example of specifying a `softwareUpdateConfigurations`:
 
 #### Parameter Usage: `kvRoleAssignments`
 
-The `kvRoleAssignments` parameter accepts a JSON Array containing the Containers (principalType, principalIds & roleDefinitionIdOrName).
+The `kvRoleAssignments` parameter accepts a JSON Array containing (principalType, principalIds & roleDefinitionIdOrName).
 
 | Name                      | Description                                      |
 | :-------------------------| :------------------------------------------------|
@@ -1015,7 +1106,7 @@ Following input parameters are using values from resource/module properties, mod
 
 
 
-### 11. Configure Diagnostics Settings for Subscriptions
+### 12. Configure Diagnostics Settings for Subscriptions
 
 **Module (subDiagSettings)** - This part of the Bicep code will create Diagnostics Settings for Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to create Diagnostics Settings.
 
@@ -1037,7 +1128,7 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticEventHubAuthorizationRuleId` | `resourceId(mgmtsubid, rgName, 'Microsoft.EventHub/namespaces/AuthorizationRules', eventhubNamespaceName, 'RootManageSharedAccessKey')`          | Retrieving resourceId using `resourceId` function    |
 
 
-### 12. Configure Tags for Subscriptions
+### 123 Configure Tags for Subscriptions
 
 **Module (subTags)** - This part of the Bicep code will create Tags for Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to create Tags.
 
@@ -1049,7 +1140,7 @@ Following input parameters are using values from resource/module properties, mod
 
 Refer to [1 - Management Groups](https://github.com/njpatel54/eslz-nilesh/wiki/1-Management-Groups#3-move-subscriptions-to-management-groups) for more info.
 
-### 13. Configure Defender for Cloud
+### 14. Configure Defender for Cloud
 
 **Module (defender)** - This part of the Bicep code will configure Microsoft Defender for Cloud for each Subscription(s). It iterates over `subscriptions` parameter defined in `parameters.json` to configure Microsoft Defender for Cloud. 
 
@@ -1108,7 +1199,7 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------------- | :------------------------------- |:--------------------------------------------- |
 | `workspaceId`                           | `logaSentinel.outputs.resourceId`| `resourceId` output of `logaSentinel` module  |
 
-### 14. Configure Sentinel Data Connectors - Tenent Level
+### 15. Configure Sentinel Data Connectors - Tenent Level
 
 **Module (dataConnectorsTenantScope)** - This part of the Bicep code will configure Sentinel Data Connectors at tenant scope level. It iterates over `dataConnectorsTenant` parameter defined in `parameters.json` to create configuration for Sentinel Data Connectors at tenant scope level.
 
@@ -1136,7 +1227,7 @@ Here's an example of specifying a `dataConnectorsTenant`:
 
 
 
-### 15. Configure Sentinel Data Connectors - Subscription Level
+### 16. Configure Sentinel Data Connectors - Subscription Level
 
 **Module (dataConnectorsSubsScope)** - This part of the Bicep code will configure Sentinel Data Connectors at tenant scope level. It iterates over `subscriptions` parameter defined in `parameters.json` to configure Microsoft Defender for Cloud. 
 
@@ -1162,7 +1253,7 @@ Here's an example of specifying a `dataConnectorsSubs`:
 
 </details>
 
-### 16. Create Recovery Services Vault (Management Subscription)
+### 17. Create Recovery Services Vault (Management Subscription)
 
 **Module (rsvMgmt)** - This part of the Bicep code will create **Recovery Services Vault** in **Management** subscription.
 
@@ -1179,7 +1270,7 @@ Following input parameters are using values from resource/module properties, mod
 
 
 
-### 17. Create Recovery Services Vault's Backup Configuration (Management Subscription)
+### 18. Create Recovery Services Vault's Backup Configuration (Management Subscription)
 
 **Module (rsvBackupConfigMgmt)** - This part of the Bicep code will create **Recovery Services Vault's Backup Configuration** in **Management** subscription.
 
@@ -1194,7 +1285,7 @@ Following input parameters are using values from resource/module properties, mod
 | `recoveryVaultName`             | `rsvMgmt.outputs.name `          | `name` output of `rsvMgmt` module     |
 
 
-### 18. Create Recovery Services Vault (Shared Services Subscription)
+### 19. Create Recovery Services Vault (Shared Services Subscription)
 
 **Module (rsvSsvc)** - This part of the Bicep code will create **Recovery Services Vault** in **Shared Services** subscription.
 
@@ -1209,7 +1300,7 @@ Following input parameters are using values from resource/module properties, mod
 | `diagnosticStorageAccountId`    | `saMgmt.outputs.resourceId`      | `resourceId` output of `saMgmt` module    |
 | `diagnosticWorkspaceId`         | `loga.outputs.resourceId`        | `resourceId` output of `loga` module  |
 
-### 19. Create Recovery Services Vault's Backup Configuration (Shared Services Subscription)
+### 20. Create Recovery Services Vault's Backup Configuration (Shared Services Subscription)
 
 **Module (rsvBackupConfigSsvc)** - This part of the Bicep code will create **Recovery Services Vault's Backup Configuration** in **Shared Services** subscription.
 
@@ -1223,7 +1314,7 @@ Following input parameters are using values from resource/module properties, mod
 | :-------------------------------| :------------------------------- |:------------------------------------- |
 | `recoveryVaultName`             | `rsvSsvc.outputs.name `          | `name` output of `rsvSsvc` module     |
 
-### 20. Create Action Group(s)
+### 21. Create Action Group(s)
 
 **Module (actionGroup)** - This part of the Bicep code will create **Action Group** in **All Platforms subscription** by using `actionGroups` parameter.
 
@@ -1275,7 +1366,7 @@ Here's an example of specifying a `actionGroups`:
 
 </details>
 
-### 21. Create Alert Rules
+### 22. Create Alert Rules
 
 **Module (alerts)** - This part of the Bicep code will create **Alert Rules** in **All Platforms subscription** using `actionGroups`and `subscriptions` parameters.
 
@@ -1285,7 +1376,7 @@ Folder called `.eslz\landingZones\wrapperModule\alerts` contains json definition
 |:--------------------------------------|:-----------------------------------------------------------------------------|
 | lzAlerts                              | `./eslz/landingZones/wrapperModule/alerts.bicep`                             |
 
-### 22. Create Budgets
+### 23. Create Budgets
 
 **Module (budget)** - This part of the Bicep code will create **Budgets** using `budgets` parameters.
 
