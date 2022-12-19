@@ -6,6 +6,7 @@
 | `mgRoleAssignments`               | Management Group Contributor                 | mg-A2g                           | Contributor                 |
 | `mgRoleAssignments`               | Management Group Cost Management Reader      | mg-A2g                           | Cost Management Reader      |
 | `mgRoleAssignments`               | Management Group Cost Management Contributor | mg-A2g                           | Cost Management Contributor |
+| `mgRoleAssignments`               | Management Group Backup Contributor          | mg-A2g                           | Backup Contributor          |
 
 
 ```powershell
@@ -13,7 +14,9 @@ az ad group create --display-name "Management Group Reader" --mail-nickname "Man
 az ad group create --display-name "Management Group Contributor" --mail-nickname "ManagementGroupContributor"
 az ad group create --display-name "Management Group Cost Management Reader" --mail-nickname "MGCostManagementReader"
 az ad group create --display-name "Management Group Cost Management Contributor" --mail-nickname "MGCostManagementContributor"
+az ad group create --display-name "Management Group Backup Contributor" --mail-nickname "MGBackupContributor"
 ```
+
 ## Subscription level Role Assignments
 
 | Parameter Name                    | Group Name                               | Role Assignment Scope            | Role Name                   |
