@@ -25,6 +25,8 @@ The deployment involves Bicep code supported by Json parameter filesto simplify 
 8. [Landing Zone](./8-Landing-Zone)
 9. [Landing Zone Policy Assignment](./9-Landing-Zone-Policy-Assignment)
 
+* [Notes](./Notes)
+
 > **NOTE** This deployment is actively under development
 >
 > The references for enrollments and billing accounts should be used with **care and caution**.
