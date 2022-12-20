@@ -14,6 +14,7 @@ The deployment involves Bicep code supported by Json parameter filesto simplify 
 * [VS Code & GitHub Repo](./VS-Code-GitHub-Repo)
 * [AAD Groups & Role Assignments](./AAD-Groups-Role-Assignments)
 * [Pre-requisites](./Pre-requisites)
+* [Notes](./Notes)
 
 1. [Management Groups](./1-Management-Groups)
 2. [Management Services](./2-Management-Services)
@@ -25,7 +26,6 @@ The deployment involves Bicep code supported by Json parameter filesto simplify 
 8. [Landing Zone](./8-Landing-Zone)
 9. [Landing Zone Policy Assignment](./9-Landing-Zone-Policy-Assignment)
 
-* [Notes](./Notes)
 
 > **NOTE** This deployment is actively under development
 >

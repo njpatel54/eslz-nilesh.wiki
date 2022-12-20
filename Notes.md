@@ -1,3 +1,5 @@
+## Current issue tracker
+
 1. Resource Provider Registration
 
     Resoruce providers should automatically gets registered when user performs Azure Deployment with ARM templated or Bicep. However, there seems to be intermittent issue where your deployment trying to deploy a resource which requires specific resource provider registration and your deployment fails with following errors ...
@@ -15,5 +17,5 @@
     When updaing existing Azure Firewall Policy it fails with error **InternalServerError** or something to the effect that another operation is updating the resource. 
 
     There is open issue with Azure Product Group to resolve this issue. You can follow the thread [here](https://github.com/Azure/bicep/issues/1013). 
-    
+
     **Tip** - Wait for few minutes and try you deployment update again. 
