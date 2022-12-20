@@ -15,7 +15,8 @@ Following steps needs to be carried out.
 2. [`Owner` Role Assignment at tenant Root Scope (if not already configured)](#2-owner-role-assignment-at-tenant-root-scope-if-not-already-configured)
 3. [Configure Azure Active Directory (AAD) Pre-requisites](#3-configure-azure-active-directory-aad-pre-requisites)
 4. [Assign `SubscriptionCreator` role to Azure AD App SPN](#4-assign-subscriptioncreator-role-to-azure-ad-app-spn)
-5. [Create GitHub Repository Secrets](#5-create-github-repository-secrets) 
+5. [Enable Acess To Costs in EA Portal (Microsoft Azure Enterprise Portal)](#5-enable-acess-to-costs-in-ea-portal-microsoft-azure-enterprise-portal)
+6. [Create GitHub Repository Secrets](#6-create-github-repository-secrets) 
 
 
 ## 1. Elevate Access to manage Azure resources in the directory
@@ -145,7 +146,17 @@ az rest --method put -u "https://management.usgovcloudapi.net/providers/Microsof
 
 **Note** You will need to perform this Role Assignment task for each **Enrollment Accounts**.
 
-## 5. Create GitHub Repository Secrets
+## 5. Enable Acess To Costs in EA Portal (Microsoft Azure Enterprise Portal)
+
+To deploy budgets for each subscriptions through our Azure Application Service Principal, you need to enable access to costs in EA Portal.
+
+1. Sign in to EA Portal at https://ea.azure.com with an **Enterprise Administrator** account.
+
+2. Select **Manage** on the left pane.
+
+3. Under **Enrollment Detail** -->  **AO view charges** --> Select **Enabled**.
+
+## 6. Create GitHub Repository Secrets
 
 **Note** - You should have at least following subscriptions already manually created as a pre-requisite.
 
