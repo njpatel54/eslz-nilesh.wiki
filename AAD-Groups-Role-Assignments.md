@@ -155,10 +155,12 @@ az ad group list --display-name "Network Admins" --query "[].{ID:id}" -o tsv
 | :--------------------------------------- |:-------------------------------- |:----------------------------------------------- |
 | lz01 Sub Owner                           | lz01 Subscription                | Subscription owner (Custom)                     |
 | lz01 Sub Contributor                     | lz01 Subscription                | Subscription contributor (Custom)               |
-| lz01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator                    |
+| lz01 SQL Server Admins                   | Azure SQL Server                 | SQL Server AAD Administrator**                  |
 | lz01 Backup Contributor                  | rg-ccs-sand-usva-mgmt            | Backup Contributor                              |
 | lz01 Cost Management Reader              | lz01 Subscription                | Cost Management Reader                          |
 | lz01 Cost Management Contributor         | lz01 Subscription                | Cost Management Contributor                     |
+
+**Note** - `SQL Server AAD Administrator` is not actual role per say, it is setting on Azure SQL Server where you configure this group to grant Admin privilege. 
 
 ```powershell
 az ad group create --display-name "lz01 Sub Owner" --mail-nickname "lz01SubOwner"

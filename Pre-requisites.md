@@ -165,7 +165,6 @@ To deploy budgets for each subscriptions through our Azure Application Service P
 - Identity Subscription
 - Sandbox Subscription
 - Shared Services Subscription
-- Landing Zone Subscription
 
 ### Create new GitHub Repository Secrets as mentioned below:
 
@@ -176,7 +175,6 @@ To deploy budgets for each subscriptions through our Azure Application Service P
 | `AZURE_ENVIRONMENT`         | AzureUSGovernment                                             | Azure Cloud Environment             |
 | `AZURE_LOCATION`            | USGovVirginia                                                 | Azure Region                        |
 | `AZURE_MG_TOP`              | mg-A2g                                                        | Top Level Management Group          |
-| `AZURE_ENROLLMENTID`        | "xxxx"                                                        | Last 4 digits of your Enrollment ID |
 | `AZURE_MGMTSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Management Subscription ID          |
 | `AZURE_CONNSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Connectivity Subscription ID        |
 | `AZURE_IDENSUBSCRIPTIONID`  | "xxxxx-xxxx-xxxx-xxx-xxxxxx"                                  | Identity Subscription ID            |
